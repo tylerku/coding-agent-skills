@@ -8,19 +8,24 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 | Skill | Description | Current release |
 | --- | --- | --- |
-| `pr-review` | Focused single-reviewer must-fix gate for open pull requests | `pr-review-v1.2.1` |
-| `super-review` | Comprehensive, provider-neutral review and repair of GitHub pull requests | `super-review-v1.6.1` |
+| `pr-review` | Focused single-reviewer must-fix gate for open pull requests | `pr-review-v1.2.2` |
+| `super-review` | Comprehensive, provider-neutral review and repair of GitHub pull requests | `super-review-v1.7.0` |
+| `plan-super-review` | Independent, read-only principal-engineer review of a design doc or implementation plan before implementation | `plan-super-review-v1.0.0` |
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
 
 ## Install one skill in Codex
 
 Ask Codex:
 
-> Use `$skill-installer` to install `super-review` from `https://github.com/tylerku/coding-agent-skills/tree/super-review-v1.6.1/skills/super-review`.
+> Use `$skill-installer` to install `super-review` from `https://github.com/tylerku/coding-agent-skills/tree/super-review-v1.7.0/skills/super-review`.
 
 Or install the focused gate:
 
-> Use `$skill-installer` to install `pr-review` from `https://github.com/tylerku/coding-agent-skills/tree/pr-review-v1.2.1/skills/pr-review`.
+> Use `$skill-installer` to install `pr-review` from `https://github.com/tylerku/coding-agent-skills/tree/pr-review-v1.2.2/skills/pr-review`.
+
+Or install the pre-implementation plan reviewer:
+
+> Use `$skill-installer` to install `plan-super-review` from `https://github.com/tylerku/coding-agent-skills/tree/plan-super-review-v1.0.0/skills/plan-super-review`.
 
 Or install the runtime journey tester:
 
@@ -33,12 +38,12 @@ The repository is public, so the installer can download a skill without GitHub r
 Claude Code discovers personal skills under `~/.claude/skills/` and invokes them with slash commands. Check out the release you want, then use the repository installer so only the selected skill is copied:
 
 ```bash
-git clone --depth 1 --branch super-review-v1.6.1 https://github.com/tylerku/coding-agent-skills.git
+git clone --depth 1 --branch super-review-v1.7.0 https://github.com/tylerku/coding-agent-skills.git
 cd coding-agent-skills
 python3 scripts/install_skill.py super-review --host claude
 ```
 
-Replace the tag and skill name with `pr-review-v1.2.1` / `pr-review` or `smoke-test-v1.3.0` / `smoke-test` as needed. The installer refuses to overwrite an existing skill or bundled Claude agent definition. Before upgrading, preserve or remove the old skill directory and any associated definitions under `~/.claude/agents/coding-agent-skills/`. Claude Code detects additions inside existing personal skills and agents directories live. Restart Claude Code when either top-level directory did not exist when the session started.
+Replace the tag and skill name with `pr-review-v1.2.2` / `pr-review`, `plan-super-review-v1.0.0` / `plan-super-review`, or `smoke-test-v1.3.0` / `smoke-test` as needed. The installer refuses to overwrite an existing skill or bundled Claude agent definition. Before upgrading, preserve or remove the old skill directory and any associated definitions under `~/.claude/agents/coding-agent-skills/`. Claude Code detects additions inside existing personal skills and agents directories live. Restart Claude Code when either top-level directory did not exist when the session started.
 
 The same installer can install a checked-out release into Codex with `--host codex`, or both personal skill directories with `--host both`. When a skill bundles Claude Code subagents, the installer places those definitions under `~/.claude/agents/coding-agent-skills/` and refuses to overwrite an existing definition.
 
@@ -74,6 +79,18 @@ In Claude Code:
 
 > `/pr-review PR #123`
 
+## Use plan-super-review
+
+Run the plan review in a cold task that did not author the plan, naming the runner and model you want. In Codex:
+
+> Run `$plan-super-review` on `docs/plans/feature.md` against `dev`.
+
+In Claude Code:
+
+> `/plan-super-review docs/plans/feature.md against dev`
+
+The review is read-only. It verifies every claim in the plan against the code at the frozen base SHA, treats its nine dimensions as a non-exhaustive floor rather than a closed checklist, applies the shared observability and failure-visibility standard, and returns `APPROVE`, `CHANGES_REQUIRED`, `BLOCKED`, or `STALE` with `blocker`, `warning`, and `improvement` findings. The caller selects the runner and model; without one, it resolves the frontier tier in `reviewer-models.yml`.
+
 ## Use smoke-test
 
 Ask:
@@ -102,6 +119,7 @@ Projects may optionally define smoke-test journeys and runtime instructions unde
 
 ```text
 skills/
+├── plan-super-review/
 ├── pr-review/
 ├── smoke-test/
 └── super-review/
