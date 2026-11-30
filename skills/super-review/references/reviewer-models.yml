@@ -1,7 +1,7 @@
 version: 1
 
 metadata:
-  verified_on: "2026-10-04"
+  verified_on: "2026-11-21"
   sources:
     openai: https://developers.openai.com/api/docs/guides/latest-model
     anthropic: https://platform.claude.com/docs/en/models/overview
