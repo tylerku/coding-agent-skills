@@ -1,0 +1,3 @@
+interface:
+  display_name: "Plan Super-Review"
+  short_description: "Independent pre-implementation review of a design doc or plan"
