@@ -31,6 +31,23 @@ Return one structured report per assigned dimension with these fields. A grouped
 }
 ```
 
+The `architecture` report also carries an `implementation_inventory`, required whenever the dimension applies (see [single-implementation.md](single-implementation.md)):
+
+```json
+"implementation_inventory": [
+  {
+    "operation": "decide whether a payout is held",
+    "kind": "decides|reads_external_state|writes_shared_state|derives_value",
+    "search_handles": ["payout hold", "writes to Payout.status", "stripe.transfers.create"],
+    "implementations": [
+      { "path": "src/payouts/citySend.ts", "line": 88, "rule": "held when dispute open or refund unattributed", "changed_by_pr": true }
+    ],
+    "agree": true,
+    "finding_ids": []
+  }
+]
+```
+
 Dimension identifiers are `correctness`, `security`, `testing`, `architecture`, `code_quality`, `documentation`, `ui_accessibility`, and `performance_reliability`.
 
 `reviewer.role` identifies the dimension role; `reviewer.invocation` identifies the actual agent invocation, such as `initial:structure` or `verification:structure`. Reports from one grouped invocation share that identifier and actual routing receipt. Historical-context and mechanical-prepass helper evidence includes the helper role, invocation, routing, sources, candidate findings, and limitations, without adding a quality-matrix dimension. Do not imply one invocation supplied multiple independent reviewers.

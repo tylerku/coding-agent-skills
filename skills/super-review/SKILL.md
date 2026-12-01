@@ -90,7 +90,8 @@ Discover authoritative repository commands from instructions, package scripts, C
 - secret and dependency scanning when configured;
 - prohibited-pattern checks defined by the project;
 - migrations/schema validation when authorized and feasible;
-- benchmarks, bundle measurements, query plans, or request/render counts for material performance claims.
+- benchmarks, bundle measurements, query plans, or request/render counts for material performance claims;
+- a write-site and call-site inventory: for every persisted field, status value, and external API method the change writes or calls, search the whole repository for every other place that writes the same field or status or calls the same method, and record the locations. This is the starting evidence for the single-implementation sweep below.
 
 Do not run a comprehensive product journey or create proof screenshots as part of this skill. Existing screenshots, acceptance reports, API observations, and other runtime artifacts may inform the review, but their absence does not block a source-code conclusion. Record runtime limitations in `unknowns`. If an authoritative source-code check cannot run, preserve the error and mark the affected evidence `owed` or `blocked`.
 
@@ -116,6 +117,8 @@ Use one independent specialist per applicable dimension in Balanced and Maximum.
 5. Run independent specialists concurrently when slots permit; use waves rather than weakening coverage when they do not.
 
 The code-quality lane has one judgment owner meeting at least its configured `advanced` requirement. Feed it a mechanical prepass meeting its configured `routine` requirement (performed within the structure group in Economy) for naming, comments, logger usage, explicit convention matching, and citation checks. The prepass supplies evidence and candidate findings; it does not replace the independent code-quality specialist or decide material maintainability issues. Treat invariant, ordering, compatibility, workaround, and safety comments as local contracts unless stronger current requirements supersede them.
+
+Read [references/single-implementation.md](references/single-implementation.md) and include it in the architecture lane's rubric in every profile. That lane must search the whole repository for other implementations of each operation the change adds or modifies, such as a second way to check a refund's status or another payout path with its own hold check, and return an implementation inventory. An architecture result without that inventory is `owed`, not `pass`.
 
 Read [references/historical-context.md](references/historical-context.md). In Balanced and Maximum, launch one `historical_context` specialist in parallel with the applicable dimension specialists. In Economy, assign this work to the structure group without another invocation. Its evidence and candidate findings feed the relevant dimensions; it is not a ninth matrix dimension.
 

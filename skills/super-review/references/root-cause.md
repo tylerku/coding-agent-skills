@@ -33,6 +33,7 @@ Give it:
    - one concern owned by several places, such as state copied into two components, or a result handled in two code paths;
    - coordination through side channels, such as page-wide listeners, timers, refs, or flags that components use to stay out of each other's way;
    - an invariant enforced per caller instead of at a choke point;
+   - the same operation implemented in several places, such as several payout paths each with their own hold check, or several writers of the same status, so a rule lands in some copies and not others (see [single-implementation.md](single-implementation.md));
    - logic in the wrong layer, so each caller reimplements part of it;
    - an implicit ordering or lifecycle assumption that callers can violate;
    - a data model that can represent invalid states, so every reader needs a guard;

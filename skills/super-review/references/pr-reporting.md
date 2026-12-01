@@ -129,6 +129,7 @@ Apply these formatting rules on every run:
 
 - **Policy sources:** {{effective_global_repository_project_and_task_sources}}
 - **Historical context:** {{material_history_and_effect_or_none}}
+- **Implementation inventory:** {{operations_swept_and_duplicates_found_or_owed}}
 - **Adjudication:** {{adjudication_state}} — {{concise_result_or_reason}}
 - **Root-cause analysis:** {{root_cause_state}} — {{clusters_independent_count_and_trigger_or_reason}}
 - **Repair verification:** {{verification_summary_or_not_required}}
