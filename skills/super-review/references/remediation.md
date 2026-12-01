@@ -1,18 +1,28 @@
 # Bounded Remediation
 
-The review and repair phases have different responsibilities. Independent specialists find and adjudicate defects; one coordinated implementation pass repairs only accepted findings whose intended result is already established.
+The review and repair phases have different responsibilities. Independent specialists find and adjudicate defects, root-cause analysis groups them by the design property that produced them, and one coordinated implementation pass per round repairs only work whose intended result is already established. When findings share a root cause, the cause is what gets repaired.
 
 ## Disposition
 
-Assign every accepted blocker and warning exactly one disposition before editing:
+Assign exactly one disposition before editing to every root-cause fix from [root-cause.md](root-cause.md) and to every accepted blocker and warning that is `independent`. A member of a root-cause cluster takes its root fix's disposition and is never dispositioned on its own.
 
-- `auto_fix`: the defect is reachable, the required behavior is established by an explicit requirement or unambiguous compatibility invariant, the smallest fix is clear, the change remains within the PR's intent, and sufficient verification can run.
+- `auto_fix`: the defect is reachable, the required behavior is established by an explicit requirement or unambiguous compatibility invariant, the fix that removes the cause is clear (for an `independent` finding, normally the smallest correct fix; for a cluster, the structural fix), the change remains within the PR's intent, and sufficient verification can run.
 - `decision_required`: more than one materially different product, architecture, security, data, compatibility, rollout, or ownership choice could reasonably resolve the finding, or the authoritative requirement is missing or conflicting.
 - `repair_owed`: the correct fix is clear but branch permission, environment, dependency access, or required verification prevents completing and pushing it safely.
 
 Do not auto-fix an improvement unless the user explicitly includes improvements. Do not use confidence alone to decide repairability.
 
-Principal-engineer suggestions and owner questions are never repaired. An accepted principal-engineer finding that changes the overall approach, such as restructuring, re-homing logic, or redesigning a schema or API, is normally `decision_required` because it chooses among materially different designs. It is `auto_fix` only when the better approach is already established, for example by replacing a reimplementation with the existing in-repo capability it duplicates, or by applying an explicit project rule. Verify a repaired principal-engineer finding through its assigned dimension; do not rerun the principal engineer after repairs.
+Principal-engineer suggestions and owner questions are never repaired. An accepted principal-engineer finding that changes the overall approach, such as restructuring, re-homing logic, or redesigning a schema or API, is normally `decision_required` because it chooses among materially different designs. It is `auto_fix` only when the better approach is already established, for example by replacing a reimplementation with the existing in-repo capability it duplicates, or by applying an explicit project rule. When an accepted principal-engineer finding is a member of a root-cause cluster, the root fix's disposition under [Root-cause fixes](#root-cause-fixes) governs instead. Verify a repaired principal-engineer finding through its assigned dimension; do not rerun the principal engineer after repairs.
+
+## Root-cause fixes
+
+A root fix restructures code to remove the design property behind several findings. It is not an optional approach preference like a principal-engineer suggestion: it is the repair for accepted defects. Size alone never makes it `decision_required`.
+
+- `auto_fix` when the cause lies in code this PR introduced or changed, the target design preserves every acceptance criterion and established behavior other than the defects, and it needs no product, data, public API, or ownership choice. Rewriting the PR's own new code into a single owner, a single path, or one enforcement point normally qualifies.
+- `decision_required` when the target design must choose behavior the contract does not settle, changes a one-way door such as persisted schema, a public API, or an event format, or requires restructuring pre-existing code outside the PR beyond what adapting to the fix needs. Ask one question framed around the root cause, with its options and what each resolves; do not ask per finding.
+- `repair_owed` on the same operational grounds as any other repair.
+
+While a root fix is `decision_required` or `repair_owed`, its members wait in the same state. Do not patch a member in the meantime: a stopgap on a structure about to be replaced is the patchwork this stage exists to prevent. If a member is a blocker that cannot wait, say so in the question so the owner can weigh it.
 
 Examples that are normally `auto_fix` when supported by the repository contract include introduced type errors, missing error handling with established behavior, stale-cache invalidation, logger-policy violations, accessible labels, clearly missing regression tests, and direct violations of an explicit convention.
 
@@ -32,8 +42,8 @@ Examples that normally require a decision include competing rollout strategies, 
 
 An explicit super review may run up to three repair rounds. Each round follows the safe repair sequence above and ends with fresh verification of the dimensions it touched.
 
-- **Round 1** repairs the `auto_fix` findings from the initial adjudication.
-- **Rounds 2 and 3** run only when the previous round's verification produced new blocker or material warning findings (introduced or exposed by the repair) or showed a claimed repair did not hold. Send just those to one fresh consolidated adjudicator, apply the same dispositions, and repair the accepted `auto_fix` ones. Earlier `decision_required` and `repair_owed` findings stay as they are unless new evidence changes them.
+- **Round 1** repairs the `auto_fix` root causes and `independent` findings from the initial adjudication and root-cause analysis.
+- **Rounds 2 and 3** run only when the previous round's verification produced new blocker or material warning findings (introduced or exposed by the repair) or showed a claimed repair did not hold. Send just those to one fresh consolidated adjudicator, run root-cause analysis on the accepted ones together with what earlier rounds fixed in the same code, apply the same dispositions, and repair the accepted `auto_fix` work. A finding in code a round just changed means that round treated a symptom; the next round must repair the cause, not add another patch. Earlier `decision_required` and `repair_owed` findings stay as they are unless new evidence changes them.
 - **Stop** as soon as a round's verification leaves no accepted `auto_fix` finding, after the third round, or when a finding has failed verification in two rounds; mark what remains `open` or `repair_owed`. Never start a fourth round. A user may set a lower limit; a higher one needs an explicit instruction.
 - **Keep the history.** Record each round's repair commit, checks, verifiers, and the findings it fixed, so the report shows which round resolved what.
 
@@ -42,6 +52,9 @@ When isolation is unavailable, use the existing checkout only if it is clean, ex
 ## Repair discipline
 
 A repair that only patches the reported instance tends to move the defect rather than remove it. Before and during the repair wave:
+
+- **Design before code.** For each root fix, write the target design into the repair receipt before editing: the single owner of each piece of state, the one path each event takes, the enforcement point, and what will be deleted. Map every member finding and latent member to how the design resolves it. Then implement that design.
+- **Shrink accreted mechanisms.** When the cause is accretion, the repair should remove refs, flags, timers, listeners, duplicated state, or special cases, not add more. If the repair diff increases the number of mechanisms coordinating the concern, stop and revisit the design before pushing.
 
 - **Map the blast radius first.** Before editing, list every caller of the function, query, or rule being changed, and every other entry point that enforces the same invariant. Record the list in the repair receipt.
 - **Fix the class, not the instance.** When a finding is one path missing a guard or applying a rule inconsistently, check every path of the same shape. Repair each one inside the PR's scope, or record it as a follow-up. Do not fix only the path a reviewer happened to name.
@@ -55,9 +68,9 @@ A repair that only patches the reported instance tends to move the defect rather
 
 Retain the original finding ID across every state:
 
-- `fixed`: pushed final SHA contains the repair, authoritative checks pass, and the responsible specialist or adjudicator confirms the defect is resolved without an introduced material regression.
+- `fixed`: pushed final SHA contains the repair, authoritative checks pass, and the responsible specialist or adjudicator confirms the defect is resolved without an introduced material regression. For a root fix, verifiers also confirm the cause itself is gone (for example, one owner instead of several), that every member and latent member is resolved, and that each has a test that fails without the fix. A member resolved while the cause remains is not a fixed root cause.
 - `open`: the finding remains, the repair attempt failed, or the last allowed round exposed a new accepted defect.
 - `decision_required`: no edit was made because a human decision is necessary.
 - `repair_owed`: no complete pushed and verified repair was possible for an operational reason.
 
-Record the first-seen SHA, original evidence, disposition reason, repair summary, repair round and commit when present, verification evidence, and final state. Fixed history remains visible in the canonical report so reviewers can distinguish a clean original review from a clean result achieved through remediation.
+Record the first-seen SHA, original evidence, root-cause ID when clustered, disposition reason, repair summary, repair round and commit when present, verification evidence, and final state. Fixed history remains visible in the canonical report so reviewers can distinguish a clean original review from a clean result achieved through remediation.

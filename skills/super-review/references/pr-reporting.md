@@ -15,10 +15,10 @@ Always return the complete review in the active session. Pull-request publicatio
 Use exactly one comment containing this marker as its first line:
 
 ```html
-<!-- super-review-report:v5 -->
+<!-- super-review-report:v6 -->
 ```
 
-Search first for the v5 marker. For migration, also search for `<!-- super-review-report:v4 -->`, `<!-- super-review-report:v3 -->`, `<!-- super-review-report:v2 -->`, and `<!-- super-review-report:v1 -->`. Update an existing marked comment only when it is owned by the active reviewer identity; replace an owned older comment in place with the v5 structure and marker. Otherwise create one new v5 comment. Never edit another author's marked comment and never append a fresh comment on every rerun.
+Search first for the v6 marker. For migration, also search for `<!-- super-review-report:v5 -->`, `<!-- super-review-report:v4 -->`, `<!-- super-review-report:v3 -->`, `<!-- super-review-report:v2 -->`, and `<!-- super-review-report:v1 -->`. Update an existing marked comment only when it is owned by the active reviewer identity; replace an owned older comment in place with the v6 structure and marker. Otherwise create one new v6 comment. Never edit another author's marked comment and never append a fresh comment on every rerun.
 
 ## Fixed rendering contract
 
@@ -31,6 +31,7 @@ Allowed values:
 - Finding resolution: `FIXED`, `OPEN`, `DECISION_REQUIRED`, `REPAIR_OWED`.
 - Check result: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`.
 - Adjudication state: `COMPLETED`, `NOT_REQUIRED`, `OWED`.
+- Root-cause analysis state: `COMPLETED`, `NOT_REQUIRED`, `OWED`.
 - Principal-engineer verdict: `ENDORSE`, `ENDORSE_WITH_SUGGESTIONS`, `RECONSIDER_APPROACH`, `NOT_APPLICABLE`, `OWED`. It is advisory and never changes the overall state; accepted principal-engineer findings affect state only through their dimension.
 
 Apply these formatting rules on every run:
@@ -45,7 +46,7 @@ Apply these formatting rules on every run:
 - Do not add emojis, badges, extra headings, generated-by signatures, or prose outside the template.
 
 ````markdown
-<!-- super-review-report:v5 -->
+<!-- super-review-report:v6 -->
 ## Super Review
 
 | State | Initial head | Final head | Base | Profile | Reviewed at |
@@ -95,6 +96,10 @@ Apply these formatting rules on every run:
 
 {{improvement_entries_or_none}}
 
+### Root causes
+
+{{root_cause_entries_or_none}}
+
 ### Principal engineer perspective
 
 **{{principal_verdict}}** — {{one_sentence_overall_take_or_not_applicable_reason}}
@@ -114,7 +119,7 @@ Apply these formatting rules on every run:
 | Initial PR head | {{initial_full_sha}} |
 | Repair workspace | {{isolated_worktree_or_clean_checkout_or_not_applicable}} |
 | Push target | {{authoritative_head_repository_and_ref_or_not_applicable}} |
-| Auto-fix disposition | {{ids_and_disposition_or_none}} |
+| Auto-fix disposition | {{root_cause_and_independent_ids_with_disposition_or_none}} |
 | Repair rounds | {{rounds_run_of_three_and_stop_reason_or_not_applicable}} |
 | Repair commit and push | {{per_round_commit_push_result_or_not_applicable}} |
 | Final PR head | {{final_full_sha}} |
@@ -125,6 +130,7 @@ Apply these formatting rules on every run:
 - **Policy sources:** {{effective_global_repository_project_and_task_sources}}
 - **Historical context:** {{material_history_and_effect_or_none}}
 - **Adjudication:** {{adjudication_state}} — {{concise_result_or_reason}}
+- **Root-cause analysis:** {{root_cause_state}} — {{clusters_independent_count_and_trigger_or_reason}}
 - **Repair verification:** {{verification_summary_or_not_required}}
 - **Rejected findings:** {{ids_and_short_reasons_or_none}}
 - **Follow-ups:** {{ids_and_short_reasons_or_none}}
@@ -161,6 +167,14 @@ Open, decision-required, and repair-owed entries use this shape:
 - **{{finding_id}} — {{title}}** (`{{severity}}`, `{{confidence_percent}}%`) — **{{OPEN_OR_DECISION_REQUIRED_OR_REPAIR_OWED}}** — {{impact}}
   - Evidence: [first seen at `{{first_seen_short_sha}}`]({{immutable_first_seen_sha_line_url}})
   - {{Smallest_fix_or_decision_needed_or_owed_action}}: {{specific_next_step}}
+```
+
+Root-cause entries use this shape. Member findings still appear under Findings with their own resolution state; this section shows what they had in common and what was done about it:
+
+```markdown
+- **{{root_cause_id}} — {{title}}** — **{{FIXED_OR_OPEN_OR_DECISION_REQUIRED_OR_REPAIR_OWED}}** — members: {{member_finding_ids}}
+  - Cause: {{cause}}
+  - Fix: {{target_design_summary_or_decision_needed}}{{_round_and_commit_when_fixed}}
 ```
 
 Principal-engineer recommendation entries use this shape, ranked as the reviewer returned them. An accepted recommendation also appears under Findings with the same `PE-` identifier; here it shows the disposition only:
