@@ -9,7 +9,7 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 | Skill | Description | Current release |
 | --- | --- | --- |
 | `pr-review` | Focused single-reviewer must-fix gate for open pull requests | `pr-review-v1.2.2` |
-| `super-review` | Comprehensive, provider-neutral review and repair of GitHub pull requests | `super-review-v1.10.0` |
+| `super-review` | Comprehensive, provider-neutral review and repair of GitHub pull requests | `super-review-v1.11.0` |
 | `plan-super-review` | Independent, read-only principal-engineer review of a design doc or implementation plan before implementation | `plan-super-review-v1.0.0` |
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
 
@@ -17,7 +17,7 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 Ask Codex:
 
-> Use `$skill-installer` to install `super-review` from `https://github.com/tylerku/coding-agent-skills/tree/super-review-v1.10.0/skills/super-review`.
+> Use `$skill-installer` to install `super-review` from `https://github.com/tylerku/coding-agent-skills/tree/super-review-v1.11.0/skills/super-review`.
 
 Or install the focused gate:
 
@@ -38,7 +38,7 @@ The repository is public, so the installer can download a skill without GitHub r
 Claude Code discovers personal skills under `~/.claude/skills/` and invokes them with slash commands. Check out the release you want, then use the repository installer so only the selected skill is copied:
 
 ```bash
-git clone --depth 1 --branch super-review-v1.10.0 https://github.com/tylerku/coding-agent-skills.git
+git clone --depth 1 --branch super-review-v1.11.0 https://github.com/tylerku/coding-agent-skills.git
 cd coding-agent-skills
 python3 scripts/install_skill.py super-review --host claude
 ```
@@ -65,7 +65,7 @@ In Claude Code, invoke the same workflow with:
 
 > `/super-review PR #123`
 
-Economy is the default: it groups related review angles into normally at most four dimension reviewers while retaining Balanced model capability and reasoning requirements. Each group uses the strongest requirements among its applicable roles. History and mechanical checks share those groups, every dimension still gets its own result, and a separate adjudicator runs only when material findings require validation. Explicit role-specific model or independence constraints may require extra invocations. Every profile also runs a principal-engineer reviewer in its own invocation. It judges whether the overall approach is what an expert who knows the codebase would have built, and returns a verdict with ranked recommendations. Material recommendations go through adjudication like any other finding; the rest are advice. Request `using the Balanced profile` for separate dimension specialists, or `using the Maximum profile` for the strongest configured review requirements.
+Economy is the default: it groups related review angles into normally at most four dimension reviewers while retaining Balanced model capability and reasoning requirements. Each group uses the strongest requirements among its applicable roles. History and mechanical checks share those groups, every dimension still gets its own result, and a separate adjudicator runs only when material findings require validation. Explicit role-specific model or independence constraints may require extra invocations. Every profile also runs a principal-engineer reviewer in its own invocation. It judges whether the overall approach is what an expert who knows the codebase would have built, and returns a verdict with ranked recommendations. Material recommendations go through adjudication like any other finding; the rest are advice. When two or more findings are accepted, or a finding lands in code an earlier fix already touched, a separate root-cause reviewer groups them by the design problem that produced them, and repair fixes that design problem instead of patching each finding. The architecture reviewer also searches the whole repository for other code that performs the same operation as the change (a second way to check a refund's status, another payout path with its own hold check) and reports an inventory of every copy it finds. Request `using the Balanced profile` for separate dimension specialists, or `using the Maximum profile` for the strongest configured review requirements.
 
 The skill requires exactly one matching open GitHub pull request before specialist review. When none exists, an explicit run may normally push an already committed, clean, unambiguous feature branch and create one draft PR; unsafe or ambiguous setups stop without mutation. It then repairs clear accepted blockers and warnings in up to three bounded rounds: each round pushes one repair commit to the unchanged PR head and is verified by fresh reviewers, and a further round runs only for new fixable findings that verification uncovers. It reports fixed versus unresolved findings and which round fixed each. It never creates a branch or non-draft PR, commits dirty work, force-pushes, approves, requests changes, deploys, or merges. Ask for `report-only` behavior when no review-triggered source changes are wanted, and explicitly opt out when no PR should be created.
 

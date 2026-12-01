@@ -10,7 +10,8 @@ Review whether the change fits the system's intended boundaries and remains evol
 - Coupling, cohesion, shared mutable state, and hidden temporal ordering.
 - Compatibility of public APIs, schemas, events, storage formats, configuration, and protocols.
 - Whether an abstraction removes meaningful duplication or instead hides a simple local operation.
-- Duplicate sources of truth or parallel implementations that can drift.
+- Duplicate sources of truth or parallel implementations that can drift. Run the whole-repository sweep in [single-implementation.md](single-implementation.md) for every operation the change adds or modifies and return its implementation inventory; this is required, not optional.
+- Accreted coordination: one concern (such as focus, a save result, or a lifecycle) handled by several cooperating mechanisms, such as refs, flags, counters, timers, page-wide listeners, or copies of the same state, that need special-case rules to stay out of each other's way. Name the concern, count the mechanisms, and propose the single owner. Repeated review-driven fixes in the same area are evidence of it.
 - Necessity of every added schema column, persisted field, model property, public API method, export, and configuration key. Each needs a reader or a documented consumer in the change or an authoritative plan. Flag one that is only written, or that duplicates state already recorded elsewhere (for example a timestamp a related row already holds).
 - Migration, rollout, mixed-version, rollback, and feature-flag behavior where applicable.
 - The project's documented architecture and approved exceptions.

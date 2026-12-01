@@ -75,6 +75,10 @@ roles:
     capability_tier: frontier
     reasoning_effort: high
     execution_mode: single_agent
+  root_cause_analysis:
+    capability_tier: frontier
+    reasoning_effort: high
+    execution_mode: single_agent
   synthesis:
     capability_tier: frontier
     reasoning_effort: high
@@ -124,6 +128,8 @@ profiles:
       architecture:
         reasoning_effort: maximum
       principal_engineer:
+        reasoning_effort: maximum
+      root_cause_analysis:
         reasoning_effort: maximum
       synthesis:
         reasoning_effort: maximum
