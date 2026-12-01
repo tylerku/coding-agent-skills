@@ -38,6 +38,8 @@ The `architecture` report also carries an `implementation_inventory`, required w
   {
     "operation": "decide whether a payout is held",
     "kind": "decides|reads_external_state|writes_shared_state|derives_value",
+    "swept": true,
+    "not_swept_reason": "null, or why the operation cap left it out",
     "search_handles": ["payout hold", "writes to Payout.status", "stripe.transfers.create"],
     "implementations": [
       { "path": "src/payouts/citySend.ts", "line": 88, "rule": "held when dispute open or refund unattributed", "changed_by_pr": true }

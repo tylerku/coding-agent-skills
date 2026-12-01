@@ -30,9 +30,20 @@ For each operation, search the whole repository, not just the diff, for every ot
 
 The deterministic evidence step supplies a write-site and call-site inventory as a starting point (see the main skill). Treat it as candidates and confirm each by reading the code.
 
+## Keep the sweep bounded
+
+The sweep searches the whole repository; it does not read it. Keep it cheap:
+
+- **Count before reading.** Start each search with file lists or match counts (for example `rg -l` or `rg -c`), not full match output. Read lines only for the files that look like real candidates.
+- **Narrow broad handles.** When a handle matches more than about 30 files, it is too broad. Narrow it with the domain object, the field or method name, or a path, rather than paging through the results. Record the handle you narrowed and how.
+- **Read the function, not the file.** At each candidate, read the enclosing function or method and what it calls for the rule in question. Open more only when the rule depends on it.
+- **Skip code that cannot hold a live copy.** Exclude vendored dependencies, generated code, build output, lockfiles, snapshots, and applied migrations. Include tests only to confirm which behavior is pinned, not as implementations.
+- **Cap the operations.** Sweep at most 8 operations per review. When the change touches more, sweep first the ones that move money, decide authorization, or write payout, refund, or other persisted status, then external reads, then derived values. List the rest in the inventory as `not_swept` with the reason. Unswept operations are disclosed, not silently dropped, and they never support a `pass` claim of "no duplication."
+- **Reuse, do not repeat.** Use the write-site and call-site inventory from deterministic evidence instead of re-running the same searches. Verification reviewers after a repair round sweep only the operations the repair changed.
+
 ## What to record
 
-Return an `implementation_inventory` in the architecture report (see [output-contract.md](output-contract.md)). For each operation, list every implementation found, with its location and the rule it applies, and say whether they agree. One entry with "only implementation" is a valid and useful result when the search was real; record the handles you searched.
+Return an `implementation_inventory` in the architecture report (see [output-contract.md](output-contract.md)). For each operation, list every implementation found, with its location and the rule it applies, and say whether they agree. One entry with "only implementation" is a valid and useful result when the search was real; record the handles you searched. Record operations left out by the cap with `"swept": false` and the reason.
 
 ## What counts as a finding
 

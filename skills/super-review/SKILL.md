@@ -91,7 +91,7 @@ Discover authoritative repository commands from instructions, package scripts, C
 - prohibited-pattern checks defined by the project;
 - migrations/schema validation when authorized and feasible;
 - benchmarks, bundle measurements, query plans, or request/render counts for material performance claims;
-- a write-site and call-site inventory: for every persisted field, status value, and external API method the change writes or calls, search the whole repository for every other place that writes the same field or status or calls the same method, and record the locations. This is the starting evidence for the single-implementation sweep below.
+- a write-site and call-site inventory: for every persisted field, status value, and external API method the change writes or calls, search the whole repository for every other place that writes the same field or status or calls the same method, and record the locations. Use file lists and counts rather than full match output, skip vendored, generated, and build code, and narrow any handle that matches more than about 30 files. This is the starting evidence for the single-implementation sweep below.
 
 Do not run a comprehensive product journey or create proof screenshots as part of this skill. Existing screenshots, acceptance reports, API observations, and other runtime artifacts may inform the review, but their absence does not block a source-code conclusion. Record runtime limitations in `unknowns`. If an authoritative source-code check cannot run, preserve the error and mark the affected evidence `owed` or `blocked`.
 
