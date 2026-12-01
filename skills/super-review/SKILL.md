@@ -41,7 +41,7 @@ After resolving or creating the PR, confirm the base repository identity, author
 Derive intended behavior in this precedence order:
 
 1. Explicit user instructions in the current request.
-2. A pinned task, issue, PR, or tracker specification supplied or discoverable in scope.
+2. A pinned task, issue, or tracker specification supplied or discoverable in scope, and a PR description only as [references/review-contract.md](references/review-contract.md) allows.
 3. Applicable repository instructions such as `AGENTS.md` and `CLAUDE.md`.
 4. Project specifications and architecture documentation.
 5. Existing tests and observable behavior as supporting evidence, not automatic product authority.
@@ -51,7 +51,7 @@ Read [references/review-contract.md](references/review-contract.md) when accepta
 
 Do not silently invent product decisions. If behavioral acceptance criteria remain materially incomplete, continue the code-quality audit but mark behavioral conformance `owed` or `blocked`.
 
-Keep owner decisions separate from builder choices. Only decisions made by the user or another authoritative source become acceptance criteria. Implementation details chosen by the builder, an agent, or an agent-written plan go in a separate builder-choices list. That includes new columns, fields, methods, exports, configuration, and plan specifics the owner never approved. Behavior stated only by an agent- or builder-written source, including the PR description, is a builder claim and goes on the same list. Mark the list as not owner-approved. Specialists must challenge each builder choice and claim for necessity, never verify it as a requirement. Only an owner source can put something out of scope.
+Keep owner decisions separate from builder choices. Only decisions made by the user or another authoritative source become acceptance criteria. Implementation details chosen by the builder, an agent, or an agent-written plan go in a separate builder-choices list. That includes new columns, fields, methods, exports, configuration, and plan specifics the owner never approved. Behavior stated only by an agent- or builder-written source, including the PR description, is a builder claim and goes on the same list. Mark the list as not owner-approved. Specialists must challenge each builder choice and claim for necessity, never verify it as a requirement. Only an owner source can exclude part of this PR's change from review.
 
 ## 3. Resolve Effective Review Rubrics
 

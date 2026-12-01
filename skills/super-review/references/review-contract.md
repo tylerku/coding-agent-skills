@@ -28,11 +28,11 @@ Do not borrow criteria from a similar-looking task. Do not treat a filename hint
 
 ## Owner decisions versus builder choices
 
-A plan or PR description written by the builder or an agent is not owner authority for its implementation details. Record a detail as an acceptance criterion only when the owner decided it or an authoritative source requires it. List every other detail under builder choices, and tell specialists to challenge whether each is needed. Behavior that only an agent- or builder-written source states, such as the PR description, a plan, or a commit message, is a builder claim: list it with the builder choices, not as an acceptance criterion. An inferred criterion must name the owner source it interprets. Never present a builder choice or claim as a requirement to verify. A persisted field that nothing reads can otherwise pass review because the contract said to add it.
+A plan or PR description written by the builder or an agent is not owner authority for its implementation details. Record a detail as an acceptance criterion only when the owner decided it or an authoritative source requires it. List every other detail under builder choices, and tell specialists to challenge whether each is needed. Behavior that only an agent- or builder-written source states, such as the PR description, a plan, or a commit message, is a builder claim: list it with the builder choices, not as an acceptance criterion. An inferred criterion must name the owner source it interprets. Treat a PR description as agent- or builder-written when it carries an agent attribution, such as "Generated with ...", or repository instructions say agents write PRs; otherwise treat it as the owner's. A builder choice or claim is justified when it serves the owner's goal or is what a very experienced engineer would treat as part of doing that goal well; challenge it only when its cost (added state, persistence, public surface, complexity, or the findings it causes) clearly outweighs that. Never present a builder choice or claim as a requirement to verify. A persisted field that nothing reads can otherwise pass review because the contract said to add it.
 
 ## Out of scope
 
-Only an owner source can put something out of scope. A broken mandatory project rule, including a size rule for a changed file, is not excused by a note in the PR or by the orchestrator's judgment.
+Only an owner source can exclude part of this PR's change from review. A broken mandatory project rule is not excused by a note in the PR or by the orchestrator's judgment.
 
 ## Quality of acceptance criteria
 
