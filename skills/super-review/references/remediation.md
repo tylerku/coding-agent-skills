@@ -10,7 +10,7 @@ Assign exactly one disposition before editing to every root-cause fix from [root
 - `decision_required`: more than one materially different product, architecture, security, data, compatibility, rollout, or ownership choice could reasonably resolve the finding, or the authoritative requirement is missing or conflicting.
 - `repair_owed`: the correct fix is clear but branch permission, environment, dependency access, or required verification prevents completing and pushing it safely.
 
-Do not auto-fix an improvement unless the user explicitly includes improvements. Do not use confidence alone to decide repairability.
+Do not auto-fix an improvement unless the user explicitly includes improvements. A smell this PR introduced is a warning: `auto_fix` when the refactor stays within the PR's code, otherwise `decision_required`. Do not use confidence alone to decide repairability.
 
 Principal-engineer suggestions and owner questions are never repaired. An accepted principal-engineer finding that changes the overall approach, such as restructuring, re-homing logic, or redesigning a schema or API, is normally `decision_required` because it chooses among materially different designs. It is `auto_fix` only when the better approach is already established, for example by replacing a reimplementation with the existing in-repo capability it duplicates, or by applying an explicit project rule. When an accepted principal-engineer finding is a member of a root-cause cluster, the root fix's disposition under [Root-cause fixes](#root-cause-fixes) governs instead. Verify a repaired principal-engineer finding through its assigned dimension; do not rerun the principal engineer after repairs.
 
@@ -21,6 +21,8 @@ A root fix restructures code to remove the design property behind several findin
 - `auto_fix` when the cause lies in code this PR introduced or changed, the target design preserves every acceptance criterion and established behavior other than the defects, and it needs no product, data, public API, or ownership choice. Rewriting the PR's own new code into a single owner, a single path, or one enforcement point normally qualifies.
 - `decision_required` when the target design must choose behavior the contract does not settle, changes a one-way door such as persisted schema, a public API, or an event format, or requires restructuring pre-existing code outside the PR beyond what adapting to the fix needs. Ask one question framed around the root cause, with its options and what each resolves; do not ask per finding.
 - `repair_owed` on the same operational grounds as any other repair.
+
+Removing a builder choice or claim that changes user-visible behavior is always `decision_required`: ask "remove X, or keep it and fix it at cost Y?"
 
 While a root fix is `decision_required` or `repair_owed`, its members wait in the same state. Do not patch a member in the meantime: a stopgap on a structure about to be replaced is the patchwork this stage exists to prevent. If a member is a blocker that cannot wait, say so in the question so the owner can weigh it.
 
