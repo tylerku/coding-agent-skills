@@ -22,6 +22,8 @@ A root fix restructures code to remove the design property behind several findin
 - `decision_required` when the target design must choose behavior the contract does not settle, changes a one-way door such as persisted schema, a public API, or an event format, or requires restructuring pre-existing code outside the PR beyond what adapting to the fix needs. Ask one question framed around the root cause, with its options and what each resolves; do not ask per finding.
 - `repair_owed` on the same operational grounds as any other repair.
 
+Findings labeled pre-existing or possibly deferred are always `decision_required`.
+
 Removing a builder choice or claim that changes user-visible behavior is always `decision_required`: ask "remove X, or keep it and fix it at cost Y?"
 
 While a root fix is `decision_required` or `repair_owed`, its members wait in the same state. Do not patch a member in the meantime: a stopgap on a structure about to be replaced is the patchwork this stage exists to prevent. If a member is a blocker that cannot wait, say so in the question so the owner can weigh it.

@@ -32,7 +32,7 @@ A plan or PR description written by the builder or an agent is not owner authori
 
 ## Out of scope
 
-Only an owner source can exclude part of this PR's change from review. A broken mandatory project rule is not excused by a note in the PR or by the orchestrator's judgment.
+Only an owner source can exclude part of this PR's change from review. A broken mandatory project rule is not excused by a note in the PR or by the orchestrator's judgment. A finding this PR exposes in code it did not change is labeled pre-existing, and one that contradicts an owner deferral or accepted risk stated only in an agent-written source is labeled possibly deferred; both keep their severity. Pre-existing problems the PR does not expose stay follow-ups, listed with their severity.
 
 ## Quality of acceptance criteria
 
