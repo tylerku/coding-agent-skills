@@ -146,7 +146,7 @@ The `root_cause_analysis` reviewer returns one report in this shape. Follow [roo
   "status": "completed|not_required|owed",
   "reviewer": { "role": "root_cause_analysis", "invocation": "initial:root_cause" },
   "trigger": "multiple_accepted|recurrence|post_repair_finding|earlier_fixes",
-  "convergence": { "verdict": "proceed|rework|escalate|stop|not_applicable", "reasoning": "evidence and judgment" },
+  "convergence": { "verdict": "proceed|replace|escalate|stop|not_applicable", "reasoning": "evidence and judgment" },
   "root_causes": [
     {
       "id": "RC-1",
