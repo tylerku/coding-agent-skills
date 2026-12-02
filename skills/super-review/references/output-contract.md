@@ -86,8 +86,8 @@ Specialists propose findings only. They do not decide whether the orchestrator m
   "finding_id": "ARCH-1",
   "first_seen_sha": "full initial SHA",
   "root_cause_id": "RC-1 or null when independent",
-  "repair_disposition": "auto_fix|decision_required|repair_owed",
-  "resolution_state": "fixed|open|decision_required|repair_owed",
+  "repair_disposition": "auto_fix|decision_required|repair_owed|skip",
+  "resolution_state": "fixed|open|decision_required|repair_owed|skipped",
   "disposition_reason": "why repair is safe, requires a decision, or is operationally owed",
   "repair_round": "1, 2, 3, or null",
   "repair_commit": "full SHA of the round's repair commit or null",
@@ -145,8 +145,13 @@ The `root_cause_analysis` reviewer returns one report in this shape. Follow [roo
   "lane": "root_cause_analysis",
   "status": "completed|not_required|owed",
   "reviewer": { "role": "root_cause_analysis", "invocation": "initial:root_cause" },
-  "trigger": "multiple_accepted|recurrence|post_repair_finding|earlier_fixes",
-  "convergence": { "verdict": "proceed|replace|escalate|stop|not_applicable", "reasoning": "evidence and judgment" },
+  "trigger": "initial|post_repair_finding|builder_disagreement",
+  "judgment": {
+    "verdict": "proceed|replace|escalate|stop",
+    "reasoning": "evidence and judgment",
+    "skip": [{ "finding_id": "CORR-3", "serious": false, "reason": "why it is not worth fixing" }],
+    "design_changed": false
+  },
   "root_causes": [
     {
       "id": "RC-1",
@@ -173,6 +178,10 @@ The `root_cause_analysis` reviewer returns one report in this shape. Follow [roo
 ```
 
 `confidence` uses the anchors below and measures whether the shared mechanism is established, not how much better the target design is. A root cause with confidence below `0.75` is reported but its members are repaired as `independent` findings unless the orchestrator verifies the mechanism itself.
+
+## Repair check report
+
+The `repair_check` reviewer returns `{ "lane": "repair_check", "status": "completed|owed", "reviewer": {...}, "head": "full SHA checked", "planned": [{ "id": "RC-1", "fixed": true, "evidence": "what shows it" }], "findings": [], "unknowns": [] }`. `findings` uses the finding shape above for anything the fixes broke.
 
 ## Confidence anchors
 

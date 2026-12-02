@@ -79,6 +79,10 @@ roles:
     capability_tier: frontier
     reasoning_effort: high
     execution_mode: single_agent
+  repair_check:
+    capability_tier: frontier
+    reasoning_effort: high
+    execution_mode: single_agent
   synthesis:
     capability_tier: frontier
     reasoning_effort: high

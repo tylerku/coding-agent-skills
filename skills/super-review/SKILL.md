@@ -1,13 +1,13 @@
 ---
 name: super-review
-description: Resolve or safely create a draft GitHub pull request, run a comprehensive provider-neutral code review, repair clear accepted findings when authorized, verify the resulting head, and publish standard review state. Use for an explicitly requested super review, exhaustive PR review, or comprehensive quality audit. Do not use for an ordinary narrow review or as a substitute for product smoke testing.
+description: Resolve or safely create a draft GitHub pull request, run a comprehensive provider-neutral code review, plan the fixes worth making, have the session that built the code make them (or make them itself), verify the resulting head, and publish standard review state. Use for an explicitly requested super review, exhaustive PR review, or comprehensive quality audit, or to follow up on a PR after its super-review plan was built. Do not use for an ordinary narrow review or as a substitute for product smoke testing.
 metadata:
   version: "1.12.0"
 ---
 
 # Comprehensive Code Review and Remediation
 
-Audit a frozen GitHub pull request through parallel specialist reviewers, deterministic code evidence, historical context, a principal-engineer review of the overall approach, consolidated finding adjudication, root-cause analysis of the accepted findings, up to three bounded remediation rounds that repair causes rather than symptoms, and a final completeness matrix. Keep reviewer roles independent of AI provider and never present source review as proof that a running product works.
+Audit a frozen GitHub pull request through parallel specialist reviewers, deterministic code evidence, historical context, a principal-engineer review of the overall approach, consolidated finding adjudication, a judge who traces root causes and plans the fixes worth making, up to three bounded remediation rounds that repair causes rather than symptoms, and a final completeness matrix. Keep reviewer roles independent of AI provider and never present source review as proof that a running product works.
 
 ## Operating Contract
 
@@ -144,25 +144,39 @@ The adjudicator must attempt to disprove each finding by checking:
 
 Classify each finding as `accepted`, `rejected`, `follow_up`, or `escalated`. Preserve a brief reason, the adjudicator's updated confidence, and any severity correction. An accepted principal-engineer recommendation becomes a finding in its suggested dimension, or another dimension the adjudicator names, and keeps its `PE-` identifier. A rejected or downgraded one remains report-only advice. Apply the architecture rubric's minimum `warning` severity to confirmed in-scope mandatory layer violations and the code-quality minimum to smells this PR introduced; optional improvements remain report-only. The primary orchestrator may verify citations and resolve duplicates, but it must not silently overturn a material adjudication; disclose any unresolved disagreement.
 
-## 8. Trace Root Causes
+## 8. Judge the Findings and Plan the Fixes
 
-Read [references/root-cause.md](references/root-cause.md). Accepted findings are symptoms; this stage looks at them as a set and asks what about the way the code was built let them exist. Run it when two or more blockers or warnings were accepted, or when any accepted finding touches code that was already repaired earlier in this PR's history (an earlier repair round, super-review run, auto review, or review comment), or when repair will run on a PR with earlier review-driven fix commits. Before any such repair round, its report must include a convergence verdict. Otherwise record it as `not_required`.
+Read [references/root-cause.md](references/root-cause.md). Accepted findings are symptoms; this stage looks at them as a set, asks what about the way the code was built let them exist, and decides which are worth fixing and how. Run it before every repair round, including the first, whenever a blocker or warning was accepted. With none, record it as `not_required`. No round starts without the judge's verdict and reasoning.
 
-Launch one fresh `root_cause_analysis` reviewer. Never reuse a proposing specialist, the principal engineer, or the adjudicator. Give it the contract, every accepted finding, the principal engineer's problem statement and sketch when available, and the recurrence record for this PR. It clusters findings by shared mechanism, traces each cluster to a design property, audits the whole hotspot for accreted coordination, and returns a structural fix per cluster that resolves its members by construction. Findings with no shared cause stay `independent`.
+Launch one fresh `root_cause_analysis` reviewer as the judge. Never reuse a proposing specialist, the principal engineer, or the adjudicator. Give it the contract, every accepted finding, the principal engineer's problem statement and sketch when available, and the recurrence record for this PR. It decides what to skip, clusters the rest by shared mechanism, traces each cluster to a design property, audits the whole hotspot for accreted coordination, and returns a structural fix per cluster that resolves its members by construction. Findings with no shared cause stay `independent`.
 
 The orchestrator verifies each cluster against the code before repair and discloses any cluster it rejects. From here on, the unit of repair for a clustered finding is its root cause. Never patch an individual member of a cluster.
 
-## 9. Repair Causes, Then Isolated Findings
+Classify every root-cause fix and every `independent` finding as `auto_fix`, `decision_required`, `repair_owed`, or `skip` under [references/remediation.md](references/remediation.md); members of a cluster take their root fix's disposition. The `auto_fix` work is the plan. Improvements are report-only unless the user explicitly requests them.
 
-Read [references/remediation.md](references/remediation.md). Classify every root-cause fix and every `independent` accepted blocker and warning as `auto_fix`, `decision_required`, or `repair_owed`; members of a cluster take their root fix's disposition. Improvements are report-only unless the user explicitly requests them.
+## 9. Make the Fixes and Follow Up
 
-Repair in up to three bounded rounds. Each round repairs every currently accepted `auto_fix` root cause and `independent` finding in one coordinated implementation wave. The implementer designs each root fix before writing code and receives the root-cause record, not the member findings as a to-do list. Do not let parallel agents edit the same worktree. Before pushing, run the authoritative focused checks, confirm the PR head repository, ref, and SHA still equal the head this run last froze (the initial head for round 1, the previous round's pushed commit afterwards), and use a normal non-force push to that exact head repository and ref. If any target identity or SHA changed, stop and report `stale`; never overwrite another contributor's update.
+The session that built the code makes the fixes, because it has the most context. That is this session if it built the code, or the session that asked for this review and says it did. If there is no building session, or it is gone, make the fixes here.
 
-After each successful push, freeze the resulting head SHA. Re-run deterministic checks and independent specialist review for every dimension that had an accepted finding or is materially affected by that round's repair diff, using the selected profile's dispatch policy. In Economy, use fresh verification contexts and group only the dimensions requiring verification. Carry an earlier passing lane forward only when its reviewed scope is unchanged, and record that basis.
+Before any fix starts, save the plan in the PR comment in the shape [references/pr-reporting.md](references/pr-reporting.md) gives, so a fresh session can pick it up. When another session will make the fixes, also return the plan to it and stop; that session starts the follow-up.
 
-When a round's verification proposes new blocker or material warning findings, introduced or exposed by the repair, or shows that a claimed repair did not hold, send only those to one fresh consolidated adjudicator. Then run root-cause analysis again on the accepted ones together with everything earlier rounds fixed in the same code, before classifying them under the same rules. A new finding in code that a round just changed is evidence the cause is still there; repair the cause, do not add a patch on top of the patch. Start another round only if at least one accepted finding is `auto_fix`; otherwise stop. Never start a fourth round. After the third round, or once a finding has failed verification in two rounds, leave what remains `open` (or `repair_owed`) and report it rather than looping. A user may lower the limit, including to report-only; raising it requires an explicit instruction.
+The building session judges the plan before it builds anything:
 
-Set each accepted finding to `fixed`, `open`, `decision_required`, or `repair_owed`. Preserve its original finding ID, first-seen SHA, and the round that fixed it. A repair is `fixed` only when verification passes on the pushed final SHA, the head after the last round.
+> Before you build anything, look at this plan as the head of engineering who owns this codebase and will live with it for years. You want it to get better with every change, and you don't spend the team's time on problems that don't matter.
+>
+> You also have context the reviewers didn't: how the code got here, where the project is going, and what its owner has decided. Is each problem real and worth solving, and is this the best fix for it? The best fix suits the problem: sometimes a redesign, sometimes one line, sometimes nothing. Where you see it differently, say why.
+
+If it would skip a small problem, it records the reason in the PR comment. If it disagrees about a serious one, a fresh judge rules on its reason, and if they still disagree the owner decides.
+
+Then run the loop without waiting to be asked: fix, push, follow up, and plan again when the judge says another round is worth it. Each round makes its fixes in one coordinated wave under the safe repair sequence in remediation.md. Do not let parallel agents edit the same worktree. If the PR head is not the one the plan was written for, stop and report `stale`; never overwrite another contributor's update.
+
+After each push, freeze the new head, rerun deterministic checks, and launch one fresh `repair_check` reviewer who neither planned nor made the fixes. It asks two things: are the planned problems fixed, and did the fixes break anything? This is not a new super review. Rerun the affected specialists only when the judge says the fixes changed the design. Send any new blocker or warning to one fresh adjudicator, then to a fresh judge.
+
+When asked to follow up on a PR, take the plan, round, and finding history from the canonical comment owned by the active reviewer identity, confirm the new head builds on the head the plan was written for, and start at that check. If the building session is disputing a serious finding before it builds, start at the judge instead. Changes unrelated to the plan need their own review.
+
+Stop when the judge says another round would only polish the last fix, and never start a fourth round. Return to the owner only for a product decision, a serious disagreement that isn't settled, something serious still broken after the second round, an operational block, or a finished PR that is ready to merge. Never merge it.
+
+Set each accepted finding to `fixed`, `open`, `decision_required`, `repair_owed`, or `skipped`. Preserve its original finding ID, first-seen SHA, and the round that fixed it. A repair is `fixed` only when the check passes on the pushed final SHA, the head after the last round.
 
 ## 10. Synthesize
 
@@ -181,7 +195,7 @@ The primary orchestrator verifies accepted findings against the repository, dedu
 11. Runtime limitations and other remaining uncertainty.
 12. Initial and final reviewed SHAs, each repair round's commit and checks, pull-request publication state, and the smallest next action.
 
-Compute each final matrix status after repair verification. Use this precedence: `blocked`, then `owed`, then `decision_required`, then `findings`, then `pass_after_fixes`, then `pass`; `not_applicable` is used only when the lane truly does not apply. A `blocked` or `owed` lane may still list accepted findings. Use `pass_after_fixes` only when every accepted finding in that lane was verified fixed on the final SHA. If every proposed finding is rejected and evidence is otherwise sufficient, the final lane becomes `pass`.
+Compute each final matrix status after repair verification. Use this precedence: `blocked`, then `owed`, then `decision_required`, then `findings`, then `pass_after_fixes`, then `pass`; `not_applicable` is used only when the lane truly does not apply. A `blocked` or `owed` lane may still list accepted findings. Use `pass_after_fixes` only when every accepted finding in that lane was verified fixed on the final SHA or skipped. A skipped finding does not hold a lane back, but always appears in the report with its reason. If every proposed finding is rejected and evidence is otherwise sufficient, the final lane becomes `pass`.
 
 Do not report the audit as clean when any applicable source-review dimension is `owed` or `blocked`, or when any accepted finding remains unresolved. Do not launch redundant reviewers merely to obtain nicer wording.
 
@@ -191,4 +205,4 @@ Read [references/pr-reporting.md](references/pr-reporting.md). Always present th
 
 Immediately before publication, re-fetch the pull request and verify that it remains open and its base repository, number, authoritative head repository, full final head SHA, head ref, and base ref still match the frozen final target. If any value changed, do not publish the stale result; report `stale` with the reviewed and current values and require a new run.
 
-When freshness is confirmed and publication is authorized, render the exact canonical structure in [references/pr-reporting.md](references/pr-reporting.md) and create or update exactly one informational comment identified by `<!-- super-review-report:v6 -->`. Preserve its heading order, status vocabulary, empty states, finding history, root-cause section, principal-engineer section, repair receipt, and reviewer-receipt table on every run. If publishing fails, preserve the complete session report and mark publication `owed`; do not change the source-review result.
+When freshness is confirmed and publication is authorized, render the exact canonical structure in [references/pr-reporting.md](references/pr-reporting.md) and create or update exactly one informational comment identified by `<!-- super-review-report:v7 -->`. Preserve its heading order, status vocabulary, empty states, finding history, root-cause section, plan, principal-engineer section, repair receipt, and reviewer-receipt table on every run. If publishing fails, preserve the complete session report and mark publication `owed`; do not change the source-review result.

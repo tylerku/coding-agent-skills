@@ -15,10 +15,10 @@ Always return the complete review in the active session. Pull-request publicatio
 Use exactly one comment containing this marker as its first line:
 
 ```html
-<!-- super-review-report:v6 -->
+<!-- super-review-report:v7 -->
 ```
 
-Search first for the v6 marker. For migration, also search for `<!-- super-review-report:v5 -->`, `<!-- super-review-report:v4 -->`, `<!-- super-review-report:v3 -->`, `<!-- super-review-report:v2 -->`, and `<!-- super-review-report:v1 -->`. Update an existing marked comment only when it is owned by the active reviewer identity; replace an owned older comment in place with the v6 structure and marker. Otherwise create one new v6 comment. Never edit another author's marked comment and never append a fresh comment on every rerun.
+Search first for the v7 marker. For migration, also search for `<!-- super-review-report:v6 -->`, `<!-- super-review-report:v5 -->`, `<!-- super-review-report:v4 -->`, `<!-- super-review-report:v3 -->`, `<!-- super-review-report:v2 -->`, and `<!-- super-review-report:v1 -->`. Update an existing marked comment only when it is owned by the active reviewer identity; replace an owned older comment in place with the v7 structure and marker. Otherwise create one new v7 comment. Never edit another author's marked comment and never append a fresh comment on every rerun.
 
 ## Fixed rendering contract
 
@@ -28,7 +28,7 @@ Allowed values:
 
 - Overall state: `PASS`, `PASS_WITH_FIXES`, `FINDINGS`, `DECISION_REQUIRED`, `OWED`, `BLOCKED`.
 - Dimension state: `PASS`, `PASS_AFTER_FIXES`, `FINDINGS`, `DECISION_REQUIRED`, `NOT_APPLICABLE`, `OWED`, `BLOCKED`.
-- Finding resolution: `FIXED`, `OPEN`, `DECISION_REQUIRED`, `REPAIR_OWED`.
+- Finding resolution: `FIXED`, `OPEN`, `DECISION_REQUIRED`, `REPAIR_OWED`, `SKIPPED`.
 - Check result: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`.
 - Adjudication state: `COMPLETED`, `NOT_REQUIRED`, `OWED`.
 - Root-cause analysis state: `COMPLETED`, `NOT_REQUIRED`, `OWED`.
@@ -46,7 +46,7 @@ Apply these formatting rules on every run:
 - Do not add emojis, badges, extra headings, generated-by signatures, or prose outside the template.
 
 ````markdown
-<!-- super-review-report:v6 -->
+<!-- super-review-report:v7 -->
 ## Super Review
 
 | State | Initial head | Final head | Base | Profile | Reviewed at |
@@ -57,9 +57,9 @@ Apply these formatting rules on every run:
 
 ### Remediation summary
 
-| Accepted | Fixed | Open | Decision required | Repair owed | Repair commit |
-| --- | --- | --- | --- | --- | --- |
-| {{accepted_count}} | {{fixed_count}} | {{open_count}} | {{decision_count}} | {{repair_owed_count}} | {{repair_commit_links_by_round_or_not_applicable}} |
+| Accepted | Fixed | Open | Decision required | Repair owed | Skipped | Repair commit |
+| --- | --- | --- | --- | --- | --- | --- |
+| {{accepted_count}} | {{fixed_count}} | {{open_count}} | {{decision_count}} | {{repair_owed_count}} | {{skipped_count}} | {{repair_commit_links_by_round_or_not_applicable}} |
 
 ### Quality matrix
 
@@ -92,6 +92,10 @@ Apply these formatting rules on every run:
 
 {{repair_owed_entries_or_none}}
 
+#### Skipped
+
+{{skipped_entries_or_none}}
+
 #### Improvements
 
 {{improvement_entries_or_none}}
@@ -99,6 +103,10 @@ Apply these formatting rules on every run:
 ### Root causes
 
 {{root_cause_entries_or_none}}
+
+### Plan
+
+{{plan_or_none}}
 
 ### Principal engineer perspective
 
@@ -131,7 +139,7 @@ Apply these formatting rules on every run:
 - **Historical context:** {{material_history_and_effect_or_none}}
 - **Implementation inventory:** {{operations_swept_and_duplicates_found_or_owed}}
 - **Adjudication:** {{adjudication_state}} — {{concise_result_or_reason}}
-- **Root-cause analysis:** {{root_cause_state}} — {{clusters_independent_count_and_trigger_or_reason}}
+- **Root-cause analysis:** {{root_cause_state}} — {{judge_verdict_per_round_clusters_and_independent_count_or_reason}}
 - **Repair verification:** {{verification_summary_or_not_required}}
 - **Rejected findings:** {{ids_and_short_reasons_or_none}}
 - **Follow-ups:** {{ids_and_short_reasons_or_none}}
@@ -168,6 +176,29 @@ Open, decision-required, and repair-owed entries use this shape:
 - **{{finding_id}} — {{title}}** (`{{severity}}`, `{{confidence_percent}}%`) — **{{OPEN_OR_DECISION_REQUIRED_OR_REPAIR_OWED}}** — {{impact}}
   - Evidence: [first seen at `{{first_seen_short_sha}}`]({{immutable_first_seen_sha_line_url}})
   - {{Smallest_fix_or_decision_needed_or_owed_action}}: {{specific_next_step}}
+```
+
+Skipped entries use this shape:
+
+```markdown
+- **{{finding_id}} — {{title}}** (`{{severity}}`) — **SKIPPED** by {{judge_or_building_session_or_both}} — {{reason}}
+```
+
+The plan holds the fixes not yet built and checked, and is `None.` once nothing is left to build. It must stand on its own: the session that builds it may never have read this skill. When a building session makes the fixes, start the plan with this text exactly; otherwise start at the judge's verdict:
+
+```markdown
+> Before you build anything, look at this plan as the head of engineering who owns this codebase and will live with it for years. You want it to get better with every change, and you don't spend the team's time on problems that don't matter.
+>
+> You also have context the reviewers didn't: how the code got here, where the project is going, and what its owner has decided. Is each problem real and worth solving, and is this the best fix for it? The best fix suits the problem: sometimes a redesign, sometimes one line, sometimes nothing. Where you see it differently, say why.
+
+Build the fixes you agree with on this PR's branch, starting from `{{planned_head_full_sha}}`, run the project's checks, and push one normal commit. Then ask for a super-review follow-up on this PR in a fresh context, and include anything you skipped or did differently and why. If you disagree about a problem marked serious, ask for that ruling before you build around it. Keep going without waiting to be asked until the review says it is finished or needs the owner. Do not merge.
+
+**Round {{round}} of at most 3. Judge: {{verdict}}** — {{reasoning}}
+
+- **{{root_cause_or_finding_id}} — {{title}}** ({{serious_or_small}}) — {{why_it_is_worth_fixing}}
+  - Fix: {{target_design_and_what_gets_deleted}}
+  - Done when: {{observable_result_and_tests}}
+- **{{serious_finding_the_judge_would_skip}} — {{title}}** (serious) — the judge would skip this: {{reason}}. Say whether you agree.
 ```
 
 Root-cause entries use this shape. Member findings still appear under Findings with their own resolution state; this section shows what they had in common and what was done about it:

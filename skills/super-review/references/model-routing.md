@@ -46,7 +46,7 @@ A plain “Run $super-review” uses Economy. Request separate specialists with 
 - Give each group a common factual packet: frozen target and acceptance criteria, applicable project instructions, relevant changed and adjacent paths, and collected deterministic evidence. Add all assigned role rubrics. Exclude builder rationale and other reviewers' conclusions. Reuse factual evidence, not another reviewer's judgments; inspect original source as needed.
 - Every assigned dimension receives its own evidence, findings, unknowns, and status under `output-contract.md`. Group members share context and are not independent reviews of one another; reviewers remain independent of the builder and other groups. Keep historical and mechanical evidence separate from dimension conclusions, and preserve all eight rows in the final matrix.
 - Keep consolidated adjudication in a separate fresh invocation when required. Never reuse a proposing reviewer as its own adjudicator. Run root-cause analysis, when required, in its own fresh invocation after adjudication; never fold it into the adjudicator, the principal engineer, or a dimension group. Avoid additional delegated extraction, rule-discovery, or citation helpers in Economy when the orchestrator or assigned group can perform that work.
-- After repairs, apply the same grouping only to dimensions with accepted findings or materially affected scope. Use fresh verification contexts at the final SHA; include relevant helper work when affected, and carry unchanged passing lanes forward with their recorded basis. Do not rerun an unaffected dimension merely because it shared a group.
+- After repairs, run the single `repair_check` reviewer in its own fresh invocation. When the judge says the fixes changed the design, also rerun the affected dimensions with the same grouping at the new head. Carry unchanged passing lanes forward with their recorded basis.
 
 The documentation role defaults to `routine` capability with `high` reasoning and is launched only when documentation applies. When judging documentation depends on subtle security, payment, migration, concurrency, or distributed-system behavior, route the underlying factual question to the corresponding higher-capability specialist or consolidated adjudicator rather than silently upgrading documentation prose review into system adjudication.
 
@@ -72,6 +72,7 @@ For a Claude review using the Balanced profile, resolve each role to the followi
 | `citation_validation` | `claude-sonnet-5-5` | `high` | `super-review-routine-high` |
 | `principal_engineer` | `claude-opus-5-5` | `high` | `super-review-frontier-high` |
 | `root_cause_analysis` | `claude-opus-5-5` | `high` | `super-review-frontier-high` |
+| `repair_check` | `claude-opus-5-5` | `high` | `super-review-frontier-high` |
 | `critical_finding_adjudication` | `claude-opus-5-5` | `high` | `super-review-frontier-high` |
 | `synthesis` | `claude-opus-5-5` | `high` | Orchestrator; do not spawn another reviewer |
 
