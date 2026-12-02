@@ -57,9 +57,15 @@ Apply these formatting rules on every run:
 
 ### Remediation summary
 
-| Accepted | Fixed | Open | Decision required | Repair owed | Skipped | Repair commit |
-| --- | --- | --- | --- | --- | --- | --- |
-| {{accepted_count}} | {{fixed_count}} | {{open_count}} | {{decision_count}} | {{repair_owed_count}} | {{skipped_count}} | {{repair_commit_links_by_round_or_not_applicable}} |
+| Accepted | Fixed | Open | Decision required | Repair owed | Skipped |
+| --- | --- | --- | --- | --- | --- |
+| {{accepted_count}} | {{fixed_count}} | {{open_count}} | {{decision_count}} | {{repair_owed_count}} | {{skipped_count}} |
+
+### Rounds
+
+| Round | Judge | Result | Commit |
+| --- | --- | --- | --- |
+| {{round}} | {{judge_verdict}} | {{fixed_skipped_and_new_problem_counts_or_waiting_to_be_built}} | {{commit_link_or_none}} |
 
 ### Quality matrix
 
@@ -128,8 +134,7 @@ Apply these formatting rules on every run:
 | Repair workspace | {{isolated_worktree_or_clean_checkout_or_not_applicable}} |
 | Push target | {{authoritative_head_repository_and_ref_or_not_applicable}} |
 | Auto-fix disposition | {{root_cause_and_independent_ids_with_disposition_or_none}} |
-| Repair rounds | {{rounds_run_of_three_and_stop_reason_or_not_applicable}} |
-| Repair commit and push | {{per_round_commit_push_result_or_not_applicable}} |
+| Stop reason | {{why_the_rounds_ended_or_not_applicable}} |
 | Final PR head | {{final_full_sha}} |
 | Post-repair review | {{per_round_rerun_dimensions_carried_lanes_and_result_or_not_applicable}} |
 
@@ -177,6 +182,8 @@ Open, decision-required, and repair-owed entries use this shape:
   - Evidence: [first seen at `{{first_seen_short_sha}}`]({{immutable_first_seen_sha_line_url}})
   - {{Smallest_fix_or_decision_needed_or_owed_action}}: {{specific_next_step}}
 ```
+
+The Rounds table has one row per round in order, including one whose plan is waiting to be built. Keep earlier rows on every update. Use `None.` instead of the table when the judge did not run.
 
 Skipped entries use this shape:
 
