@@ -146,7 +146,7 @@ Classify each finding as `accepted`, `rejected`, `follow_up`, or `escalated`. Pr
 
 ## 8. Trace Root Causes
 
-Read [references/root-cause.md](references/root-cause.md). Accepted findings are symptoms; this stage looks at them as a set and asks what about the way the code was built let them exist. Run it when two or more blockers or warnings were accepted, or when any accepted finding touches code that was already repaired earlier in this PR's history (an earlier repair round, super-review run, auto review, or review comment). Otherwise record it as `not_required`.
+Read [references/root-cause.md](references/root-cause.md). Accepted findings are symptoms; this stage looks at them as a set and asks what about the way the code was built let them exist. Run it when two or more blockers or warnings were accepted, or when any accepted finding touches code that was already repaired earlier in this PR's history (an earlier repair round, super-review run, auto review, or review comment), or when repair will run on a PR with earlier review-driven fix commits. Before any such repair round, its report must include a convergence verdict. Otherwise record it as `not_required`.
 
 Launch one fresh `root_cause_analysis` reviewer. Never reuse a proposing specialist, the principal engineer, or the adjudicator. Give it the contract, every accepted finding, the principal engineer's problem statement and sketch when available, and the recurrence record for this PR. It clusters findings by shared mechanism, traces each cluster to a design property, audits the whole hotspot for accreted coordination, and returns a structural fix per cluster that resolves its members by construction. Findings with no shared cause stay `independent`.
 

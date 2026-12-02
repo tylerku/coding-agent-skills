@@ -11,6 +11,7 @@ Run it after initial adjudication, and again before every later repair round, wh
 - Two or more accepted blockers or warnings exist.
 - An accepted finding touches code that an earlier repair round, an earlier super-review run, an earlier auto review, or an earlier review comment on this PR already repaired. This is a recurrence: the area has been patched before and is still producing defects.
 - Post-repair verification proposes a new finding in code a repair round just changed.
+- Repair is about to run on a PR whose history already has review-driven fix commits (auto reviews, earlier super-review runs, review-comment fixes).
 
 Otherwise record it as `not_required` with the reason. A single isolated finding with no recurrence still gets the repair discipline in [remediation.md](remediation.md), including "fix the class, not the instance."
 
@@ -45,6 +46,10 @@ Give it:
 7. **Name the decisions.** If the target design requires a product, data, API, or ownership choice the contract does not settle, state the exact question and the options. Do not choose for the owner.
 
 Evidence standard: every root-cause claim cites the code that shows the shared mechanism and explains, for each member, how that mechanism produced it. A cluster held together only by topic ("all about focus") is not a root cause. If the claimed cause would not have prevented a member, drop that member from the cluster.
+
+## Convergence verdict
+
+Whenever a repair round follows an earlier one, or the recurrence record shows earlier review-driven fixes, also answer one question as a principal engineer would: is this PR's code converging, with each round of fixes leaving it simpler and more coherent, or is it accumulating patches? Weigh the earlier fix commits and their diffs, the new findings and proposed fixes, and how production lines, refs, flags, special cases, and duplicated state in the repaired areas have changed. What matters is your judgment. Replacing an earlier patch with a deeper, simpler fix is convergence; fixes stacking on fixes, complexity growing without reason, rounds undoing each other, and design or behavior changes made without the owner are not. Return `proceed`, `rework` (for example, replace an earlier fix with the deeper one rather than patch on top of it), `escalate` (an owner design or behavior call), or `stop`, with your reasoning.
 
 ## Output
 
