@@ -46,7 +46,7 @@ It answers these questions, in its own words:
 - Did the fixes break anything that worked?
 - Is the code simpler or clearer than before, or did the fixes add patchwork of their own?
 
-This isn't a new review of the whole PR.
+This isn't a new review of the whole PR. The job is to find out whether the fixes work and are safe to merge. If they are, say so instead of looking for rarer cases.
 
 ## Pick up a review partway through
 

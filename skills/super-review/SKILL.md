@@ -2,7 +2,7 @@
 name: super-review
 description: Resolve or safely create a draft GitHub pull request, run a comprehensive provider-neutral code review, plan the fixes worth making, have the session that built the code make them (or make them itself), verify the resulting head, and publish standard review state. Use for an explicitly requested super review, exhaustive PR review, or comprehensive quality audit, or to follow up on a PR after its super-review plan was built. Do not use for an ordinary narrow review or as a substitute for product smoke testing.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
 ---
 
 # Super Review
