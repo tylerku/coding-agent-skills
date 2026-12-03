@@ -149,7 +149,8 @@ The `root_cause_analysis` reviewer returns one report in this shape. Follow [roo
   "judgment": {
     "verdict": "proceed|replace|escalate|stop",
     "reasoning": "evidence and judgment",
-    "skip": [{ "finding_id": "CORR-3", "serious": false, "reason": "why it is not worth fixing" }],
+    "skip": [{ "finding_id": "CORR-3", "reason": "why it is not worth fixing" }],
+    "fix_before_merge": ["finding IDs that have to be fixed before merge"],
     "design_changed": false
   },
   "root_causes": [

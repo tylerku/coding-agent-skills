@@ -25,13 +25,14 @@ Give it:
 Before designing any fix, look at the findings as the head of engineering who owns this codebase and will live with it for years. You want it to get better with every change, and you don't spend the team's time on problems that don't matter.
 
 - **Is each problem worth fixing?** A finding can be true and still not matter. Weigh who would really run into it, what it would cost them, and what the fix would add to the code. "Skip it" is a real answer. Harmful input from an attacker still counts as real. Ask the same of latent members.
+- **Does it have to be fixed before the PR merges?** Answer for each finding worth fixing, not for its root cause. If yes, the building session can't skip it without a fresh judge's agreement or a decision the owner already made.
 - **What is the best fix?** It suits the problem: sometimes a redesign, sometimes one line. When a product decision would remove the problem altogether, escalate that decision instead of building around it.
 - **Is the code converging?** When the PR has earlier fixes, ask whether each round leaves the code simpler and more coherent or is accumulating patches. Weigh the earlier fix diffs and how production lines, refs, flags, special cases, and duplicated state have changed. Replacing an earlier patch with a deeper fix is convergence; fixes stacking on fixes, rounds undoing each other, and design or behavior changes made without the owner are not.
-- **Is another round worth it?** After the first, ask whether it would make the code meaningfully better or only polish the last fix. Redesigning what the last round just built needs a strong reason; when that round broke something, look for the smallest fix that clears it first.
+- **Is another round worth it?** After the first, ask whether it would make the code meaningfully better or only polish the last fix. When the last round broke something, look for the smallest fix that clears it first.
 
-Return `proceed`, `replace` (the plan replaces earlier patches instead of adding to them), `escalate` (an owner decision comes first), or `stop`, with your reasoning, the findings to skip and why, and whether the fixes change the design enough, such as a new endpoint, permission, or stored field, that the affected specialists should review it again. Then apply the method below to what is worth fixing.
+Return `proceed`, `replace` (the plan replaces earlier patches instead of adding to them), `escalate` (an owner decision comes first), or `stop`, with your reasoning, the findings to skip and why, the findings that have to be fixed before merge, and whether the fixes change the design enough that the affected specialists should review it again. Then apply the method below to what is worth fixing.
 
-When the building session disputes a serious finding, a fresh judge rules on its reason the same way, and escalates only what the owner alone can decide.
+When the building session asks for a ruling, a fresh judge rules on its reason the same way, and escalates only what the owner alone can decide.
 
 ## Method
 

@@ -204,14 +204,14 @@ The plan holds the fixes not yet built and checked. Once a round is built, repla
 >
 > You also have context the reviewers didn't: how the code got here, where the project is going, and what its owner has decided. Is each problem real and worth solving, and is this the best fix for it? The best fix suits the problem: sometimes a redesign, sometimes one line, sometimes nothing. Where you see it differently, say why.
 
-Build the fixes you agree with on this PR's branch, starting from `{{planned_head_full_sha}}`, run the project's checks, and push one normal commit. Then ask for a super-review follow-up on this PR in a fresh context, and include anything you skipped or did differently and why. If you disagree about a problem marked serious, ask for that ruling before you build around it. Keep going without waiting to be asked until the review says it is finished or needs the owner. Do not merge the PR.
+Build the fixes you agree with on this PR's branch, starting from `{{planned_head_full_sha}}`, run the project's checks, and push one normal commit. Then ask for a super-review follow-up on this PR in a fresh context, and include anything you skipped or did differently and why. If you disagree about a problem marked "fix before merge", or about one the judge would skip, ask for a fresh judge's ruling before you build. Keep going without waiting to be asked until the review says it is finished or needs the owner. Do not merge the PR.
 
 **Round {{round}} of at most 3. Judge: {{verdict}}** — {{reasoning}}
 
-- **{{root_cause_or_finding_id}} — {{title}}** ({{serious_or_small}}) — {{why_it_is_worth_fixing}}
+- **{{root_cause_or_finding_id}} — {{title}}** (fix before merge: {{finding_ids_or_none}}) — {{why_it_is_worth_fixing}}
   - Fix: {{target_design_and_what_gets_deleted}}
   - Done when: {{observable_result_and_tests}}
-- **{{serious_finding_the_judge_would_skip}} — {{title}}** (serious) — the judge would skip this: {{reason}}. Say whether you agree.
+- **{{finding_the_judge_would_skip}} — {{title}}** — the judge would skip this: {{reason}}. Say whether you agree.
 ```
 
 Root-cause entries use this shape. Member findings still appear under Findings with their own resolution state; this section shows what they had in common and what was done about it:

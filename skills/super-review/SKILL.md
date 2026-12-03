@@ -152,7 +152,7 @@ Launch one fresh `root_cause_analysis` reviewer as the judge. Never reuse a prop
 
 The orchestrator verifies each cluster against the code before repair and discloses any cluster it rejects. From here on, the unit of repair for a clustered finding is its root cause. Never patch an individual member of a cluster.
 
-Classify every root-cause fix and every `independent` finding as `auto_fix`, `decision_required`, `repair_owed`, or `skip` under [references/remediation.md](references/remediation.md); members of a cluster take their root fix's disposition. The `auto_fix` work is the plan. Improvements are report-only unless the user requests them or the judge adds a small one under remediation.md.
+Classify every root-cause fix and every `independent` finding as `auto_fix`, `decision_required`, `repair_owed`, or `skip` under [references/remediation.md](references/remediation.md); members of a cluster take their root fix's disposition. The `auto_fix` work is the plan. Improvements are report-only unless the user requests them or the judge and the building session agree one is worth making under remediation.md.
 
 ## 9. Make the Fixes and Follow Up
 
@@ -166,15 +166,15 @@ The building session judges the plan before it builds anything:
 >
 > You also have context the reviewers didn't: how the code got here, where the project is going, and what its owner has decided. Is each problem real and worth solving, and is this the best fix for it? The best fix suits the problem: sometimes a redesign, sometimes one line, sometimes nothing. Where you see it differently, say why.
 
-If it would skip a small problem, it records the reason in the PR comment. If it disagrees about a serious one, a fresh judge rules on its reason before it builds, and that ruling settles it unless it turns on a choice only the owner can make. A decision the owner already made, cited to where they made it, settles the problem too.
+It can skip a problem by recording the reason in the PR comment, unless the judge said it has to be fixed before merge. If it disagrees about one of those, or about something the judge skipped, a fresh judge rules on its reason before it builds, and that ruling settles it unless it turns on a choice only the owner can make. A decision the owner already made, cited to where they made it, settles the problem too.
 
 Then run the loop without waiting to be asked: fix, push, follow up, and plan again when the judge says another round is worth it. Each round makes its fixes in one coordinated wave under the safe repair sequence in remediation.md. Do not let parallel agents edit the same worktree. If the PR head is not the one the plan was written for, stop and report `stale`; never overwrite another contributor's update.
 
-After each push, freeze the new head, rerun deterministic checks, and launch one fresh `repair_check` reviewer who neither planned nor made the fixes. It asks two things: are the planned problems fixed, and did the fixes break anything? This is not a new super review. Rerun the affected specialists only when the judge says the fixes changed the design. Send any new blocker or warning to one fresh adjudicator, then to a fresh judge. A remark about wording is an improvement unless following the text would cause harm.
+After each push, freeze the new head, rerun deterministic checks, and launch one fresh `repair_check` reviewer who neither planned nor made the fixes. It asks two things: are the planned problems fixed, and did the fixes break anything? This is not a new super review. Rerun the affected specialists only when the judge says the fixes changed the design. Send any new blocker or warning to one fresh adjudicator, then to a fresh judge.
 
-When asked to follow up on a PR, take the plan, round, and finding history from the canonical comment owned by the active reviewer identity, confirm the new head builds on the head the plan was written for, and start at that check. If the building session is disputing a serious finding before it builds, start at the judge instead. Changes unrelated to the plan need their own review.
+When asked to follow up on a PR, take the plan, round, and finding history from the canonical comment owned by the active reviewer identity, confirm the new head builds on the head the plan was written for, and start at that check. If the building session is asking for a ruling before it builds, start at the judge instead. Changes unrelated to the plan need their own review.
 
-Stop when the judge says another round would only polish the last fix, and never start a fourth round. Return to the owner only for a product, rollout, or risk decision, something serious still broken after the second round that a small, contained fix won't clear, an operational block, or a finished PR that is ready to merge. Bring everything that needs them as a few plain questions, each with your recommendation. Never merge the PR.
+Stop when the judge says another round would only polish the last fix, and never start a fourth round. Return to the owner only for a product, rollout, or risk decision, a problem that has to be fixed before merge but is still there when the rounds end, an operational block, or a finished PR that is ready to merge. Bring everything that needs them as a few plain questions, each with your recommendation. Never merge the PR.
 
 Set each accepted finding to `fixed`, `open`, `decision_required`, `repair_owed`, or `skipped`. Preserve its original finding ID, first-seen SHA, and the round that fixed it. A repair is `fixed` only when the check passes on the pushed final SHA, the head after the last round.
 
