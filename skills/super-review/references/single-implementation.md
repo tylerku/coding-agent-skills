@@ -1,6 +1,6 @@
 # One Implementation Per Operation
 
-A codebase drifts when the same operation exists in several places: two functions that check a Stripe refund's status, six payout paths that each decide whether a payout is held, four writers of a payment's refund totals that each lock their own way. Each copy starts out correct. Then a new rule is added to some copies and not others, and every later change has to remember all of them. Review findings then arrive one path at a time, round after round, and each one gets patched where it was reported.
+A codebase drifts when the same operation exists in several places: two functions that check an outside service's status, six paths that each decide whether an order can ship, four writers of the same total that each lock their own way. Each copy starts out correct. Then a new rule is added to some copies and not others, and every later change has to remember all of them. Review findings then arrive one path at a time, round after round, and each one gets patched where it was reported.
 
 These copies rarely look alike. They use different names, different queries, and different shapes, so text-similarity tools and a diff-only review miss them. Find them by what they do, across the whole repository.
 
@@ -10,9 +10,9 @@ The architecture lane owns this sweep. Its result is required evidence: an archi
 
 List every operation the change adds or modifies that does one of these, named in domain terms rather than by function name:
 
-- **Decides** something about a domain object: eligibility, whether a payout is held, whether a refund is allowed, a price, a fee split, access or permission, a status transition.
-- **Reads external state:** calls a third-party API to learn a status, for example retrieving a Stripe refund, dispute, payment intent, or transfer.
-- **Writes shared state:** sets a persisted field, status, or total that other code also reads, or performs an external side effect such as a transfer, refund, message, or email.
+- **Decides** something about a domain object: eligibility, whether an order can ship, a price, access or permission, a status transition.
+- **Reads external state:** calls a third-party API to learn a status, for example retrieving a payment, shipment, or sync job.
+- **Writes shared state:** sets a persisted field, status, or total that other code also reads, or performs an external side effect such as a payment, message, or email.
 - **Derives a value** that is shown or stored elsewhere: a computed total, a label, a display status.
 
 Skip pure presentation glue, test helpers, and one-line local transformations.
@@ -21,7 +21,7 @@ Skip pure presentation glue, test helpers, and one-line local transformations.
 
 For each operation, search the whole repository, not just the diff, for every other place that does the same thing. Use more than one handle, because the copies do not share names:
 
-- the domain nouns and verbs ("refund", "held", "payout", "eligible");
+- the domain nouns and verbs ("order", "ship", "eligible");
 - every write to the same table, column, or field, including through ORM update calls;
 - every call to the same external API method or SDK client;
 - every assignment or comparison of the same status or enum values;
@@ -38,7 +38,7 @@ The sweep searches the whole repository; it does not read it. Keep it cheap:
 - **Narrow broad handles.** When a handle matches more than about 30 files, it is too broad. Narrow it with the domain object, the field or method name, or a path, rather than paging through the results. Record the handle you narrowed and how.
 - **Read the function, not the file.** At each candidate, read the enclosing function or method and what it calls for the rule in question. Open more only when the rule depends on it.
 - **Skip code that cannot hold a live copy.** Exclude vendored dependencies, generated code, build output, lockfiles, snapshots, and applied migrations. Include tests only to confirm which behavior is pinned, not as implementations.
-- **Cap the operations.** Sweep at most 8 operations per review. When the change touches more, sweep first the ones that move money, decide authorization, or write payout, refund, or other persisted status, then external reads, then derived values. List the rest in the inventory as `not_swept` with the reason. Unswept operations are disclosed, not silently dropped, and they never support a `pass` claim of "no duplication."
+- **Cap the operations.** Sweep at most 8 operations per review. When the change touches more, sweep first the ones that move money, decide authorization, or write persisted status, then external reads, then derived values. List the rest in the inventory as `not_swept` with the reason. Unswept operations are disclosed, not silently dropped, and they never support a `pass` claim of "no duplication."
 - **Reuse, do not repeat.** Use the write-site and call-site inventory from deterministic evidence instead of re-running the same searches. Verification reviewers after a repair round sweep only the operations the repair changed.
 
 ## What to record
@@ -55,7 +55,7 @@ Return an `implementation_inventory` in the architecture report (see [output-con
 
 Severity:
 
-- At least `warning` when two or more implementations decide, read, or write money, authorization, payout or refund state, persisted status, or external side effects, and they could disagree. Show the differing rules or the missing rule.
+- At least `warning` when two or more implementations decide, read, or write money, authorization, persisted status, or external side effects, and they could disagree. Show the differing rules or the missing rule.
 - `blocker` when a demonstrated disagreement can move money, grant access, or corrupt persisted state on a reachable path.
 - `improvement` for duplicated pure helpers or display logic that cannot cause a wrong decision or write.
 

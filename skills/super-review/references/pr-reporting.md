@@ -55,6 +55,10 @@ Apply these formatting rules on every run:
 
 {{one_or_two_sentence_conclusion}}
 
+### Needed from the owner
+
+{{owner_questions_or_none}}
+
 ### Remediation summary
 
 | Accepted | Fixed | Open | Decision required | Repair owed | Skipped |
@@ -183,22 +187,24 @@ Open, decision-required, and repair-owed entries use this shape:
   - {{Smallest_fix_or_decision_needed_or_owed_action}}: {{specific_next_step}}
 ```
 
+Owner questions are numbered, in plain language, and few: findings that share an answer share a question. Each gives the options, what happens if nothing is done, your recommendation, and the finding IDs it settles.
+
 The Rounds table has one row per round in order, including one whose plan is waiting to be built. Keep earlier rows on every update. Use `None.` instead of the table when the judge did not run.
 
 Skipped entries use this shape:
 
 ```markdown
-- **{{finding_id}} — {{title}}** (`{{severity}}`) — **SKIPPED** by {{judge_or_building_session_or_both}} — {{reason}}
+- **{{finding_id}} — {{title}}** (`{{severity}}`) — **SKIPPED** by {{judge_or_building_session_or_both_or_owner}} — {{reason}}
 ```
 
-The plan holds the fixes not yet built and checked, and is `None.` once nothing is left to build. It must stand on its own: the session that builds it may never have read this skill. When a building session makes the fixes, start the plan with this text exactly; otherwise start at the judge's verdict:
+The plan holds the fixes not yet built and checked. Once a round is built, replace its plan with one line for each place the building session disagreed or did something different: what the judge asked for, what was done, and any ruling. With neither, it is `None.` An unbuilt plan must stand on its own: the session that builds it may never have read this skill. When a building session makes the fixes, start the plan with this text exactly; otherwise start at the judge's verdict:
 
 ```markdown
 > Before you build anything, look at this plan as the head of engineering who owns this codebase and will live with it for years. You want it to get better with every change, and you don't spend the team's time on problems that don't matter.
 >
 > You also have context the reviewers didn't: how the code got here, where the project is going, and what its owner has decided. Is each problem real and worth solving, and is this the best fix for it? The best fix suits the problem: sometimes a redesign, sometimes one line, sometimes nothing. Where you see it differently, say why.
 
-Build the fixes you agree with on this PR's branch, starting from `{{planned_head_full_sha}}`, run the project's checks, and push one normal commit. Then ask for a super-review follow-up on this PR in a fresh context, and include anything you skipped or did differently and why. If you disagree about a problem marked serious, ask for that ruling before you build around it. Keep going without waiting to be asked until the review says it is finished or needs the owner. Do not merge.
+Build the fixes you agree with on this PR's branch, starting from `{{planned_head_full_sha}}`, run the project's checks, and push one normal commit. Then ask for a super-review follow-up on this PR in a fresh context, and include anything you skipped or did differently and why. If you disagree about a problem marked serious, ask for that ruling before you build around it. Keep going without waiting to be asked until the review says it is finished or needs the owner. Do not merge the PR.
 
 **Round {{round}} of at most 3. Judge: {{verdict}}** — {{reasoning}}
 

@@ -36,13 +36,13 @@ The `architecture` report also carries an `implementation_inventory`, required w
 ```json
 "implementation_inventory": [
   {
-    "operation": "decide whether a payout is held",
+    "operation": "decide whether an order can ship",
     "kind": "decides|reads_external_state|writes_shared_state|derives_value",
     "swept": true,
     "not_swept_reason": "null, or why the operation cap left it out",
-    "search_handles": ["payout hold", "writes to Payout.status", "stripe.transfers.create"],
+    "search_handles": ["can ship", "writes to Order.status", "carrier.createShipment"],
     "implementations": [
-      { "path": "src/payouts/citySend.ts", "line": 88, "rule": "held when dispute open or refund unattributed", "changed_by_pr": true }
+      { "path": "src/orders/ship.ts", "line": 88, "rule": "ships when paid and in stock", "changed_by_pr": true }
     ],
     "agree": true,
     "finding_ids": []

@@ -27,11 +27,11 @@ Before designing any fix, look at the findings as the head of engineering who ow
 - **Is each problem worth fixing?** A finding can be true and still not matter. Weigh who would really run into it, what it would cost them, and what the fix would add to the code. "Skip it" is a real answer. Harmful input from an attacker still counts as real. Ask the same of latent members.
 - **What is the best fix?** It suits the problem: sometimes a redesign, sometimes one line. When a product decision would remove the problem altogether, escalate that decision instead of building around it.
 - **Is the code converging?** When the PR has earlier fixes, ask whether each round leaves the code simpler and more coherent or is accumulating patches. Weigh the earlier fix diffs and how production lines, refs, flags, special cases, and duplicated state have changed. Replacing an earlier patch with a deeper fix is convergence; fixes stacking on fixes, rounds undoing each other, and design or behavior changes made without the owner are not.
-- **Is another round worth it?** After the first, ask whether it would make the code meaningfully better or only polish the last fix.
+- **Is another round worth it?** After the first, ask whether it would make the code meaningfully better or only polish the last fix. Redesigning what the last round just built needs a strong reason; when that round broke something, look for the smallest fix that clears it first.
 
-Return `proceed`, `replace` (the plan replaces earlier patches instead of adding to them), `escalate` (an owner decision comes first), or `stop`, with your reasoning, the findings to skip and why, and whether the fixes change the design enough that the affected specialists should review it again. Then apply the method below to what is worth fixing.
+Return `proceed`, `replace` (the plan replaces earlier patches instead of adding to them), `escalate` (an owner decision comes first), or `stop`, with your reasoning, the findings to skip and why, and whether the fixes change the design enough, such as a new endpoint, permission, or stored field, that the affected specialists should review it again. Then apply the method below to what is worth fixing.
 
-When the building session disputes a serious finding, a fresh judge rules on its reason the same way.
+When the building session disputes a serious finding, a fresh judge rules on its reason the same way, and escalates only what the owner alone can decide.
 
 ## Method
 
@@ -40,7 +40,7 @@ When the building session disputes a serious finding, a fresh judge rules on its
    - one concern owned by several places, such as state copied into two components, or a result handled in two code paths;
    - coordination through side channels, such as page-wide listeners, timers, refs, or flags that components use to stay out of each other's way;
    - an invariant enforced per caller instead of at a choke point;
-   - the same operation implemented in several places, such as several payout paths each with their own hold check, or several writers of the same status, so a rule lands in some copies and not others (see [single-implementation.md](single-implementation.md));
+   - the same operation implemented in several places, such as several paths each with their own copy of a check, or several writers of the same status, so a rule lands in some copies and not others (see [single-implementation.md](single-implementation.md));
    - logic in the wrong layer, so each caller reimplements part of it;
    - an implicit ordering or lifecycle assumption that callers can violate;
    - a data model that can represent invalid states, so every reader needs a guard;
@@ -60,6 +60,6 @@ Return the record in [output-contract.md](output-contract.md#root-cause-report).
 ## How the result changes repair
 
 - The unit of repair for a clustered finding is its root cause, not the finding. Whoever makes the fixes receives the root-cause record (cause, target design, members as acceptance checks, latent members, tests to keep and add), not the member findings as a to-do list.
-- Do not patch an individual member of a root-cause cluster. If the root fix is `decision_required` or `repair_owed`, its members take the same state and wait. Ask the owner one question framed around the root cause and its options, not one question per finding.
+- Do not patch an individual member of a root-cause cluster. If the root fix is `decision_required` or `repair_owed`, its members take the same state and wait, except for a part the judge agrees stands on its own. Ask the owner one question framed around the root cause and its options, not one question per finding.
 - `independent` findings are repaired individually under the normal repair discipline.
 - Disposition for root fixes is defined in [remediation.md](remediation.md#root-cause-fixes).

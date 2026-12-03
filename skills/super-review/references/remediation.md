@@ -8,10 +8,12 @@ Assign exactly one disposition before editing to every root-cause fix from [root
 
 - `auto_fix`: the defect is reachable, the required behavior is established by an explicit requirement or unambiguous compatibility invariant, the fix that removes the cause is clear (for an `independent` finding, normally the smallest correct fix; for a cluster, the structural fix), the change remains within the PR's intent, and sufficient verification can run.
 - `decision_required`: more than one materially different product, architecture, security, data, compatibility, rollout, or ownership choice could reasonably resolve the finding, or the authoritative requirement is missing or conflicting.
-- `skip`: the finding is real but not worth fixing. The judge, or the building session, can skip a small finding by recording the reason. Skipping a serious one (a blocker, or anything that could realistically harm users, data, money, or security) takes both; otherwise it is `decision_required`. A finding is never dropped silently.
+- `skip`: the finding is real but not worth fixing. The judge, or the building session, can skip a small finding by recording the reason. Skipping a serious one takes both the building session and a judge, or a decision the owner already made; with no building session it is `decision_required`. A finding is never dropped silently.
+
+  Serious means it would realistically harm users, data, money, or security, weighing how likely it is against how bad it would be. A blocker label or a possible but very unlikely chain of events isn't enough; something an attacker could trigger is. Decide it for each finding, not for its root cause.
 - `repair_owed`: the correct fix is clear but branch permission, environment, dependency access, or required verification prevents completing and pushing it safely.
 
-Do not auto-fix an improvement unless the user explicitly includes improvements. A smell this PR introduced is a warning: `auto_fix` when the refactor stays within the PR's code, otherwise `decision_required`. Do not use confidence alone to decide repairability.
+Do not auto-fix an improvement unless the user explicitly includes improvements, or the judge and the building session agree on a fix of a few lines to something this PR introduced. A smell this PR introduced is a warning: `auto_fix` when the refactor stays within the PR's code, otherwise `decision_required`. Do not use confidence alone to decide repairability.
 
 Principal-engineer suggestions and owner questions are never repaired. An accepted principal-engineer finding that changes the overall approach, such as restructuring, re-homing logic, or redesigning a schema or API, is normally `decision_required` because it chooses among materially different designs. It is `auto_fix` only when the better approach is already established, for example by replacing a reimplementation with the existing in-repo capability it duplicates, or by applying an explicit project rule. When an accepted principal-engineer finding is a member of a root-cause cluster, the root fix's disposition under [Root-cause fixes](#root-cause-fixes) governs instead. Verify a repaired principal-engineer finding through its assigned dimension; do not rerun the principal engineer after repairs.
 
@@ -27,7 +29,7 @@ Findings labeled pre-existing or possibly deferred are `decision_required` unles
 
 Removing a builder choice or claim that changes user-visible behavior is always `decision_required`: ask "remove X, or keep it and fix it at cost Y?"
 
-While a root fix is `decision_required` or `repair_owed`, its members wait in the same state. Do not patch a member in the meantime: a stopgap on a structure about to be replaced is the patchwork this stage exists to prevent. If a member is a blocker that cannot wait, say so in the question so the owner can weigh it.
+While a root fix is `decision_required` or `repair_owed`, its members wait in the same state, except for a part the judge agrees stands on its own. Do not patch a member in the meantime: a stopgap on a structure about to be replaced is the patchwork this stage exists to prevent. If a member is a blocker that cannot wait, say so in the question so the owner can weigh it.
 
 Examples that are normally `auto_fix` when supported by the repository contract include introduced type errors, missing error handling with established behavior, stale-cache invalidation, logger-policy violations, accessible labels, clearly missing regression tests, and direct violations of an explicit convention.
 
@@ -40,7 +42,7 @@ Examples that normally require a decision include competing rollout strategies, 
 3. Implement all of the round's `auto_fix` findings in one coordinated wave, including focused tests and documentation required by those fixes, following the repair discipline below.
 4. Run the smallest authoritative focused checks for each repair, followed by broader checks required by the repository or affected surface.
 5. If verification fails, allow one bounded diagnostic correction inside the same wave. If it still fails, mark the finding `open` or `repair_owed` and do not push a knowingly failing repair.
-6. Re-fetch the PR head immediately before push. Push one ordinary commit per round to the exact head repository and head ref only when it still equals the head this run last froze. For a fork PR, never mistake a same-named branch in the base repository for the contributor's head branch. Never force-push or overwrite an intervening update.
+6. Re-fetch the PR head immediately before push. Push one ordinary commit per round, plus a merge of the base when the fixes need it, to the exact head repository and head ref only when it still equals the head this run last froze. For a fork PR, never mistake a same-named branch in the base repository for the contributor's head branch. Never force-push or overwrite an intervening update.
 7. Confirm the PR head now equals the pushed repair commit, freeze it as the round's head, and run the follow-up check. After the last round, that head is the final SHA.
 
 ## Repair rounds
@@ -49,7 +51,7 @@ An explicit super review may run up to three repair rounds. Each follows the saf
 
 - **Round 1** repairs the plan from the initial adjudication and judgment.
 - **Rounds 2 and 3** run only when the follow-up check found a new blocker or warning, or a planned problem that is not fixed, and the judge says another round is worth it. A finding in code a round just changed often means that round treated a symptom; the judge weighs it together with what earlier rounds fixed there. Earlier `decision_required`, `repair_owed`, and `skipped` findings stay as they are unless new evidence changes them.
-- **Stop** when the judge says so, when no `auto_fix` work remains, or after the third round. If something serious is still broken after the second round, go to the owner instead of starting a third. A user may set a lower limit; a higher one needs an explicit instruction.
+- **Stop** when the judge says so, when no `auto_fix` work remains, or after the third round. If something serious is still broken after the second round, start a third only when a small, contained fix clears it; otherwise go to the owner. A user may set a lower limit; a higher one needs an explicit instruction.
 - **Keep the history.** Record each round's repair commit, checks, verifiers, and the findings it fixed, so the report shows which round resolved what.
 
 When isolation is unavailable, use the existing checkout only if it is clean, exactly matches the PR head, and contains no unrelated user work. Record the chosen repair workspace and push target.
