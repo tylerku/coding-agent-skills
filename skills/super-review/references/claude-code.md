@@ -1,19 +1,19 @@
-# Claude Code Adapter
+# Running in Claude Code
 
-Invoke this skill as `/super-review` in Claude Code. The review contract, dimension rubrics, project overrides, severity rules, evidence requirements, and PR comment format remain unchanged.
+Start this skill with `/super-review`.
 
-## Specialist dispatch
+Use the `Agent` tool to run each reviewer agent, the verifier, the judge, and the agent that checks the fixes. Start a new agent for each one, not a fork, because a fork would carry over this conversation. A new agent knows only what you put in its prompt, so include everything "Reviewing" and "Deciding" say to give it. Run the reviewer agents at the same time when you can.
 
-- Use Claude Code's `Agent` tool for each applicable independent specialist, or each compatible Economy group, and for separate consolidated adjudication when required. Economy groups use the strongest required model and effort among their assigned roles, following `model-routing.md`; do not lower capability or create separate invocations for grouped helper work. Select `super-review-routine-high` for routine roles and `super-review-advanced-high` for advanced roles (both bound to Sonnet 5.5), and `super-review-frontier-high` for Opus 5.5, including the principal engineer, root-cause analysis, the repair check, and critical adjudication. The legacy `super-review-frontier-maximum` agent is a compatibility alias bound to Opus 5.5 at high effort.
-- Use fresh, non-forked agent contexts so specialists do not inherit the builder's conversation or rationale. Supply the frozen contract and evidence described in the main skill explicitly because a Claude subagent does not inherit the parent conversation.
-- Dispatch independent specialists in parallel when the available Agent interface supports parallel calls. Use bounded waves when concurrency is limited.
-- The shipped Claude agents exclude `Agent`, `Skill`, and write/edit tools. Do not replace them with a generic agent unless another configured agent proves the same restrictions.
-- Map `routine`, `advanced`, and `frontier` through `reviewer-models.yml`, applying its Anthropic `blocked_models` and `reasoning_effort_ceiling` first. Fable is disabled, and all Anthropic roles are capped at high effort, including critical adjudication and the Maximum profile. Project overrides cannot bypass this saved user preference. A project-defined model may be passed per invocation only when the selected agent enforces the effective effort and restrictions.
-- Treat any Claude Code model-substitution warning as a routing event. Accept it only when the actual model is mapped at the same or a higher capability tier and respects the blocked-model list and high-effort ceiling; otherwise reroute to an eligible Opus agent or mark the lane `owed`. Record the actual model and effort shown by the host receipt. When the active Claude Code surface cannot expose that receipt, disclose the limitation and do not claim exact routing compliance.
-- If the Claude agent definitions are missing, stop before dispatch and report the affected lanes `owed` with installation instructions. Do not fall back silently to the general-purpose agent.
+The skill comes with its own agents. They can read code and run commands, but can't edit files or start other agents. Choose by the capability level the job needs in [reviewer-requirements.yml](reviewer-requirements.yml):
 
-## Tools and publication
+| Level | Agent |
+| --- | --- |
+| `routine` | `super-review-routine-high` |
+| `advanced` | `super-review-advanced-high` |
+| `frontier` | `super-review-frontier-high` |
 
-Use Claude Code's read/search/shell tools for repository evidence and an authenticated GitHub CLI or configured GitHub integration for PR resolution and the canonical informational comment. Tool availability never changes authorization: preserve the main skill's read-only source contract and request or honor publication permission exactly as specified.
+`super-review-frontier-maximum` is an older name that now does the same as `super-review-frontier-high`.
 
-The cross-host installer places the bundled definitions from `integrations/claude-code/agents/` in Claude Code's agent directory. `agents/openai.yaml` is ignored by Claude Code and may remain beside the portable skill without affecting discovery or execution.
+If these agents aren't installed, stop and tell the user how to install them. Don't use the general-purpose agent instead, because it can edit files.
+
+If Claude Code says it used a different model from the one you asked for, check it against [model-routing.md](model-routing.md). Record the model that really ran in the PR comment, or say that you couldn't tell.

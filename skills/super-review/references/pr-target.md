@@ -11,12 +11,12 @@ Create one draft pull request only when all of these are true:
 - The working tree is clean, the checkout is on a named feature branch, and all intended review changes are already committed.
 - The head branch is not a protected or base branch such as `main`, `master`, `dev`, a release branch, or another branch prohibited by repository policy.
 - Repository identity, writable head repository and remote, head ref, and base repository are unambiguous.
-- The base ref was already established and frozen through the main skill's precedence rule before PR discovery. Bootstrap may not reinterpret or replace it.
+- The base branch is clear from what the user said, the project's instructions, or the repository's default branch, in that order.
 - The branch contains a non-empty coherent diff against the selected base and does not contain unrelated branch history that would make the PR misleading.
 - A fresh host query confirms that no open PR uses that authoritative head repository/ref. An existing PR to another base is a base-target conflict, not permission to create a second PR; stop unless the user separately and explicitly resolves the existing PR situation.
 - Existing authentication and permissions allow a normal push and draft-PR creation without installing tools, changing credentials, or bypassing policy.
 
-If any condition fails, do not fall back to a local or inferred review. Return `blocked` with the exact missing prerequisite and smallest next action.
+If any condition fails, do not fall back to a local or inferred review. Stop, and tell the user exactly what's missing and what to do next.
 
 `report-only` disables review-triggered source repair; by itself it does not disable eligible draft-PR bootstrap or the canonical PR comment. The user may separately opt out of PR creation, in which case no-PR invocation stops as `blocked`.
 
@@ -27,7 +27,7 @@ If any condition fails, do not fall back to a local or inferred review. Return `
 3. Query again for any open PR on the authoritative head repository/ref immediately before any push. Reuse one whose base matches; stop on a different-base conflict or ambiguous results.
 4. If the exact remote head already equals local HEAD, do not push. If the remote head is absent or is an ancestor that accepts a normal fast-forward, push the current committed branch to that exact head repository/ref. Never force-push, rebase, rename the branch, or push to a same-named branch in a different repository.
 5. Create one **draft** pull request against the frozen base. Derive a concise title and body from authoritative task context and the committed diff; identify it as the initial review target without claiming validation or completion.
-6. Re-fetch the created PR and verify its open draft state, base repository/ref, authoritative head repository/ref, and full head SHA. Only then freeze the target and dispatch specialists.
+6. Re-fetch the created PR and verify its open draft state, base repository/ref, authoritative head repository/ref, and full head SHA. Only then freeze the target and start the reviewer agents.
 
 Do not commit, stage, stash, discard, or otherwise alter dirty work to satisfy eligibility. Do not create an issue, branch, non-draft PR, label, assignment, milestone, or review request.
 

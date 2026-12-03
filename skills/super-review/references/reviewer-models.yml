@@ -44,12 +44,12 @@ providers:
       high: high
       maximum: high
     notes:
-      - User preference caps all Anthropic review work at high effort, including critical adjudication and the Maximum profile.
+      - User preference caps all Anthropic review work at high effort, including the high-risk verifier and the Maximum profile.
       - Apply the effort ceiling before selecting an agent; maximum requirements resolve to high under this explicit user override.
       - Fable is disabled for initial selection, project overrides, fallbacks, and host substitutions.
-      - Use Opus 5.5 for critical adjudication; Opus 5 remains the configured frontier alternative.
+      - Use Opus 5.5 for the high-risk verifier; Opus 5 remains the configured frontier alternative.
       - Routine and advanced roles both resolve to Sonnet 5.5.
-      - Record the requested effort, effective high-effort ceiling, and actual model in the reviewer receipt.
+      - Record the requested effort, effective high-effort ceiling, and actual model in the PR comment.
 
   xai:
     preferred_runner: grok_build

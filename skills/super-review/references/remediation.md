@@ -1,82 +1,59 @@
-# Bounded Remediation
+# Making and checking the fixes
 
-The review and repair phases have different responsibilities. Independent specialists find and adjudicate defects, root-cause analysis groups them by the design property that produced them, the judge decides what is worth fixing, and one coordinated implementation pass per round, made by the building session when there is one, repairs only work whose intended result is already established. When findings share a root cause, the cause is what gets repaired.
+## Question the plan first
 
-## Disposition
+> Before you build anything, look at this plan as the head of engineering who owns this codebase and will live with it for years. You want it to get better with every change, and you don't spend the team's time on problems that don't matter.
+>
+> You also have context the reviewers didn't: how the code got here, where the project is going, and what its owner has decided. Is each problem real and worth solving, and is this the best fix for it? The best fix suits the problem: sometimes a redesign, sometimes one line, sometimes nothing. Where you see it differently, say why.
 
-Assign exactly one disposition before editing to every root-cause fix from [root-cause.md](root-cause.md) and to every accepted blocker and warning that is `independent`. A member of a root-cause cluster takes its root fix's disposition and is never dispositioned on its own.
+You can skip a fix, or do it differently, by recording your reason in the PR comment.
 
-- `auto_fix`: the defect is reachable, the required behavior is established by an explicit requirement or unambiguous compatibility invariant, the fix that removes the cause is clear (for an `independent` finding, normally the smallest correct fix; for a cluster, the structural fix), the change remains within the PR's intent, and sufficient verification can run.
-- `decision_required`: more than one materially different product, architecture, security, data, compatibility, rollout, or ownership choice could reasonably resolve the finding, or the authoritative requirement is missing or conflicting.
-- `skip`: the finding is real but not worth fixing. The judge can skip any finding by recording the reason, and the building session says whether it agrees; with no building session, skipping a `blocker` is `decision_required`. The building session can skip a finding the same way, unless the judge said it has to be fixed before merge; that takes a fresh judge's agreement or a decision the owner already made. A finding is never dropped silently.
-- `repair_owed`: the correct fix is clear but branch permission, environment, dependency access, or required verification prevents completing and pushing it safely.
+The exception is a problem the judge said has to be fixed before the PR merges. To skip one of those, ask for a new judge to look at your reason before you build. Do the same if you think something the judge left alone has to be fixed. A decision the owner has already made settles it without a new judge. Say where they made it.
 
-Do not auto-fix an improvement unless the user explicitly includes improvements, or the judge and the building session agree that one to this PR's own code is worth making. A smell this PR introduced is a warning: `auto_fix` when the refactor stays within the PR's code, otherwise `decision_required`. Do not use confidence alone to decide repairability.
+## Make the fixes
 
-Principal-engineer suggestions and owner questions are never repaired. An accepted principal-engineer finding that changes the overall approach, such as restructuring, re-homing logic, or redesigning a schema or API, is normally `decision_required` because it chooses among materially different designs. It is `auto_fix` only when the better approach is already established, for example by replacing a reimplementation with the existing in-repo capability it duplicates, or by applying an explicit project rule. When an accepted principal-engineer finding is a member of a root-cause cluster, the root fix's disposition under [Root-cause fixes](#root-cause-fixes) governs instead. Verify a repaired principal-engineer finding through its assigned dimension; do not rerun the principal engineer after repairs.
+Work out the design before you edit, and make the round's fixes as one piece of work instead of one patch per problem. If you're cleaning up patchwork and end up with more moving parts than you started with, stop and rethink it.
 
-## Root-cause fixes
+A fix often goes wrong somewhere other than the line you changed. Check everything that uses the code you're changing, and look for the same mistake elsewhere in the PR. When you change a condition, check what it now lets through and what it now blocks.
 
-A root fix restructures code to remove the design property behind several findings. It is not an optional approach preference like a principal-engineer suggestion: it is the repair for accepted defects. Size alone never makes it `decision_required`.
+Show that what worked before still works. Give each fix a test that fails without it, set up the way things really happen in the app.
 
-- `auto_fix` when the cause lies in code this PR introduced or changed, the target design preserves every acceptance criterion and established behavior other than the defects, and it needs no product, data, public API, or ownership choice. Rewriting the PR's own new code into a single owner, a single path, or one enforcement point normally qualifies.
-- `decision_required` when the target design must choose behavior the contract does not settle, changes a one-way door such as persisted schema, a public API, or an event format, or requires restructuring pre-existing code outside the PR beyond what adapting to the fix needs. Ask one question framed around the root cause, with its options and what each resolves; do not ask per finding.
-- `repair_owed` on the same operational grounds as any other repair.
+Keep to the plan. If you notice something else, put it in the PR comment instead of growing the fix.
 
-Findings labeled pre-existing or possibly deferred are `decision_required` unless skipped.
+Before you push, read all your changes the way a reviewer would.
 
-Removing a builder choice or claim that changes user-visible behavior is always `decision_required`: ask "remove X, or keep it and fix it at cost Y?"
+## Push them
 
-While a root fix is `decision_required` or `repair_owed`, its members wait in the same state, except for a part the judge agrees stands on its own. Do not patch a member in the meantime: a stopgap on a structure about to be replaced is the patchwork this stage exists to prevent. If a member is a blocker that cannot wait, say so in the question so the owner can weigh it.
+- Start from the commit the plan was written for. If someone else has pushed since, stop and say so. Never overwrite their work.
+- Keep the fixes separate from any unfinished work in the checkout. Use a separate worktree if you need to.
+- Run the checks that cover what you changed. Don't push if your changes made one fail.
+- Push one normal commit for the round to the PR's own branch. If the PR comes from a fork, that branch is in the contributor's repository, not a branch with the same name in the main one. Merge in the base branch only when the fixes need it. Never force-push.
+- If you can't push, say what's stopping you, and list those fixes as not done.
 
-Examples that are normally `auto_fix` when supported by the repository contract include introduced type errors, missing error handling with established behavior, stale-cache invalidation, logger-policy violations, accessible labels, clearly missing regression tests, and direct violations of an explicit convention.
+## Check them
 
-Examples that normally require a decision include competing rollout strategies, unresolved timezone or data ownership policy, public API compatibility choices without a declared migration contract, destructive schema changes, security-policy changes, and fixes that materially expand feature scope. A technically difficult fix may still be `auto_fix` when its required outcome is unambiguous; a small edit may still require a decision when it chooses behavior.
+Start the subagent that checks the fixes once they're pushed and CI has finished on the new commit. Give it:
 
-## Safe repair sequence
+- the "Why this exists" section
+- what the owner asked for
+- the plan, and anything that was skipped or done differently and why
+- the new commit, and the changes since the last one that was checked
+- the CI results
 
-1. Confirm the PR remains open at the head this run last froze: the initial head for round 1, the previous round's pushed commit afterwards. Record the authoritative head repository owner/name as well as the head ref, and confirm that exact target is writable without force.
-2. Prefer a clean isolated worktree or detached checkout at that exact SHA. Never mix repairs with unrelated local changes.
-3. Implement all of the round's `auto_fix` findings in one coordinated wave, including focused tests and documentation required by those fixes, following the repair discipline below.
-4. Run the smallest authoritative focused checks for each repair, followed by broader checks required by the repository or affected surface.
-5. If verification fails, allow one bounded diagnostic correction inside the same wave. If it still fails, mark the finding `open` or `repair_owed` and do not push a knowingly failing repair.
-6. Re-fetch the PR head immediately before push. Push one ordinary commit per round, plus a merge of the base when the fixes need it, to the exact head repository and head ref only when it still equals the head this run last froze. For a fork PR, never mistake a same-named branch in the base repository for the contributor's head branch. Never force-push or overwrite an intervening update.
-7. Confirm the PR head now equals the pushed repair commit, freeze it as the round's head, and run the follow-up check. After the last round, that head is the final SHA.
+It answers these questions, in its own words:
 
-## Repair rounds
+- Is each planned problem really fixed? If the plan was to remove a cause, is the cause gone, or was each problem patched?
+- Did the fixes break anything that worked?
+- Is the code simpler or clearer than before, or did the fixes add patchwork of their own?
 
-An explicit super review may run up to three repair rounds. Each follows the safe repair sequence above and starts only after the judge returns a verdict with reasoning under [root-cause.md](root-cause.md#judge-first); without one, its repairs are `repair_owed`. `escalate` makes the affected repairs `decision_required`, and `stop` ends repair with what remains `open`.
+This isn't a new review of the whole PR. If the judge said the design changed, also run the affected angles again on the new commit.
 
-- **Round 1** repairs the plan from the initial adjudication and judgment.
-- **Rounds 2 and 3** run only when the follow-up check found a new blocker or warning, or a planned problem that is not fixed, and the judge says another round is worth it. A finding in code a round just changed often means that round treated a symptom; the judge weighs it together with what earlier rounds fixed there. Earlier `decision_required`, `repair_owed`, and `skipped` findings stay as they are unless new evidence changes them.
-- **Stop** when the judge says so, when no `auto_fix` work remains, or after the third round. If a problem that has to be fixed before merge is still there, go to the owner. A user may set a lower limit; a higher one needs an explicit instruction.
-- **Keep the history.** Record each round's repair commit, checks, verifiers, and the findings it fixed, so the report shows which round resolved what.
+## Pick up a review partway through
 
-When isolation is unavailable, use the existing checkout only if it is clean, exactly matches the PR head, and contains no unrelated user work. Record the chosen repair workspace and push target.
+A review can continue in a new session, because the PR comment holds the plan and what has happened so far. Read it, then check that the PR's latest commit is the one the plan was written for, or that commit plus the fixes.
 
-## Repair discipline
+- If the plan hasn't been built, build it.
+- If the fixes are pushed but not checked, check them.
+- If the building session is asking about something it disagrees with, start a new judge.
 
-A repair that only patches the reported instance tends to move the defect rather than remove it. Before and during the repair wave:
-
-- **Design before code.** For each root fix, write the target design into the repair receipt before editing: the single owner of each piece of state, the one path each event takes, the enforcement point, and what will be deleted. Map every member finding and latent member to how the design resolves it. Then implement that design.
-- **Shrink accreted mechanisms.** When the cause is accretion, the repair should remove refs, flags, timers, listeners, duplicated state, or special cases, not add more. If the repair diff increases the number of mechanisms coordinating the concern, stop and revisit the design before pushing.
-
-- **Map the blast radius first.** Before editing, list every caller of the function, query, or rule being changed, and every other entry point that enforces the same invariant. Record the list in the repair receipt.
-- **Fix the class, not the instance.** When a finding is one path missing a guard or applying a rule inconsistently, check every path of the same shape. Repair each one inside the PR's scope, or record it as a follow-up. Do not fix only the path a reviewer happened to name, and do not extend the fix to paths the judge would skip.
-- **Prefer one enforcement point.** When an invariant spans many callers, enforce it at a single choke point the callers cannot bypass, such as a guarded adapter, an owning service method, or a database constraint. Add per-caller guards only where no shared choke point exists, and say so.
-- **Check both sides of every changed condition.** For each predicate the repair adds, narrows, or widens, state what it now admits and what it now rejects. Confirm that neither side opens a new failure, such as a guard that stops one wrong action but also blocks a legitimate one.
-- **Test the real flow.** Build test fixtures from the order of operations the code actually runs, not from the state the repair assumes. Each repair needs at least one assertion that fails if the repair is reverted. A test that pins a state production never reaches does not verify the repair.
-- **Document after verifying.** Update documentation only after the repair's tests and any runtime evidence show the behavior it describes. Do not describe intended behavior as fact.
-- **Review the repair diff before pushing.** Read the complete repair diff as a reviewer would, looking for newly introduced duplication, layering violations, stray edits, and conditions that conflict with existing definitions of the same rule.
-
-## Verification and lifecycle
-
-Retain the original finding ID across every state:
-
-- `fixed`: pushed final SHA contains the repair, authoritative checks pass, and the follow-up check confirms the defect is resolved without an introduced material regression. For a root fix, verifiers also confirm the cause itself is gone (for example, one owner instead of several), that every member and latent member is resolved, and that each has a test that fails without the fix. A member resolved while the cause remains is not a fixed root cause.
-- `open`: the finding remains, the repair attempt failed, or the last allowed round exposed a new accepted defect.
-- `decision_required`: no edit was made because a human decision is necessary.
-- `skipped`: real, but not worth fixing; the reason and who decided are recorded.
-- `repair_owed`: no complete pushed and verified repair was possible for an operational reason.
-
-Record the first-seen SHA, original evidence, root-cause ID when clustered, disposition reason, repair summary, repair round and commit when present, verification evidence, and final state. Fixed history remains visible in the canonical report so reviewers can distinguish a clean original review from a clean result achieved through remediation.
+If someone has pushed other changes, the review so far doesn't cover them. Say so.
