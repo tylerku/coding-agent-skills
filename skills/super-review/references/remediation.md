@@ -46,7 +46,7 @@ It answers these questions, in its own words:
 - Did the fixes break anything that worked?
 - Is the code simpler or clearer than before, or did the fixes add patchwork of their own?
 
-This isn't a new review of the whole PR. If the judge said the design changed, also run the affected angles again on the new commit.
+This isn't a new review of the whole PR.
 
 ## Pick up a review partway through
 

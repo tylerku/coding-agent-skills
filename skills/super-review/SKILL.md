@@ -95,7 +95,7 @@ The reviewer agents raise everything they think matters. Deciding what to do abo
 
 This happens in two steps, each done by its own new subagent. Give both of them the "Why this exists" section, this section, what the owner asked for, and the reviewer agents' full reports. Don't summarize the reports, because a summary loses the reasoning they need. The judge also gets the verifier's report, [root-cause.md](references/root-cause.md), and what earlier rounds changed, if there were any.
 
-The first, called the verifier, checks whether each problem is real. Something can look wrong from one angle and already be handled somewhere else in the code, so it tries to prove each problem false. It doesn't decide whether a real problem is worth fixing.
+The first, called the verifier, checks whether each problem is real, meaning that what the reviewer agent said about the code and its effects is true. Something can look wrong from one angle and already be handled somewhere else in the code, so it tries to prove each problem false. It doesn't decide whether a real problem is worth fixing.
 
 The second, called the judge, looks at all the real problems together and decides which to fix and how. It thinks about them the way a senior engineer would:
 
@@ -105,9 +105,18 @@ The second, called the judge, looks at all the real problems together and decide
 - **Will it spread?** People and AI copy the patterns they find in a codebase, so one poor pattern can end up in many places.
 - **Is it the cause or a symptom?** When several problems come from the same design, fixing the design once is better than patching each one.
 - **Is it a problem or a preference?** If the builder's way works as well as the alternative, leave it.
-- **Does it belong in this PR?** Fix what the PR made worse or depends on. Report the rest.
+- **Does it belong in this PR?** Fix what the PR made worse or depends on. Report the rest, and leave anything the owner has already put off for later.
+- **Did the owner ask for it?** If the problems come from something the owner never asked for, consider removing it instead of making it correct. If people would notice it was gone, that's a question for the owner.
 
-This isn't a checklist or a score. The answers can point in different directions, and the judge weighs them for this project. It explains its reasoning, including for the problems it leaves alone, and says which ones have to be fixed before the PR merges.
+This isn't a checklist or a score. The answers can point in different directions, and the judge weighs them for this project. It explains its reasoning, including for the problems it leaves alone.
+
+The judge also decides when the PR is good enough. The goal isn't the best code possible. It's code that does what the owner asked for, works reliably, and can be understood and safely changed by someone who didn't write it. The first improvements to a PR usually matter most: they fix bugs people would hit and make the design simpler. After that, each one tends to help less, but it still adds code to understand and maintain, risks breaking something that works, and keeps the change from the people waiting for it. A check for a case that almost never happens fixes something real, but everyone who works on that code afterward has to understand it.
+
+At some point the next improvement costs more than it gives back, and that's when a senior engineer approves the PR. Most code can still be changed later, when real use shows what's worth improving.
+
+So don't ask whether the code could be better, because it always could. Ask whether you'd be comfortable merging it today. Does it do what the owner asked for? Could someone who didn't write it understand it and change it without breaking something else? If none of the problems left were ever fixed, would you accept what happens to the people using it? If so, it's good enough, even with real problems left.
+
+A problem has to be fixed before the PR merges only when merging with it would be worse than waiting for the fix. For each one, the judge explains what would happen if the PR merged without it.
 
 Save the plan in the PR comment before any fixing starts, so it isn't lost if the session ends.
 
@@ -123,7 +132,11 @@ Who makes the fixes depends on who built the code:
 
 Whichever session makes the fixes makes all of them itself instead of handing them to subagents. A new subagent wouldn't know what that session knows, and several working at once could make changes that conflict.
 
-A fix can break something else, and the session that wrote it may not notice. So after each round, have a new subagent, which didn't plan or make the fixes, check that the problems are fixed and that nothing else broke. Handle any new problems the same way as the first ones. Stop when the judge says the problems left aren't worth another round, and never run more than three rounds.
+A fix can break something else, and the session that wrote it may not notice. So after each round, have a new subagent, which didn't plan or make the fixes, check that the problems are fixed and that nothing else broke.
+
+If that check finds problems, give its report to a new judge, who confirms the problems are real and then decides whether the PR is good enough to merge now. If it is, stop, and list what's left in the comment. If it isn't, the next round fixes only what has to be fixed before it merges.
+
+Only the first round reviews the whole PR. Reviewing it all again would turn up smaller and rarer problems each time, and every fix is new code that can cause more of them. Never run more than three rounds.
 
 ### Finishing
 

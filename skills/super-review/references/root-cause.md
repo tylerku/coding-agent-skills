@@ -25,8 +25,6 @@ The best fix suits the problem. It can be one line, a redesign, or deleting code
 
 If the whole approach is wrong, redoing it is an option, but have a strong reason. The current version may already work, and changing it can break it.
 
-If the problems come from something the owner never asked for, consider removing it instead of making it correct. If people would notice it was gone, that's a question for the owner.
-
 Think about what else the same cause would break that nobody reported, and cover that too.
 
 For each fix, explain what should be true when it's done, what gets deleted, what has to keep working, and how to tell that it worked. Leave the details of the code to the session making the fix.
@@ -37,11 +35,13 @@ The owner decides what the product does and what risks to take. That includes an
 
 Ask the owner only when the answer depends on one of those and nothing they've already said settles it. Explain the choice in plain language, what happens if nothing is done, and what you recommend. If several problems depend on the same answer, ask once. Anything that doesn't depend on the answer can go ahead.
 
-## After a round of fixes
+## When this review has already led to fixes
 
-Look at whether the code is getting simpler or collecting patches. If the last round broke something, look for the smallest change that puts it right before you redesign what was just built.
+From the second round on, you're looking at what a subagent found when it checked the fixes from the round before. No verifier has looked at these problems, so first confirm that each one is real. Then decide whether the PR is good enough to merge now.
 
-Say whether another round is worth it. If what's left wouldn't make the code meaningfully better, stop. Say too whether the fixes changed the design enough that some angles should be reviewed again, and which ones.
+If one of those fixes caused a problem, work out why before you decide what to do. If the fix was a good idea with a mistake in it, correct the mistake itself instead of adding a special case around it. If it was a bad idea, take it out. Redesign only when the design is what's causing the problems, because replacing code that was just rebuilt often brings new ones. The code doesn't have to end up perfect, but it should end up better than it was before this review.
+
+If each round adds more code for rarer cases, that's a sign to stop.
 
 ## When the building session disagrees
 
