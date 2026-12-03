@@ -12,7 +12,3 @@ First decide whether documentation applies. It normally applies when a change al
 - Existing documentation changed by the PR remains internally consistent; stale examples, commands, links, names, and defaults are corrected.
 - Documentation states known limitations and security-sensitive handling precisely without promising behavior the code does not provide.
 - Code comments remain limited to local non-obvious invariants, ordering, compatibility, workaround, and safety constraints; broader product or operational guidance belongs in maintained documentation.
-
-## Evidence standard
-
-Use `not_applicable` only with a concrete reason tied to the change. Cite the implemented contract and the documentation location that is missing, stale, or misleading. A documentation defect is a blocker only when an explicit requirement demands the update or the omission makes the change unsafe, unusable, operationally hazardous, or materially misleading. Treat lesser documentation debt as a warning or improvement according to its concrete impact.

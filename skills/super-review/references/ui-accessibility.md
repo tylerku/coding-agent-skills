@@ -1,6 +1,6 @@
 # UI, UX, and accessibility
 
-Review this dimension only when the change creates or alters a user-visible or assistive-technology-visible experience.
+Review from this angle when the change creates or alters a user-visible or assistive-technology-visible experience.
 
 ## Examine
 
@@ -14,7 +14,4 @@ Review this dimension only when the change creates or alters a user-visible or a
 - Forms, dialogs, menus, tables, navigation, and dynamic content follow their expected interaction contracts.
 - Perceived performance, layout stability, image behavior, and avoidance of blocking or disorienting transitions.
 - Supplied screenshots or runtime evidence for materially affected states, when available.
-
-## Evidence standard
-
-Review source structure, semantics, state handling, styles, tests, and any supplied runtime evidence. Static inspection cannot prove visual or interaction correctness, so record unsupported runtime conclusions in `unknowns`. Do not run a comprehensive journey or create proof screenshots in this skill, and do not mark the source-review lane `owed` solely because screenshots were not supplied.
+- Reading code can't prove how a screen looks or behaves, so say when you're working it out from the code. Testing the whole running app isn't part of this review.

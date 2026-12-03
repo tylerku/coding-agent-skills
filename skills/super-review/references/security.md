@@ -14,7 +14,3 @@ Review the changed attack surface and every trust boundary it crosses.
 - Rate limits, replay protection, abuse resistance, brute force, enumeration, and denial-of-service amplification.
 - Dependency or configuration changes that weaken defaults or expand privileges.
 - Webhook and background-job authenticity, idempotency, and least privilege.
-
-## Evidence standard
-
-For a finding, identify the attacker or untrusted input, reachable path, missing or ineffective control, and concrete impact. Do not emit generic security advice without a path in the reviewed change. Treat safety controls and factual vulnerabilities as non-overridable even when a project rubric uses `replace`.

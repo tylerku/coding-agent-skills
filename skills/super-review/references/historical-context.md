@@ -1,6 +1,6 @@
-# Historical Context Review
+# The code's history
 
-In Balanced and Maximum, run this cross-cutting specialist in parallel with the applicable quality-dimension specialists. In Economy, the structure reviewer performs this work in its existing invocation. It supplies separately identified evidence and candidate findings to the dimensions; it does not create an additional final matrix dimension.
+Code that looks odd sometimes has a good reason behind it, and a problem fixed once can come back. The history shows both, and it's the one thing the other angles don't look at.
 
 ## Examine
 
@@ -10,10 +10,4 @@ In Balanced and Maximum, run this cross-cutting specialist in parallel with the 
 - Relevant linked issues, regressions, reversions, and compatibility decisions.
 - Existing invariant, ordering, compatibility, workaround, and safety comments in the changed and directly affected code.
 
-## Evidence rules
-
-- Use history to recover intent and risk, not to preserve obsolete behavior automatically.
-- Current explicit requirements override historical preferences.
-- Cite the commit, pull request, issue, comment, or code location supporting each conclusion.
-- Tie candidate findings to a defect introduced or exposed by the current pull request. Record unrelated historical debt only as a follow-up when it materially affects risk.
-- If history is shallow, unavailable, or contains no relevant evidence, say so plainly; do not invent intent.
+History explains why code is the way it is, but that isn't a reason to keep it. What the owner wants now comes first. If the history doesn't show why something was done, say so instead of guessing.

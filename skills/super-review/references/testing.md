@@ -14,7 +14,4 @@ Review whether the test suite would reliably detect material regressions introdu
 - Check isolation, deterministic setup, cleanup, ordering independence, and likely sources of flakiness.
 - Use the narrowest test level that proves the contract, while retaining integration or end-to-end coverage where boundaries are the risk.
 - Treat screenshots, typechecks, static analysis, and coverage reports as distinct evidence; none substitutes automatically for behavioral tests.
-
-## Evidence standard
-
-Coverage percentage is not proof of completeness. Name the untested behavior and the regression it could allow. Do not demand tests for trivial declarations, generated code, or behavior already proven more effectively at another level.
+- Skip tests that wouldn't be worth having: generated code, simple declarations, and behavior another test already proves. A high coverage percentage doesn't show that the important behavior is tested.

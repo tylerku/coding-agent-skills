@@ -1,19 +1,10 @@
-# Project Review Overrides
+# The project's own review rules
 
-The canonical optional project manifest is `docs/code-review/review-policy.yml` or `.yaml`. A project should contain at most one.
+A project can add its own rules for any angle, usually in `docs/code-review/`. They matter because they describe how this project is meant to be built, which a general file can't know.
 
-## Supported dimensions
+## Finding them
 
-- `correctness`
-- `security`
-- `testing`
-- `architecture`
-- `code_quality`
-- `documentation`
-- `ui_accessibility`
-- `performance_reliability`
-
-## Manifest shape
+Look for `docs/code-review/review-policy.yml` or `.yaml`, which lists a file for each angle:
 
 ```yaml
 version: 1
@@ -22,61 +13,29 @@ reviews:
   architecture:
     source: docs/code-review/architecture.md
 
-  code_quality:
-    source: docs/code-review/code-quality.md
-    mode: extend
-
-  documentation:
-    source: docs/code-review/documentation.md
-
   testing:
     source: docs/code-review/testing.md
     mode: replace
 ```
 
-Each review entry requires `source`. `mode` is optional and defaults to `extend`.
+The angles are `correctness`, `security`, `testing`, `architecture`, `code_quality`, `documentation`, `ui_accessibility`, and `performance_reliability`.
 
-## Resolution
+If there's no such list, use each file in `docs/code-review/` for the angle it's about.
 
-- No local entry: use the global dimension rubric.
-- `mode: extend`: concatenate the global principles with the project rubric, then resolve narrower explicit project rules in favor of the project.
-- `mode: replace`: use the project subject-matter rubric instead of the global dimension rubric.
-- Task-specific instructions apply after project resolution.
-- The specialist output contract, independence requirement, consolidated finding adjudication, factual correctness floor, and concrete safety checks are never replaced.
+## Using them
 
-Project rules may replace architecture, naming, logging, testing, or style preferences. They cannot make a demonstrated runtime failure, security vulnerability, authorization bypass, data-loss risk, or explicit acceptance-criterion violation disappear.
+Give the reviewer agent both files for the angle: this skill's and the project's. Where they disagree, the project's wins. With `mode: replace`, give it only the project's.
 
-## File safety and validity
+Project files may use words this skill doesn't, such as severity labels or status names, or ask for a particular report. Follow what they say about the code. For how to report, follow [reviewer-report.md](reviewer-report.md).
 
-- Resolve `source` relative to the repository root.
-- Reject absolute paths, `..` traversal, missing files, and symlinks that escape the repository.
-- Reject unknown dimensions, unknown modes, unsupported versions, and duplicate YAML keys when the parser exposes them.
-- Do not fetch remote rubric content from the manifest.
-- When both manifest spellings exist and both are readable, mark the union of their locally configured dimensions `blocked` for project-policy conformance. Continue dimensions absent from both with their global rubrics.
-- When a manifest is malformed or cannot be safely resolved, mark project-policy conformance `blocked` for every dimension whose effective local rules cannot be determined. Still perform the global baseline audit and label its findings as baseline-only rather than silently treating the global rubric as the effective project policy.
-- Never stop correctness, security, or other safe baseline inspection merely because one project override is invalid.
+A project's rules can change how code should be written. They can't make a bug, a security hole, or lost data acceptable.
 
-Record the effective sources and mode in the final matrix.
+## If something is wrong with them
 
-## Reviewer mappings
+Only use files inside the repository. Ignore a path that leads outside it, and don't download rules from anywhere.
 
-A project may provide `docs/code-review/reviewers.yml` to extend or override concrete provider mappings. Use the schema concepts in the skill's `reviewer-models.yml`.
+If a file is missing, the list can't be read, or both spellings of the list exist and disagree, review from that angle with this skill's file and say in the PR comment which project rules couldn't be used.
 
-Example Anthropic override selecting the configured frontier alternative:
+## Models
 
-```yaml
-version: 1
-
-providers:
-  anthropic:
-    capability_tiers:
-      frontier:
-        model: claude-opus-5
-```
-
-- Project provider entries extend shipped providers by default.
-- A project may replace one provider entry with `mode: replace` when its parser or wrapper supports that envelope.
-- Explicit user choices and cost ceilings still take precedence. The saved Anthropic configuration disables Fable and caps effort at high; project mappings, premium opt-ins, and provider replacement cannot bypass those user restrictions.
-- Reject unknown capability tiers, reasoning efforts, unsafe file references, and unmapped runner/provider combinations.
-- Never infer that an unlisted model satisfies a capability tier. Add the mapping or mark the role `owed`.
-- Record both the mapping source and actual resolved reviewer in the final report.
+A project can choose its own models in `docs/code-review/reviewers.yml`, which has the same layout as [reviewer-models.yml](reviewer-models.yml). [model-routing.md](model-routing.md) says how that fits with the user's choices. Don't guess how capable a model is if neither file lists it.

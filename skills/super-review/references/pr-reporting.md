@@ -1,215 +1,86 @@
-# Pull-Request Reporting
+# The PR comment
 
-Always return the complete review in the active session. Pull-request publication mirrors that result; it is not the only copy.
+The comment is how the owner, the building session, and any later session find out what happened. It has a set layout because each of them needs to find their part quickly, and because a new session has to be able to continue from it. Inside each section, explain things in whatever way is clearest.
 
-## Discovery and authorization
+## Keep one comment
 
-- Resolve exactly one matching open GitHub pull request from the frozen base repository, authoritative head repository owner/name, head ref or commit, and expected base. Never review or post to a title match or a merely similar branch.
-- A matching GitHub pull request is a prerequisite for specialist dispatch, not merely an optional reporting destination. It may be pre-existing or safely created as a draft through `pr-target.md`. Draft pull requests remain eligible unless project policy says otherwise.
-- Never create a branch or non-draft pull request. Before review, pushes and draft creation are allowed only through the target-bootstrap contract; after review, repairs may push only through the bounded remediation contract.
-- An explicitly requested super-review authorizes eligible target bootstrap, up to three bounded repair rounds, and updating the canonical informational comment unless the user opts out. If invocation was implicit, repository ownership is unclear, or the host requires confirmation, ask immediately before a write.
-- Honor project instructions and code-host permissions. Do not install a CLI or authenticate a new account without authorization.
+The comment starts with the marker `<!-- super-review-report:v8 -->`. Look for an existing comment with that marker, or with an older version of it such as `v7`, posted by the account you're using. If there is one, update it. If not, create one. Never edit a comment another account posted.
 
-## Canonical comment
+Give each problem a short ID, such as P1, when it first appears, and keep that ID in every round. Keep earlier rounds and problems in the comment when you update it, so the history isn't lost.
 
-Use exactly one comment containing this marker as its first line:
+## Layout
 
-```html
-<!-- super-review-report:v6 -->
-```
-
-Search first for the v6 marker. For migration, also search for `<!-- super-review-report:v5 -->`, `<!-- super-review-report:v4 -->`, `<!-- super-review-report:v3 -->`, `<!-- super-review-report:v2 -->`, and `<!-- super-review-report:v1 -->`. Update an existing marked comment only when it is owned by the active reviewer identity; replace an owned older comment in place with the v6 structure and marker. Otherwise create one new v6 comment. Never edit another author's marked comment and never append a fresh comment on every rerun.
-
-## Fixed rendering contract
-
-Render the following structure exactly. Do not rename, reorder, or omit sections. Use `None.` for an empty finding or note group. Keep the conclusion to at most two sentences and keep table summaries to one concise sentence.
-
-Allowed values:
-
-- Overall state: `PASS`, `PASS_WITH_FIXES`, `FINDINGS`, `DECISION_REQUIRED`, `OWED`, `BLOCKED`.
-- Dimension state: `PASS`, `PASS_AFTER_FIXES`, `FINDINGS`, `DECISION_REQUIRED`, `NOT_APPLICABLE`, `OWED`, `BLOCKED`.
-- Finding resolution: `FIXED`, `OPEN`, `DECISION_REQUIRED`, `REPAIR_OWED`.
-- Check result: `PASS`, `FAIL`, `NOT_RUN`, `BLOCKED`.
-- Adjudication state: `COMPLETED`, `NOT_REQUIRED`, `OWED`.
-- Root-cause analysis state: `COMPLETED`, `NOT_REQUIRED`, `OWED`.
-- Principal-engineer verdict: `ENDORSE`, `ENDORSE_WITH_SUGGESTIONS`, `RECONSIDER_APPROACH`, `NOT_APPLICABLE`, `OWED`. It is advisory and never changes the overall state; accepted principal-engineer findings affect state only through their dimension.
-
-Apply these formatting rules on every run:
-
-- Compute overall state with this precedence: `BLOCKED`, then `OWED`, then `DECISION_REQUIRED`, then `FINDINGS`, then `PASS_WITH_FIXES`, then `PASS`. A `REPAIR_OWED` finding remains unresolved and therefore contributes `FINDINGS`.
-- Use the first 12 characters of the initial and final SHAs, while every URL contains the full SHA. When no repair was pushed, both values are the same.
-- Use a UTC timestamp formatted as `YYYY-MM-DDTHH:MM:SSZ`.
-- Keep the eight dimension rows in the displayed order below.
-- Group accepted findings by resolution state and sort by stable finding ID within each group.
-- List deterministic checks in execution order and reviewer roles in workflow order. In the existing Role cell, include the invocation identifier (for example, `architecture [initial:structure]`) so shared invocations and fresh verification runs are visible without adding table columns. Every role retains its actual routing receipt; shared roles are not separate independent reviewers.
-- Escape pipe characters and collapse newlines inside table cells so Markdown tables remain valid.
-- Do not add emojis, badges, extra headings, generated-by signatures, or prose outside the template.
+Use these sections in this order. Write "None" in a section that has nothing in it.
 
 ````markdown
-<!-- super-review-report:v6 -->
+<!-- super-review-report:v8 -->
 ## Super Review
 
-| State | Initial head | Final head | Base | Profile | Reviewed at |
-| --- | --- | --- | --- | --- | --- |
-| **{{overall_state}}** | [`{{initial_short_sha}}`]({{initial_full_commit_url}}) | [`{{final_short_sha}}`]({{final_full_commit_url}}) | `{{base_ref}}` | `{{profile}}` | `{{utc_iso8601}}` |
+**{{Ready to merge | Fixes needed | Waiting on the owner | Couldn't finish}}** · commit [`{{short_sha}}`]({{commit_url}}) · round {{n}} of up to 3 · {{date_and_time_utc}}
 
-{{one_or_two_sentence_conclusion}}
+{{Where the PR stands, in a few sentences the owner can read on their own.}}
 
-### Remediation summary
+### Needed from the owner
 
-| Accepted | Fixed | Open | Decision required | Repair owed | Repair commit |
-| --- | --- | --- | --- | --- | --- |
-| {{accepted_count}} | {{fixed_count}} | {{open_count}} | {{decision_count}} | {{repair_owed_count}} | {{repair_commit_links_by_round_or_not_applicable}} |
+{{Numbered questions. For each: the choice in plain language, what happens if nothing is done, what you recommend, and the problem IDs it settles.}}
 
-### Quality matrix
+### Plan
 
-| Dimension | State | Summary |
-| --- | --- | --- |
-| Correctness and regressions | {{dimension_state}} | {{concise_evidence_based_summary}} |
-| Security and privacy | {{dimension_state}} | {{concise_evidence_based_summary}} |
-| Test comprehensiveness | {{dimension_state}} | {{concise_evidence_based_summary}} |
-| Architecture and compatibility | {{dimension_state}} | {{concise_evidence_based_summary}} |
-| Code quality and conventions | {{dimension_state}} | {{concise_evidence_based_summary}} |
-| Documentation and operational clarity | {{dimension_state}} | {{concise_evidence_based_summary}} |
-| UI, UX, and accessibility | {{dimension_state}} | {{concise_evidence_based_summary}} |
-| Performance and reliability | {{dimension_state}} | {{concise_evidence_based_summary}} |
+{{Fixes that haven't been made yet. See "The plan" below.}}
 
-### Findings
+### Problems
 
-#### Fixed
+**Fixed**
+- **P1: {{title}}.** {{What went wrong and who it affected.}} {{How it was fixed, in which round, and how that was checked.}} [{{file and line}}]({{link}})
 
-{{fixed_entries_or_none}}
+**Not fixed yet**
+- **P2: {{title}}.** {{What goes wrong, who it affects, and what's needed. Say if it has to be fixed before the PR merges.}} [{{file and line}}]({{link}})
 
-#### Open
+**Left alone**
+- **P3: {{title}}.** {{What it is, why it isn't worth fixing or doesn't belong in this PR, and who decided.}} [{{file and line}}]({{link}})
 
-{{open_entries_or_none}}
+### Rounds
 
-#### Decision required
+| Round | What the judge decided | What changed | Commit |
+| --- | --- | --- | --- |
 
-{{decision_entries_or_none}}
+### What the review found from each angle
 
-#### Repair owed
-
-{{repair_owed_entries_or_none}}
-
-#### Improvements
-
-{{improvement_entries_or_none}}
-
-### Root causes
-
-{{root_cause_entries_or_none}}
-
-### Principal engineer perspective
-
-**{{principal_verdict}}** — {{one_sentence_overall_take_or_not_applicable_reason}}
-
-{{principal_recommendation_entries_or_none}}
-
-### Deterministic checks
-
-| Check | Result | Evidence |
-| --- | --- | --- |
-| {{exact_command_or_check_name}} | {{check_result}} | {{concise_observed_result}} |
-
-### Repair receipt
-
-| Field | Value |
+| Angle | Result |
 | --- | --- |
-| Initial PR head | {{initial_full_sha}} |
-| Repair workspace | {{isolated_worktree_or_clean_checkout_or_not_applicable}} |
-| Push target | {{authoritative_head_repository_and_ref_or_not_applicable}} |
-| Auto-fix disposition | {{root_cause_and_independent_ids_with_disposition_or_none}} |
-| Repair rounds | {{rounds_run_of_three_and_stop_reason_or_not_applicable}} |
-| Repair commit and push | {{per_round_commit_push_result_or_not_applicable}} |
-| Final PR head | {{final_full_sha}} |
-| Post-repair review | {{per_round_rerun_dimensions_carried_lanes_and_result_or_not_applicable}} |
+| {{angle}} | {{One or two sentences: how the PR holds up from this angle, or why the angle was skipped.}} |
 
-### Review notes
+### What wasn't checked
 
-- **Policy sources:** {{effective_global_repository_project_and_task_sources}}
-- **Historical context:** {{material_history_and_effect_or_none}}
-- **Implementation inventory:** {{operations_swept_and_duplicates_found_or_owed}}
-- **Adjudication:** {{adjudication_state}} — {{concise_result_or_reason}}
-- **Root-cause analysis:** {{root_cause_state}} — {{clusters_independent_count_and_trigger_or_reason}}
-- **Repair verification:** {{verification_summary_or_not_required}}
-- **Rejected findings:** {{ids_and_short_reasons_or_none}}
-- **Follow-ups:** {{ids_and_short_reasons_or_none}}
-
-### Limitations and next action
-
-- **Limitations:** {{limitations_or_none}}
-- **Next action:** {{single_smallest_next_action_or_none}}
+{{Checks that didn't run, things the reviewer agents couldn't confirm, and that this review reads code and doesn't test the running app.}}
 
 <details>
-<summary>Reviewer receipt</summary>
+<summary>Which agents did the review</summary>
 
-| Role | Runner | Provider | Model | Capability | Effort | Fallback |
-| --- | --- | --- | --- | --- | --- | --- |
-| {{role}} | {{runner}} | {{provider}} | {{model}} | {{capability_tier}} | {{normalized_effort}} / {{native_effort}} | {{fallback_or_none}} |
+| Job | Angles | Model and effort |
+| --- | --- | --- |
 
 </details>
-
-> This reports source-code review evidence only; it is not proof of end-to-end product behavior.
 ````
 
-Fixed entries use this exact shape and retain the same finding ID across reruns when the underlying defect is unchanged:
+"Ready to merge" means nothing that has to be fixed before merge is left, and nothing is waiting on the owner.
 
-```markdown
-- **{{finding_id}} — {{title}}** (`{{severity}}`, `{{confidence_percent}}%`) — **FIXED** — {{impact}}
-  - First seen: [evidence at `{{first_seen_short_sha}}`]({{immutable_first_seen_sha_line_url}})
-  - Resolution: round {{repair_round}} — {{concise_repair_summary}}
-  - Verified: [final code at `{{final_short_sha}}`]({{immutable_final_sha_line_url}}); {{verification_evidence}}
-```
+List all ten angles, including any that were skipped. Link to code at a specific commit, not a branch, so the link still shows the right lines later. Give a problem the reviewer agents reported but the verifier found to be wrong one short line under "Left alone", so nobody has to look into it again.
 
-Open, decision-required, and repair-owed entries use this shape:
+## The plan
 
-```markdown
-- **{{finding_id}} — {{title}}** (`{{severity}}`, `{{confidence_percent}}%`) — **{{OPEN_OR_DECISION_REQUIRED_OR_REPAIR_OWED}}** — {{impact}}
-  - Evidence: [first seen at `{{first_seen_short_sha}}`]({{immutable_first_seen_sha_line_url}})
-  - {{Smallest_fix_or_decision_needed_or_owed_action}}: {{specific_next_step}}
-```
+The session making the fixes may never have seen this skill, so the plan has to make sense without it. Start the section with the two quoted paragraphs from "Question the plan first" in [remediation.md](remediation.md), word for word, then this:
 
-Root-cause entries use this shape. Member findings still appear under Findings with their own resolution state; this section shows what they had in common and what was done about it:
+> Make the fixes you agree with on this PR's branch, starting from commit `{{full_sha}}`. Make them yourself, as one piece of work, instead of handing them to subagents. Run the project's checks and push one normal commit. Then ask for a super review follow-up on this PR, and say what you skipped or did differently and why. If you disagree about something marked "fix before merge", or think something left alone has to be fixed, ask for a new judge before you build. Keep going until the review says it's finished or needs the owner. Don't merge the PR.
 
-```markdown
-- **{{root_cause_id}} — {{title}}** — **{{FIXED_OR_OPEN_OR_DECISION_REQUIRED_OR_REPAIR_OWED}}** — members: {{member_finding_ids}}
-  - Cause: {{cause}}
-  - Fix: {{target_design_summary_or_decision_needed}}{{_round_and_commit_when_fixed}}
-```
+Then write the judge's plan, with its reasoning. For each fix, say what's wrong, what should be true when it's done, what gets deleted, what has to keep working, and how to tell that it worked. Mark the ones that have to be fixed before merge.
 
-Principal-engineer recommendation entries use this shape, ranked as the reviewer returned them. An accepted recommendation also appears under Findings with the same `PE-` identifier; here it shows the disposition only:
+Once a round is built, replace its plan with anything the building session skipped or did differently, and why.
 
-```markdown
-- **{{recommendation_id}} — {{title}}** (`{{weight}}`, `{{reversibility}}`) — {{alternative}}
-  - Why: {{tradeoff}}
-  - Disposition: {{accepted_as_dimension_finding_or_report_only_or_raise_with_owner_or_rejected_with_reason}}
-```
+## Before you post
 
-If no deterministic check is applicable or runnable, retain the table and use one row with the check name, `NOT_RUN` or `BLOCKED`, and the exact reason. Never imply that a check passed when it did not run.
+Check that the PR is still open and its latest commit is the one you're reporting on. If it isn't, don't post. Say what changed.
 
-Every accepted blocker or warning must include immutable GitHub permalinks using the relevant full first-seen (the initial head, or the round head where a later round found it) or final SHA and an exact line range with useful surrounding context. Do not link to a moving branch ref.
+If posting fails, give the whole report in the session and say it wasn't posted.
 
-## Freshness gate
-
-Immediately before writing, re-fetch the pull request and compare its base repository, number, open state, authoritative head repository owner/name, full head SHA, head ref, and base ref with the frozen final target. Do not publish if any value changed. Report publication as `stale`, preserve the reviewed and current values, and require a new run against the new head.
-
-State prominently that a clean source review is not proof of end-to-end product behavior.
-
-## Inline comments and merge state
-
-- The canonical summary comment is required when publication is authorized.
-- Add inline comments only for unresolved accepted blockers or material warnings with an exact changed-line location, when the user or project policy explicitly requests inline publication. Do not add a new inline comment for a finding already fixed by the same run.
-- Deduplicate inline comments across reruns.
-- Do not submit approval, request-changes, merge, label, assign, or change checks/statuses unless separately requested.
-
-## Publication result
-
-Report one of:
-
-- `published`: canonical comment created or updated for the reviewed SHA.
-- `skipped_by_user`: publication disabled by the user.
-- `stale`: the pull request changed or closed after the review target was frozen.
-- `owed`: a matching pull request exists but publication failed or lacked authorization.
-
-Publication failure never changes the source-review result. Preserve the complete report in the session and include the failure reason.
+Post only this comment. Don't add line comments, labels, or a review to the PR unless the user or the project asks for them.

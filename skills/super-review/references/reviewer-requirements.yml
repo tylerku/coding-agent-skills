@@ -15,22 +15,6 @@ normalized_values:
     - multi_agent
 
 roles:
-  contract_extraction:
-    capability_tier: routine
-    reasoning_effort: high
-    execution_mode: single_agent
-  rule_discovery:
-    capability_tier: routine
-    reasoning_effort: high
-    execution_mode: single_agent
-  code_quality_mechanical_prepass:
-    capability_tier: routine
-    reasoning_effort: high
-    execution_mode: single_agent
-  citation_validation:
-    capability_tier: routine
-    reasoning_effort: high
-    execution_mode: single_agent
   testing:
     capability_tier: advanced
     reasoning_effort: high
@@ -55,7 +39,7 @@ roles:
     capability_tier: advanced
     reasoning_effort: high
     execution_mode: single_agent
-  finding_adjudication:
+  verifier:
     capability_tier: advanced
     reasoning_effort: high
     execution_mode: single_agent
@@ -75,36 +59,35 @@ roles:
     capability_tier: frontier
     reasoning_effort: high
     execution_mode: single_agent
-  root_cause_analysis:
+  judge:
     capability_tier: frontier
     reasoning_effort: high
     execution_mode: single_agent
-  synthesis:
+  fix_check:
     capability_tier: frontier
     reasoning_effort: high
     execution_mode: single_agent
-  critical_finding_adjudication:
+  high_risk_verifier:
     capability_tier: frontier
     reasoning_effort: maximum
     execution_mode: single_agent
 
 profiles:
   economy:
-    # Same role requirements as Balanced; savings come from grouped invocations.
+    # Same requirements as Balanced. It costs less because related angles share an agent.
     role_overrides: {}
     reviewer_groups:
       behavior:
         roles: [correctness, testing]
       structure:
-        roles: [architecture, code_quality, documentation]
-        helper_roles: [historical_context, code_quality_mechanical_prepass]
+        roles: [architecture, code_quality, documentation, historical_context]
       product:
         roles: [ui_accessibility, performance_reliability]
       security:
         roles: [security]
       principal:
-        # Advisory lane; always its own fresh invocation so dimension checklists do not narrow its view.
-        advisory_roles: [principal_engineer]
+        # Always its own agent, so the other angles don't narrow its view.
+        roles: [principal_engineer]
   balanced:
     role_overrides: {}
   maximum:
@@ -119,7 +102,7 @@ profiles:
         capability_tier: frontier
       historical_context:
         capability_tier: frontier
-      finding_adjudication:
+      verifier:
         capability_tier: frontier
       correctness:
         reasoning_effort: maximum
@@ -129,7 +112,5 @@ profiles:
         reasoning_effort: maximum
       principal_engineer:
         reasoning_effort: maximum
-      root_cause_analysis:
-        reasoning_effort: maximum
-      synthesis:
+      judge:
         reasoning_effort: maximum

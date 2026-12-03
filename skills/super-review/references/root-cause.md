@@ -1,58 +1,52 @@
-# Root-Cause Analysis
+# Finding the cause and planning the fix
 
-Adjudication answers "is each finding real?" one finding at a time. This stage answers a different question about the accepted set as a whole: "what about how this code was built let these defects exist?" When several accepted findings come from one design problem, repairing them one by one adds a guard, flag, listener, or special case per finding. Each patch is locally reasonable. Together they grow into a mechanism nobody designed, and that mechanism produces the next round of findings. Repair the design, not the symptoms.
+This is for the judge. The "Deciding" section you were given covers how to think about whether a problem is worth fixing. This covers how to see what several problems have in common, and how to plan the fix.
 
-This is a separate stage from adjudication. The adjudicator is told to disprove findings individually. Root-cause analysis combines established findings into a claim about the design, so it runs only on findings that have already survived adjudication.
+## Look for what the problems share
 
-## When it runs
+When several problems come from one weakness in the design, fixing them one at a time adds a check, a flag, or a special case for each. Every one looks reasonable by itself. Together they become patchwork that causes the next set of problems.
 
-Run it after initial adjudication, and again before every later repair round, when any of these hold:
+So before you plan anything, ask what it was about the way this was built that let these problems happen, and keep asking until the answer is about the design instead of a missing line. Common answers are:
 
-- Two or more accepted blockers or warnings exist.
-- An accepted finding touches code that an earlier repair round, an earlier super-review run, an earlier auto review, or an earlier review comment on this PR already repaired. This is a recurrence: the area has been patched before and is still producing defects.
-- Post-repair verification proposes a new finding in code a repair round just changed.
+- one thing is handled in several places, such as the same state kept in two components, or the same rule written into several paths
+- parts stay out of each other's way using flags, timers, or page-wide listeners
+- every caller has to remember a rule, when one place could enforce it
+- logic sits in the wrong layer, so each caller repeats part of it
+- the data allows combinations that should be impossible, so everything that reads it has to check
+- steps have to happen in a certain order, and nothing makes sure they do
 
-Otherwise record it as `not_required` with the reason. A single isolated finding with no recurrence still gets the repair discipline in [remediation.md](remediation.md), including "fix the class, not the instance."
+Read the whole area the problems are in, not just the lines that were reported, and look at how often it has been fixed before. Code that keeps needing fixes usually has a design problem.
 
-## Who runs it
+Make sure the link is real. For each problem, check that changing the cause would have prevented it. Problems in the same file can have different causes, and plenty of problems share nothing and should be handled on their own.
 
-Launch one fresh `root_cause_analysis` reviewer. Do not reuse any specialist that proposed the findings, the principal engineer, or the adjudicator. It is read-only and does not edit files.
+## Choose the fix
 
-Give it:
+The best fix suits the problem. It can be one line, a redesign, or deleting code. Prefer the fix that leaves less code behind, even if a rare case stays unhandled. The code a fix adds is new, so that's often where the next problems are. List any case you leave unhandled under "Left alone" in the PR comment, so someone can come back to it.
 
-- the frozen contract, including acceptance criteria and the builder-choices list;
-- every accepted finding with its proof, location, and remediation, plus accepted improvements and principal-engineer recommendations as supporting evidence only;
-- the principal engineer's problem statement and independent sketch, if that lane ran;
-- the recurrence record: earlier repair-round commits and the findings each one fixed, the earlier canonical super-review comment's finding history if one exists, and `git log` on this PR's branch for commits whose messages or diffs show review-driven fixes in the same files;
-- read access to the repository at the current frozen head.
+If the whole approach is wrong, redoing it is an option, but have a strong reason. The current version may already work, and changing it can break it.
 
-## Method
+Think about what else the same cause would break that nobody reported, and cover that too.
 
-1. **Cluster by mechanism, not by file or dimension.** Two findings belong together when the same design property allows both, even if they come from different lanes or files. Findings in the same file can have unrelated causes. Record findings that share no cause as `independent`.
-2. **Ask why until you reach the design.** For each cluster, ask why the code permitted each defect, and keep asking until the answer is a property of the structure rather than a missing line. Stop at the first answer that would prevent every member if it were changed. Typical root causes:
-   - one concern owned by several places, such as state copied into two components, or a result handled in two code paths;
-   - coordination through side channels, such as page-wide listeners, timers, refs, or flags that components use to stay out of each other's way;
-   - an invariant enforced per caller instead of at a choke point;
-   - the same operation implemented in several places, such as several payout paths each with their own hold check, or several writers of the same status, so a rule lands in some copies and not others (see [single-implementation.md](single-implementation.md));
-   - logic in the wrong layer, so each caller reimplements part of it;
-   - an implicit ordering or lifecycle assumption that callers can violate;
-   - a data model that can represent invalid states, so every reader needs a guard;
-   - a missing abstraction that the code works around in several places.
-3. **Audit the hotspot as a whole.** Read the whole module or flow the cluster sits in, not just the cited lines. Count the moving parts that coordinate the same concern: refs, flags, counters, timers, listeners, duplicated state, and conditionals that mention another component's state. Note which of them exist only to patch earlier findings. Rising counts across repair commits are strong evidence of accretion.
-4. **Design the structural fix.** Describe the target design concretely: which single owner holds each piece of state, the one path each event takes, the enforcement point, and what gets deleted. Prefer a fix that removes code. When the cause is a builder choice or claim that no owner decision needs, offer removing it alongside making it correct, state the cost of each in production lines and coordination state, and recommend the cheaper option that still serves the owner's goal. Then show, member by member, how each finding is resolved by construction under that design, and name any member that still needs its own targeted change.
-5. **Find the latent members.** List other defects the same cause would produce that no reviewer reported yet. The structural fix should resolve those too, and the repair needs tests for them.
-6. **Bound the change.** State the expected diff size, the files involved, the existing tests that already pin the behavior the fix must preserve, and the new tests the fix needs. Separate code this PR introduced or changed from pre-existing code outside the PR.
-7. **Name the decisions.** If the target design requires a product, data, API, or ownership choice the contract does not settle, state the exact question and the options. Do not choose for the owner.
+For each fix, explain what should be true when it's done, what gets deleted, what has to keep working, and how to tell that it worked. Leave the details of the code to the session making the fix.
 
-Evidence standard: every root-cause claim cites the code that shows the shared mechanism and explains, for each member, how that mechanism produced it. A cluster held together only by topic ("all about focus") is not a root cause. If the claimed cause would not have prevented a member, drop that member from the cluster.
+## When the owner has to decide
 
-## Output
+The owner decides what the product does and what risks to take. That includes anything that's hard to undo once it's released, such as changing existing data. Everything about how the code is built is yours and the building session's to settle.
 
-Return the record in [output-contract.md](output-contract.md#root-cause-report). The orchestrator verifies each cluster against the code before relying on it and must disclose any cluster it rejects.
+Ask the owner only when the answer depends on one of those and nothing they've already said settles it. Explain the choice in plain language, what happens if nothing is done, and what you recommend. If several problems depend on the same answer, ask once. Anything that doesn't depend on the answer can go ahead.
 
-## How the result changes repair
+## When this review has already led to fixes
 
-- The unit of repair for a clustered finding is its root cause, not the finding. The implementation wave receives the root-cause record (cause, target design, members as acceptance checks, latent members, tests to keep and add), not the member findings as a to-do list.
-- Do not patch an individual member of a root-cause cluster. If the root fix is `decision_required` or `repair_owed`, its members take the same state and wait. Ask the owner one question framed around the root cause and its options, not one question per finding.
-- `independent` findings are repaired individually under the normal repair discipline.
-- Disposition for root fixes is defined in [remediation.md](remediation.md#root-cause-fixes).
+From the second round on, you're looking at what a subagent found when it checked the fixes from the round before. No verifier has looked at these problems, so first confirm that each one is real. Then decide whether the PR is good enough to merge now.
+
+If one of those fixes caused a problem, work out why before you decide what to do. If the fix was a good idea with a mistake in it, correct the mistake itself instead of adding a special case around it. If it was a bad idea, take it out. Redesign only when the design is what's causing the problems, because replacing code that was just rebuilt often brings new ones. The code doesn't have to end up perfect, but it should end up better than it was before this review.
+
+When a problem comes back in a rarer form after it was fixed, don't patch it again. Decide whether the code is good enough as it is or the design needs to change.
+
+## When the building session disagrees
+
+You may be asked to settle a disagreement between an earlier judge and the building session. The building session may know something the judge didn't, so weigh its reason on its merits. Your decision settles it, unless the answer is the owner's to give.
+
+## What to report back
+
+Explain your thinking in your own words: what you'd fix and how, what you'd leave alone and why, what has to be fixed before the PR merges, and anything for the owner. Include whatever else would help the session making the fixes. It isn't a form to fill in.
