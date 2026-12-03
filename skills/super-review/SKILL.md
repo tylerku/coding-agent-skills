@@ -114,9 +114,9 @@ The judge also decides when the PR is good enough. The goal isn't the best code 
 
 At some point the next improvement costs more than it gives back, and that's when a senior engineer approves the PR. Most code can still be changed later, when real use shows what's worth improving.
 
-So don't ask whether the code could be better, because it always could. Ask whether you'd be comfortable merging it today. Does it do what the owner asked for? Could someone who didn't write it understand it and change it without breaking something else? If none of the problems left were ever fixed, would you accept what happens to the people using it? If so, it's good enough, even with real problems left.
+So don't ask whether the code could be better, because it always could. Ask whether it does what the owner asked for, and whether someone who didn't write it could understand it and change it safely. Then, for each problem left, imagine the PR was merged last week and you found the problem today. If you'd stop other work to fix it, or it would be much harder to fix by then, fix it before the PR merges. If you'd put it on a list for later, the PR is good enough with it.
 
-A problem has to be fixed before the PR merges only when merging with it would be worse than waiting for the fix. For each one, the judge explains what would happen if the PR merged without it.
+A quick fix isn't a reason to hold the PR. It's still new code, and it can cause the next problem. For each problem that has to be fixed first, the judge explains who would run into it, how often, and what would happen to them.
 
 Save the plan in the PR comment before any fixing starts, so it isn't lost if the session ends.
 

@@ -21,7 +21,7 @@ Make sure the link is real. For each problem, check that changing the cause woul
 
 ## Choose the fix
 
-The best fix suits the problem. It can be one line, a redesign, or deleting code. When two fixes work equally well, choose the one that leaves less code behind.
+The best fix suits the problem. It can be one line, a redesign, or deleting code. Prefer the fix that leaves less code behind, even if a rare case stays unhandled. The code a fix adds is new, so that's often where the next problems are. List any case you leave unhandled under "Left alone" in the PR comment, so someone can come back to it.
 
 If the whole approach is wrong, redoing it is an option, but have a strong reason. The current version may already work, and changing it can break it.
 
@@ -41,7 +41,7 @@ From the second round on, you're looking at what a subagent found when it checke
 
 If one of those fixes caused a problem, work out why before you decide what to do. If the fix was a good idea with a mistake in it, correct the mistake itself instead of adding a special case around it. If it was a bad idea, take it out. Redesign only when the design is what's causing the problems, because replacing code that was just rebuilt often brings new ones. The code doesn't have to end up perfect, but it should end up better than it was before this review.
 
-If each round adds more code for rarer cases, that's a sign to stop.
+When a problem comes back in a rarer form after it was fixed, don't patch it again. Decide whether the code is good enough as it is or the design needs to change.
 
 ## When the building session disagrees
 
