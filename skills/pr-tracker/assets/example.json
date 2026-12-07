@@ -1,0 +1,123 @@
+{
+  "projects": [
+    {
+      "name": "acme-shop",
+      "goal": "Gift cards customers can buy and spend, and faster order search for staff.",
+      "now": "Gift card selling works on dev. Paying with a gift card is in review, and it is the last PR that moves money.",
+      "features": [
+        {
+          "name": "Gift cards",
+          "prs": [
+            {
+              "title": "Store gift cards and their balances",
+              "summary": "Each card has a code, a balance and a history of what was spent.",
+              "status": "merged",
+              "url": "https://github.com/acme/shop/pull/201",
+              "superReview": "done",
+              "smokeTest": "skipped",
+              "does": [
+                "Creates a card with a unique code",
+                "Records every change to a card's balance"
+              ],
+              "how": [
+                "New gift_cards and gift_card_entries tables",
+                "The balance is the sum of the entries, so it can't drift"
+              ],
+              "checks": [
+                "Super review fixed a double-spend when two orders land together"
+              ]
+            },
+            {
+              "title": "Pay with a gift card",
+              "summary": "Customers enter a code at checkout and pay any remainder by card.",
+              "status": "review",
+              "url": "https://github.com/acme/shop/pull/207",
+              "superReview": "done",
+              "smokeTest": "running",
+              "needsYou": "Can a gift card pay for shipping? Built as yes.",
+              "does": [
+                "Adds a gift card box to checkout",
+                "Splits the total between the gift card and a bank card"
+              ],
+              "how": [
+                "Holds the gift card amount until the bank card payment succeeds",
+                "Locks the card row so two checkouts can't spend it twice"
+              ]
+            },
+            {
+              "title": "Refund to a gift card",
+              "summary": "Refunds go back to the gift card first, then the bank card.",
+              "status": "planned",
+              "does": [
+                "Returns the gift card's share of a refunded order"
+              ],
+              "how": [
+                "Adds a refund entry to the card's history"
+              ]
+            }
+          ],
+          "release": [
+            {
+              "text": "Test a full purchase and refund on staging",
+              "done": false
+            }
+          ],
+          "later": [
+            "Physical gift cards"
+          ]
+        },
+        {
+          "name": "Order search",
+          "prs": [
+            {
+              "title": "Search orders by customer email",
+              "summary": "Staff find an order by typing part of the customer's email.",
+              "status": "planned",
+              "does": [
+                "Adds a search box to the orders page"
+              ],
+              "how": [
+                "Indexes the email column for partial matches"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "acme-docs",
+      "now": "Moving the help pages to the new site. The first PR is being built.",
+      "features": [
+        {
+          "name": "New help site",
+          "prs": [
+            {
+              "title": "Move help pages to the new site",
+              "summary": "Help pages load faster and work on phones.",
+              "status": "building",
+              "superReview": "none",
+              "smokeTest": "none",
+              "does": [
+                "Serves every help page from the new site"
+              ],
+              "how": [
+                "Converts the pages to Markdown and keeps the old links working"
+              ]
+            },
+            {
+              "title": "Search the help pages",
+              "summary": "Customers can search help instead of browsing.",
+              "status": "planned",
+              "does": [
+                "Adds a search box to every help page"
+              ],
+              "how": [
+                "Builds a search index when the site is published"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

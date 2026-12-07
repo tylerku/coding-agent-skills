@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Tracker"
+  short_description: "One progress page for multi-PR features across your projects"
+  default_prompt: "Use $pr-tracker to create or update the progress page for this project's pull requests."

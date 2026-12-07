@@ -1,0 +1,419 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column. Project tabs, then for the chosen project: header with overall progress, a progress row per group, where we are, what needs the owner, then each group as a table of expandable PR rows. */
+:root {
+  --bg: #F6F7F9; --surface: #FFFFFF; --sunken: #F1F3F6;
+  --fg: #0E1217; --muted: #5B6472; --faint: #8C94A1; --line: #E3E6EB; --line-strong: #D2D7DF;
+  --accent: #3550C8; --accent-soft: #E9EDFB;
+  --good: #17744A; --good-soft: #E3F2EA;
+  --warn: #A35A06; --warn-soft: #FBF0DF;
+  --ask: #B4321F; --ask-soft: #FBEAE7;
+  --shadow: 0 1px 2px rgba(14, 18, 23, 0.04), 0 1px 1px rgba(14, 18, 23, 0.03);
+  --sans: "Geist", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B0D10; --surface: #13161B; --sunken: #181C22;
+  --fg: #E9ECF0; --muted: #9AA3AF; --faint: #6D7581; --line: #22272E; --line-strong: #2E343D;
+  --accent: #93A5FF; --accent-soft: #1A2140;
+  --good: #52C48D; --good-soft: #12291F;
+  --warn: #E5A646; --warn-soft: #2C2111;
+  --ask: #F28B7A; --ask-soft: #331A17;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0B0D10; --surface: #13161B; --sunken: #181C22;
+  --fg: #E9ECF0; --muted: #9AA3AF; --faint: #6D7581; --line: #22272E; --line-strong: #2E343D;
+  --accent: #93A5FF; --accent-soft: #1A2140;
+  --good: #52C48D; --good-soft: #12291F;
+  --warn: #E5A646; --warn-soft: #2C2111;
+  --ask: #F28B7A; --ask-soft: #331A17;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3); color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 14.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+#page { max-width: 940px; margin: 0 auto; padding-block: 44px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+h1, h2, h3, p, ul { margin: 0; }
+h1 { font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -0.022em; text-wrap: balance; }
+h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+:is(a, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.muted { color: var(--muted); }
+.label { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.chev { width: 6px; height: 6px; border: solid var(--faint); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); flex: none; transition: transform 0.15s; }
+details[open] > summary .chev { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
+
+/* Project tabs */
+.top { display: grid; gap: 12px; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 11px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.tab:hover { color: var(--fg); }
+.tab[aria-current="page"] { color: var(--fg); box-shadow: inset 0 -2px 0 var(--fg); }
+#view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.empty { padding: 28px 22px; color: var(--muted); }
+
+/* Header */
+header { display: grid; gap: 10px; }
+header .goal { color: var(--muted); max-width: 66ch; font-size: 15px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; margin-top: 4px; }
+.meta b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bar { display: flex; height: 4px; border-radius: 2px; overflow: hidden; background: var(--line); margin-top: 2px; }
+.bar span { display: block; }
+.bar .merged { background: var(--good); }
+.bar .review { background: var(--warn); }
+.bar .building { background: var(--accent); }
+
+/* Status dot with words */
+.state { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-size: 13px; }
+.state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 1.5px var(--faint); }
+.state.merged::before { background: var(--good); box-shadow: none; }
+.state.review::before { background: var(--warn); box-shadow: none; }
+.state.building::before { background: var(--accent); box-shadow: none; }
+.state.planned { color: var(--muted); }
+
+/* Review and test result: icon with words */
+.check { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap; }
+.check i { width: 15px; height: 15px; border-radius: 50%; flex: none; display: grid; place-items: center; }
+.check i::after { content: ""; }
+.check.done { color: var(--good); }
+.check.done i { background: var(--good-soft); }
+.check.done i::after { width: 6px; height: 3.5px; border: solid currentColor; border-width: 0 0 1.6px 1.6px; transform: translateY(-1px) rotate(-45deg); }
+.check:is(.none, .stale) { color: var(--warn); }
+.check:is(.none, .stale) i { box-shadow: inset 0 0 0 1.5px currentColor; }
+.check.stale i::after { width: 1.5px; height: 5px; background: currentColor; border-radius: 1px; }
+.check.running { color: var(--accent); }
+.check.running i { box-shadow: inset 0 0 0 1.5px currentColor; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.check.skipped { color: var(--muted); }
+.check.skipped i::after { width: 7px; height: 1.5px; background: currentColor; }
+.check.todo { color: var(--faint); }
+.check.todo i { box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.check .lbl { color: var(--muted); }
+
+/* Progress by group */
+.overview { padding: 6px 20px; }
+.group { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr) 236px; gap: 8px 20px; align-items: center; padding-block: 12px; }
+.group + .group, .overview .done-line { border-top: 1px solid var(--line); }
+.gname { font-weight: 500; text-decoration: none; }
+.gname:hover { text-decoration: underline; text-decoration-color: var(--line-strong); }
+.gstate { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--muted); font-size: 13px; }
+.strip { display: flex; gap: 3px; }
+.seg { flex: 1 1 0; min-width: 0; max-width: 72px; height: 22px; border-radius: 4px; display: grid; place-items: center; font-family: var(--mono); font-size: 11px; font-variant-numeric: tabular-nums; text-decoration: none; color: var(--faint); background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line); }
+.seg:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+.seg.merged { background: var(--good-soft); color: var(--good); box-shadow: none; }
+.seg.review { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 1.5px var(--warn); }
+.seg.building { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.strip.many .seg { font-size: 0; }
+.overview .done-line { padding-block: 12px; font-size: 13px; color: var(--muted); }
+.tag-ask { display: inline-flex; align-items: center; gap: 6px; color: var(--ask); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+.tag-ask::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ask); }
+
+/* Where we are, and what needs the owner */
+.panel { padding: 20px 22px; display: grid; gap: 14px; }
+.panel-head { display: flex; align-items: center; gap: 10px; }
+.count-badge { font-family: var(--mono); font-size: 11.5px; font-weight: 500; color: var(--ask); background: var(--ask-soft); border-radius: 999px; padding: 1px 8px; }
+.where p { max-width: 72ch; }
+.lines { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.line { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; }
+.what-line { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; min-width: 0; }
+.what-line .checks { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ask .askgroup { display: grid; gap: 2px; }
+.ask .askgroup + .askgroup { margin-top: 6px; }
+.ask ul { list-style: none; padding: 0; display: grid; }
+.ask li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; padding-block: 9px; border-top: 1px solid var(--line); }
+.ask li.whole { grid-template-columns: minmax(0, 1fr); }
+.ask li a { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 1px; white-space: nowrap; }
+
+/* Groups of PRs */
+.phase > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding-block: 4px 10px; }
+.phase-meta { font-size: 13px; color: var(--muted); }
+.phase-warn { font-size: 13px; color: var(--warn); }
+.table { overflow: hidden; }
+.thead, .pr > summary { display: grid; grid-template-columns: 34px minmax(0, 1fr) 128px 118px 96px 14px; gap: 6px 16px; align-items: center; padding-inline: 18px; }
+.thead { padding-block: 9px; background: var(--sunken); border-bottom: 1px solid var(--line); }
+.pr + .pr { border-top: 1px solid var(--line); }
+.pr > summary { padding-block: 14px; }
+.pr > summary:hover { background: color-mix(in srgb, var(--sunken) 55%, transparent); }
+.pr[open] > summary { background: var(--sunken); }
+.num { font-family: var(--mono); font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; align-self: start; padding-top: 2px; }
+.what { display: grid; gap: 2px; min-width: 0; }
+.title-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.title-line strong { font-weight: 500; }
+.ref { font-family: var(--mono); font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.what .sum { color: var(--muted); font-size: 13.5px; }
+.cell .lbl { display: none; }
+.more { padding: 4px 48px 22px 68px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 32px; font-size: 13.5px; background: var(--sunken); }
+.more section { display: grid; gap: 6px; align-content: start; }
+.more ul { padding-left: 16px; display: grid; gap: 5px; }
+.more li::marker { color: var(--faint); }
+
+/* After the PRs, and out of scope */
+.steps { list-style: none; padding: 0; display: grid; }
+.steps li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding-block: 8px; border-top: 1px solid var(--line); }
+.steps li:first-child { border-top: 0; }
+.box { width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px var(--line-strong); margin-top: 3px; display: grid; place-items: center; }
+.box.on { background: var(--good); box-shadow: none; }
+.box.on::after { content: ""; width: 7px; height: 4px; border: solid var(--surface); border-width: 0 0 1.6px 1.6px; transform: translateY(-1px) rotate(-45deg); }
+.plain { padding-left: 16px; display: grid; gap: 4px; color: var(--muted); }
+.gtitle { margin: 18px 0 8px; }
+.extra { display: grid; gap: 12px; margin-top: 12px; }
+.extra .panel { padding: 16px 20px; gap: 10px; }
+
+@media (min-width: 721px) { .cells { display: contents; } }
+@media (max-width: 720px) {
+  .group { grid-template-columns: minmax(0, 1fr) auto; }
+  .group .strip { grid-column: 1 / -1; grid-row: 2; }
+  .seg { max-width: none; }
+  .thead { display: none; }
+  .pr > summary { grid-template-columns: 26px minmax(0, 1fr) 14px; padding-inline: 14px; }
+  .pr > summary .chev { grid-column: 3; grid-row: 1; align-self: start; margin-top: 7px; }
+  .cells { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; }
+  .cell .lbl { display: inline; }
+  .more { padding: 4px 16px 18px 54px; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 25px; }
+  .line { grid-template-columns: minmax(0, 1fr); }
+  .panel { padding: 18px 16px; }
+  .overview { padding: 4px 16px; }
+}
+</style>
+
+<main id="page"></main>
+
+<script type="application/json" id="tracker-data">
+__DATA__
+</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById("tracker-data").textContent);
+  const LABEL = { planned: "To build", building: "Building", review: "In review", merged: "Merged" };
+  const el = (tag, cls, ...kids) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    node.append(...kids.filter(k => k !== null && k !== undefined && k !== false && k !== ""));
+    return node;
+  };
+  const link = (href, cls, text) => { const a = el("a", cls, text); a.href = href; return a; };
+  const NAME = { superReview: "Super review", smokeTest: "Smoke test" };
+  const WORD = { none: "Missing", running: "Running", done: "Done", stale: "Out of date", skipped: "Not needed" };
+  const LONG = {
+    superReview: { none: "Not super reviewed", running: "Super review running", done: "Super reviewed", stale: "Super review out of date", skipped: "Super review not needed" },
+    smokeTest: { none: "Not smoke tested", running: "Smoke test running", done: "Smoke tested", stale: "Smoke test out of date", skipped: "Smoke test not needed" },
+  };
+  const icon = () => el("i", "");
+  // A table cell: the column header names it on wide screens, its own label on narrow ones.
+  const checkCell = (pr, k) => pr.status === "planned"
+    ? el("span", "cell check todo", icon(), el("span", "lbl", NAME[k] + " "), "—")
+    : el("span", "cell check " + pr[k], icon(), el("span", "lbl", NAME[k] + ": "), WORD[pr[k]]);
+  const checkLong = (pr, k) => el("span", "check " + pr[k], icon(), LONG[k][pr[k]]);
+  const list = (items, cls) => el("ul", cls, ...items.map(t => el("li", "", t)));
+  const needs = p => [].concat(p.needsYou || []);
+  const OK = ["done", "skipped"];
+  const finished = pr => pr.status === "merged" && OK.includes(pr.superReview) && OK.includes(pr.smokeTest);
+  const stepsLeft = f => (f.release || []).filter(s => !s.done).length;
+  const RESERVED = /^(settings|sidebar|customize|upgrade|downloads|comment-)/;
+  const projects = data.projects || [];
+  const used = new Set();
+  projects.forEach(p => {
+    let slug = p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "project";
+    if (RESERVED.test(slug)) slug = "p-" + slug;
+    while (used.has(slug)) slug += "-2";
+    used.add(slug);
+    p.slug = slug;
+    p.prs = p.features.flatMap(f => f.prs);
+    p.prs.forEach((pr, i) => { pr.n = i + 1; pr.id = `${slug}-pr-${i + 1}`; });
+    p.features.forEach((f, i) => { f.id = `${slug}-group-${i + 1}`; });
+    p.askCount = (p.needsYou || []).length + p.prs.reduce((n, pr) => n + needs(pr).length, 0);
+  });
+  const updated = new Date(data.updated);
+  const stamp = updated.toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const reveal = id => {
+    for (let d = document.getElementById(id); d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+  };
+  const page = document.getElementById("page");
+  const tabs = el("nav", "tabs");
+  tabs.setAttribute("aria-label", "Projects");
+  const view = el("div", "");
+  view.id = "view";
+  page.append(el("div", "top", el("p", "label", "PR tracker"), projects.length > 1 ? tabs : null), view);
+  projects.forEach(p => {
+    const a = link("#" + p.slug, "tab", p.name);
+    if (p.askCount) a.append(el("span", "count-badge", String(p.askCount)));
+    if (p.askCount) a.title = `${p.askCount} need${p.askCount === 1 ? "s" : ""} you`;
+    a.dataset.slug = p.slug;
+    tabs.append(a);
+  });
+
+  function render(proj) {
+    view.replaceChildren();
+    tabs.querySelectorAll(".tab").forEach(a => { if (a.dataset.slug === proj.slug) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.title = projects.length > 1 ? `${proj.name} · PR Tracker` : "PR Tracker";
+    const prs = proj.prs, total = prs.length;
+    const count = s => prs.filter(p => p.status === s).length;
+    const showRepo = new Set(prs.filter(p => p.url).map(p => p.url.split(/\/(?:-\/)?(?:pulls?|merge_requests)\//)[0])).size > 1;
+    const refText = pr => {
+      const m = pr.url.match(/([^/]+)\/(?:pull|pulls|merge_requests)\/(\d+)/);
+      return m ? (showRepo ? m[1] + " #" : "#") + m[2] : "Open PR";
+    };
+    const ref = pr => pr.url ? link(pr.url, "ref", refText(pr)) : null;
+    const goTo = (id, cls, text) => link("#" + id, cls, text);
+    const jump = (pr, cls, text) => goTo(pr.id, cls, text);
+
+    // Header with overall progress
+    const rest = ["review", "building", "planned"].filter(count).map(s => `${count(s)} ${LABEL[s].toLowerCase()}`).join(" · ");
+    const bar = el("div", "bar", ...["merged", "review", "building"].filter(count).map(s => {
+      const span = el("span", s);
+      span.style.width = (100 * count(s) / total) + "%";
+      return span;
+    }));
+    bar.setAttribute("role", "img");
+    bar.setAttribute("aria-label", `${count("merged")} of ${total} PRs merged`);
+    view.append(el("header", "",
+      el("h1", "", proj.name),
+      proj.goal ? el("p", "goal", proj.goal) : null,
+      el("div", "meta", el("span", "", el("b", "", `${count("merged")} of ${total}`), " merged"),
+        el("span", "muted", rest), el("span", "muted", "Updated " + stamp)),
+      bar));
+
+    // Progress by feature: every feature with work left stays in view
+    const overview = el("section", "card overview");
+    overview.setAttribute("aria-label", "Progress by feature");
+    const doneNames = [];
+    proj.features.forEach(f => {
+      if (f.prs.every(finished) && !stepsLeft(f)) { doneNames.push(f.name); return; }
+      const strip = el("nav", "strip" + (f.prs.length > 10 ? " many" : ""));
+      strip.setAttribute("aria-label", "Jump to a PR in " + f.name);
+      f.prs.forEach(pr => {
+        const a = jump(pr, "seg " + pr.status, String(pr.n));
+        a.title = `PR ${pr.n}: ${pr.title} (${LABEL[pr.status]})`;
+        a.setAttribute("aria-label", a.title);
+        strip.append(a);
+      });
+      const merged = f.prs.filter(p => p.status === "merged").length;
+      const left = stepsLeft(f);
+      const state = f.prs.some(p => p.status === "review" || p.status === "building") ? "Working on it"
+        : f.prs.every(finished) ? `PRs done, ${left} step${left === 1 ? "" : "s"} left`
+        : merged === f.prs.length ? "Merged, missing a review or test"
+        : merged ? `${merged} of ${f.prs.length} merged` : "Not started";
+      overview.append(el("div", "group",
+        goTo(f.id, "gname", f.name), strip,
+        el("span", "gstate", state, f.prs.some(p => needs(p).length) ? el("span", "tag-ask", "Needs you") : null)));
+    });
+    if (doneNames.length) overview.append(el("p", "done-line", "Finished: " + doneNames.join(", ")));
+    view.append(overview);
+
+    // Where we are
+    const where = el("section", "card panel where", el("h2", "", "Where we are"), el("p", "", proj.now));
+    const lines = el("div", "lines");
+    const line = (label, pr) => el("div", "line", el("span", "label", label),
+      el("span", "what-line", jump(pr, "", `PR ${pr.n} of ${total} · ${pr.title}`), ref(pr),
+        pr.status === "planned" ? null : el("span", "checks", checkLong(pr, "superReview"), checkLong(pr, "smokeTest"))));
+    prs.filter(p => p.status === "review" || p.status === "building").forEach(p => lines.append(line(LABEL[p.status], p)));
+    const next = prs.find(p => p.status === "planned");
+    if (next) lines.append(line("Next", next));
+    if (lines.children.length) where.append(lines);
+    view.append(where);
+
+    // Needs you, grouped by feature
+    const askGroups = [
+      ["Whole project", (proj.needsYou || []).map(t => el("li", "whole", t))],
+      ...proj.features.map(f => [f.name, f.prs.flatMap(p => needs(p).map(t => el("li", "", jump(p, "", "PR " + p.n), el("span", "", t))))])
+    ].filter(([, items]) => items.length);
+    view.append(askGroups.length
+      ? el("section", "card panel ask",
+          el("div", "panel-head", el("h2", "", "Needs you"), el("span", "count-badge", String(proj.askCount))),
+          ...askGroups.map(([name, items]) => el("div", "askgroup", el("h3", "label", name), el("ul", "", ...items))))
+      : el("p", "muted", "Nothing needs you right now."));
+
+    // PRs by feature, in order. A merged PR whose checks are settled moves to Finished.
+    const thead = () => el("div", "thead label", el("span", "", "#"), el("span", "", "Pull request"),
+      el("span", "", "Super review"), el("span", "", "Smoke test"), el("span", "", "Status"), el("span", ""));
+    const row = pr => {
+      const more = el("div", "more");
+      [["What it does", pr.does], ["How it's built", pr.how], ["Review and test results", pr.checks]].forEach(([title, items]) => {
+        if (items && items.length) more.append(el("section", "", el("h3", "label", title), list(items)));
+      });
+      const r = el("details", "pr",
+        el("summary", "",
+          el("span", "num", String(pr.n)),
+          el("span", "what",
+            el("span", "title-line", el("strong", "", pr.title), ref(pr), needs(pr).length ? el("span", "tag-ask", "Needs you") : null),
+            el("span", "sum", pr.summary)),
+          el("span", "cells", checkCell(pr, "superReview"), checkCell(pr, "smokeTest"),
+            el("span", "cell state " + pr.status, LABEL[pr.status])),
+          el("span", "chev")),
+        more);
+      r.id = pr.id;
+      return r;
+    };
+    proj.features.forEach(f => {
+      const open = f.prs.filter(p => !finished(p));
+      const left = stepsLeft(f);
+      if (!open.length && !left) return;
+      const done = f.prs.length - open.length;
+      const extra = el("div", "extra");
+      if (f.release && f.release.length) {
+        extra.append(el("section", "card panel", el("h3", "label", "After the PRs"),
+          el("ul", "steps", ...f.release.map(s => el("li", "",
+            el("span", "box" + (s.done ? " on" : "")), el("span", s.done ? "muted" : "", s.text))))));
+      }
+      if (f.later && f.later.length) {
+        extra.append(el("section", "card panel", el("h3", "label", "Not planned"), list(f.later, "plain")));
+      }
+      const box = el("details", "phase",
+        el("summary", "", el("span", "chev"), el("h2", "", f.name),
+          el("span", "phase-meta", (open.length ? `${open.length} to finish` : "PRs done") + (done && open.length ? ` · ${done} finished` : "")),
+          ...Object.keys(NAME).map(k => {
+            const missing = open.filter(p => p.status === "merged" && ["none", "stale"].includes(p[k])).length;
+            return missing ? el("span", "phase-warn", `${missing} merged without a current ${NAME[k].toLowerCase()}`) : null;
+          })),
+        open.length ? el("div", "card table", thead(), ...open.map(row)) : null,
+        extra.children.length ? extra : null);
+      box.open = true;
+      box.id = f.id;
+      view.append(box);
+    });
+    const doneGroups = proj.features.map(f => [f.name, f.prs.filter(finished)]).filter(([, l]) => l.length);
+    const doneCount = doneGroups.reduce((n, [, l]) => n + l.length, 0);
+    if (doneCount) {
+      const fin = el("details", "phase finished",
+        el("summary", "", el("span", "chev"), el("h2", "", "Finished"),
+          el("span", "phase-meta", `${doneCount} merged, super reviewed and smoke tested`)),
+        ...doneGroups.map(([name, l]) => el("div", "", el("h3", "label gtitle", name), el("div", "card table", thead(), ...l.map(row)))));
+      fin.id = proj.slug + "-finished";
+      view.append(fin);
+    }
+  }
+
+  // The hash names a project ("#shop") or a place in one ("#shop-pr-3").
+  let current = null;
+  const remembered = () => { try { return localStorage.getItem("pr-tracker-project"); } catch { return null; } };
+  function route() {
+    if (!projects.length) {
+      view.replaceChildren(el("p", "card empty", "Nothing in progress. Finished features are removed from the tracker."));
+      return;
+    }
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const match = projects.filter(p => hash === p.slug || hash.startsWith(p.slug + "-"))
+      .sort((a, b) => b.slug.length - a.slug.length)[0];
+    const proj = match || projects.find(p => p.slug === remembered()) || projects[0];
+    if (proj !== current) {
+      current = proj;
+      render(proj);
+      try { localStorage.setItem("pr-tracker-project", proj.slug); } catch {}
+    }
+    if (match && hash !== proj.slug && document.getElementById(hash)) {
+      reveal(hash);
+      document.getElementById(hash).scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
