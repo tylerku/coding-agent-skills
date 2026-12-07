@@ -12,6 +12,7 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 | `super-review` | Comprehensive, provider-neutral review and repair of GitHub pull requests | `super-review-v2.0.1` |
 | `plan-super-review` | Independent, read-only principal-engineer review of a design doc or implementation plan before implementation | `plan-super-review-v1.0.0` |
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
+| `pr-tracker` | One progress page, with a tab per project, for features built over several pull requests | `pr-tracker-v1.0.0` |
 
 ## Install one skill in Codex
 
@@ -43,7 +44,7 @@ cd coding-agent-skills
 python3 scripts/install_skill.py super-review --host claude
 ```
 
-Replace the tag and skill name with `pr-review-v1.2.2` / `pr-review`, `plan-super-review-v1.0.0` / `plan-super-review`, or `smoke-test-v1.3.0` / `smoke-test` as needed. The installer refuses to overwrite an existing skill or bundled Claude agent definition. Before upgrading, preserve or remove the old skill directory and any associated definitions under `~/.claude/agents/coding-agent-skills/`. Claude Code detects additions inside existing personal skills and agents directories live. Restart Claude Code when either top-level directory did not exist when the session started.
+Replace the tag and skill name with `pr-review-v1.2.2` / `pr-review`, `plan-super-review-v1.0.0` / `plan-super-review`, `pr-tracker-v1.0.0` / `pr-tracker`, or `smoke-test-v1.3.0` / `smoke-test` as needed. The installer refuses to overwrite an existing skill or bundled Claude agent definition. Before upgrading, preserve or remove the old skill directory and any associated definitions under `~/.claude/agents/coding-agent-skills/`. Claude Code detects additions inside existing personal skills and agents directories live. Restart Claude Code when either top-level directory did not exist when the session started.
 
 The same installer can install a checked-out release into Codex with `--host codex`, or both personal skill directories with `--host both`. When a skill bundles Claude Code subagents, the installer places those definitions under `~/.claude/agents/coding-agent-skills/` and refuses to overwrite an existing definition.
 
@@ -103,6 +104,14 @@ In Claude Code, invoke the same workflow with:
 
 The skill does not require a pull request. It runs against the application, reports screenshot-backed observations in the session, and publishes a canonical informational PR comment only when the tested checkout is clean and exactly matches the PR head.
 
+## Use pr-tracker
+
+The skill is meant to start on its own once a plan comes to two or more PRs. You can also ask:
+
+> `/pr-tracker` Add this feature to the PR tracker.
+
+There is one tracker page for all your projects, with a tab for each. For each project it shows every PR by feature, which one is in progress, whether each was super reviewed and smoke tested, and what needs you. Expand a PR to see what it does and how it's built. Sessions update the page as they work, and a feature is removed once its PRs are merged, reviewed and tested and its release steps are done. Every tracker uses the same template, and the build script rejects text that runs too long.
+
 ## Project-specific rules
 
 Keep reusable review principles in the global skill. Each project may extend them with:
@@ -121,6 +130,7 @@ Projects may optionally define smoke-test journeys and runtime instructions unde
 skills/
 ├── plan-super-review/
 ├── pr-review/
+├── pr-tracker/
 ├── smoke-test/
 └── super-review/
 ```
