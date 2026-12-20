@@ -1,4 +1,0 @@
-interface:
-  display_name: "Development Coordinator"
-  short_description: "Plan a feature with relevant advisors and memory"
-  default_prompt: "Use $development-loop to turn my feature request into a concise plan with observable acceptance checks."

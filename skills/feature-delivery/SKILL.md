@@ -1,9 +1,9 @@
 ---
-name: development-loop
-description: Coordinate a lightweight feature or bug-fix plan from a request or a specific task card. Use for development planning, running an idea through the development loop, or preparing an engineering handoff. Planning only. For general advice use company-council.
+name: feature-delivery
+description: Coordinate a lightweight feature or bug-fix plan from a request or a specific task card. Use for feature delivery planning or preparing an engineering handoff. Planning only. For general advice use company-council.
 ---
 
-# Development coordinator
+# Feature delivery
 
 Deliver the smallest useful plan in the conversation. Start only from the user’s handoff. Do not poll a backlog, change a task or its status, launch a development runner, edit code, publish, or merge. A “Ready” status can trigger work. Even when asked for a full loop, state where this planning version stops. A draft grants no approval.
 
