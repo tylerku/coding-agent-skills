@@ -14,6 +14,16 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
 | `pr-tracker` | One progress page, with a tab per project, for features built over several pull requests | `pr-tracker-v1.0.0` |
 
+## Company advisors
+
+Use `company-council` for “Run this feature by the team” and `company-memory` for retrieval and authorized writes. Each specialist can work independently. Available roles are `advisor-ux`, `advisor-engineering`, `advisor-legal`, `advisor-marketing`, `advisor-product`, `advisor-security`, `advisor-success`, `advisor-finance`, `advisor-strategy` and `advisor-qa`.
+
+Install from this checkout with `python3 scripts/install_skill.py company-council --host codex`. Repeat for desired skills. Use `--host claude` for Claude Code. Other hosts can read the Markdown directly. Connect each host separately to the intended private Notion workspace.
+
+Supply the hub link privately or use “Company Agent Memory” or “{company} — Company Memory”. Keep a Company Brief and Decision Log under the hub. Add Advisor Memory for shared and role-specific notes. See the [memory workflow](skills/company-memory/SKILL.md) for fields and record handling. Views organize the same underlying records. Keep sensitive data out.
+
+Reviews are read-only. One coordinator handles authorized saves. Explicitly authorize automatic capture for the intended company and categories if desired. Advisors preserve bounded autonomy by identifying the outcome and constraints and leaving equivalent implementation choices open.
+
 ## Install one skill in Codex
 
 Ask Codex:
