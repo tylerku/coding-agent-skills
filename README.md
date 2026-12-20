@@ -16,11 +16,13 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 ## Company advisors
 
-Install `company-council` for “Run this feature by the team” and `company-memory` for explicit saves. Both are unreleased. Each specialist also works independently. Available skills are `advisor-ux`, `advisor-engineering`, `advisor-legal`, `advisor-marketing`, `advisor-product`, `advisor-security`, `advisor-success`, `advisor-finance`, `advisor-strategy`.
+Use `company-council` for “Run this feature by the team” and `company-memory` for retrieval and authorized writes. Each specialist can work independently. Available roles are `advisor-ux`, `advisor-engineering`, `advisor-legal`, `advisor-marketing`, `advisor-product`, `advisor-security`, `advisor-success`, `advisor-finance`, `advisor-strategy` and `advisor-qa`.
 
-Use the installer from this checkout, for example `python3 scripts/install_skill.py company-council --host codex`. Repeat for the skills you want. Use `--host claude` for Claude Code. Other hosts can read the Markdown instructions directly.
+Install from this checkout with `python3 scripts/install_skill.py company-council --host codex`. Repeat for desired skills. Use `--host claude` for Claude Code. Other hosts can read the Markdown directly. Connect each host separately to the intended private Notion workspace.
 
-Connect each host separately to the intended private Notion workspace. Supply the hub link privately or use the title “{company} — Company Memory” with a Company Brief page and Decision Log database. The log uses Decision (title), Status (Proposed, Approved, Declined, Superseded), Area (multi-select), Date, Scope, Source and Approved by (text). Reviews are read-only. Ask explicitly to save a decision.
+Supply the hub link privately or use “Company Agent Memory” or “{company} — Company Memory”. Keep a Company Brief and Decision Log under the hub. Add Advisor Memory for shared and role-specific notes. See the [memory workflow](skills/company-memory/SKILL.md) for fields and record handling. Views organize the same underlying records. Keep sensitive data out.
+
+Reviews are read-only. One coordinator handles authorized saves. Explicitly authorize automatic capture for the intended company and categories if desired. Advisors preserve bounded autonomy by identifying the outcome and constraints and leaving equivalent implementation choices open.
 
 ## Install one skill in Codex
 
