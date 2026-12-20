@@ -14,6 +14,12 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
 | `pr-tracker` | One progress page, with a tab per project, for features built over several pull requests | `pr-tracker-v1.0.0` |
 
+## Development planning
+
+Use `$development-loop` with a feature request or one task link. For example, “Plan a way for users to undo archiving a conversation.” The coordinator returns a short plan with observable checks and leaves local implementation choices open. It stops before changing the card or starting a build.
+
+Install with `python3 scripts/install_skill.py development-loop --host codex`. Install the company skills below for memory and specialist consultation. Without them the coordinator can still draft a provisional plan from supplied context.
+
 ## Company advisors
 
 Use `company-council` for “Run this feature by the team” and `company-memory` for retrieval and authorized writes. Each specialist can work independently. Available roles are `advisor-ux`, `advisor-engineering`, `advisor-legal`, `advisor-marketing`, `advisor-product`, `advisor-security`, `advisor-success`, `advisor-finance`, `advisor-strategy` and `advisor-qa`.
