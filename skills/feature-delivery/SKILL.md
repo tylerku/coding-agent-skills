@@ -1,11 +1,17 @@
 ---
 name: feature-delivery
-description: Coordinate a lightweight feature or bug-fix plan from a request or a specific task card. Use for feature delivery planning or preparing an engineering handoff. Planning only. For general advice use company-council.
+description: Plan a feature or bug fix, prepare an engineering handoff, or audit implementation decisions before merge. Use for feature delivery, independent decision log review and owner walkthroughs. No implementation or merge execution.
 ---
 
 # Feature delivery
 
-Deliver the smallest useful plan in the conversation. Start only from the user’s handoff. Do not poll a backlog, change a task or its status, launch a development runner, edit code, publish, or merge. A “Ready” status can trigger work. Even when asked for a full loop, state where this planning version stops. A draft grants no approval.
+Return a concise plan or a decision audit in the conversation. Start only from the user’s handoff. Do not poll a backlog, change a task or its status, launch a development runner, edit code, publish, or merge. A “Ready” status can trigger work. A plan grants no approval.
+
+## Select the stage
+
+- For planning, use the steps below. Include a brief decision log handoff. Do not delay planning for implementation evidence.
+- For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
+- During the pilot, require a completed decision audit before recommending merge. Always reserve final merge approval for the owner. This is a workflow requirement, not an enforced repository rule.
 
 ## Understand the request
 
@@ -32,8 +38,12 @@ Lead with the smallest useful outcome. Prefer a few bullets over a template. Inc
 
 Resolve duplicate suggestions and preserve material dissent. A blocker needs a specific defect, violated requirement or material risk and a concrete consequence. Check whether a simpler implementation could still pass every acceptance check. Remove accidental prescriptions. Aim for one screen by default. Surface at most one decision at a time unless the user asks for a full breakdown. Avoid advisor transcripts and process narration.
 
+## Decision log handoff
+
+Apply the [capture criteria](references/decision-audit.md#capture-during-delivery) to material choices already made. Include a short instruction for the implementer to maintain the feature log through delivery, with independent review and owner walkthrough before merge. Keep proposed options separate. When no choices qualify, a single line suffices.
+
 ## Finish
 
-Stop after the plan. Check for a durable correction, preference, verified lesson or sourced observation. Only the coordinator may use `company-memory` for a separate authorized save, checking the host, company, destination and category. Skip writes on read-only tasks or without explicit permission or a verified standing grant. Deduplicate and disclose any save with its link. Never save a proposal as policy.
+Stop after the requested stage. Check for a durable correction, preference, verified lesson or sourced observation. Only the coordinator may use `company-memory` for a separate authorized save, checking the host, company, destination and category. Skip writes on read-only tasks or without explicit permission or a verified standing grant. Deduplicate and disclose any save with its link. Never save a proposal as policy.
 
 For Claude Code see [host guidance](references/claude-code.md).

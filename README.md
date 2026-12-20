@@ -18,6 +18,8 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 Use `$feature-delivery` with a feature request or one task link. For example, “Plan a way for users to undo archiving a conversation.” The coordinator returns a short plan with observable checks and leaves local implementation choices open. It stops before changing the card or starting a build.
 
+Before merge, ask `$feature-delivery` to audit the feature decision log against the approved scope and implementation. The [pilot audit](skills/feature-delivery/references/decision-audit.md) requires an independent comparison and owner walkthrough. The coordinator withholds its merge recommendation until completion. GitHub enforcement and final merge approval remain separate.
+
 Install with `python3 scripts/install_skill.py feature-delivery --host codex`. Install the company skills below for memory and specialist consultation. Without them the coordinator can still draft a provisional plan from supplied context.
 
 ## Company advisors

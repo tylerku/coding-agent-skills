@@ -1,0 +1,28 @@
+# Pilot decision audit
+
+Use one lightweight log per feature. This is evidence for a human review, separate from company policy and advisor memory. Keep it with the private feature handoff. Return it in chat unless an authorized workflow stores it. Never put private context in a public PR.
+
+## Capture during delivery
+
+Would a reasonable alternative materially change the result? Record choices affecting users, business outcomes, architecture or maintenance, risk or reversibility, and assumptions that resolved a meaningful ambiguity. Include substantive disagreements and material departures from the plan even if resolved. Skip routine local details and restatements of explicit requirements. Recording a choice cannot authorize crossing a boundary.
+
+Use a stable ID per choice. Capture the choice and owner, a short reason, credible alternative and trade-off, assumptions or dissent, and a pointer to evidence. Distinguish proposals from actual choices. Mark unknown rationale for the implementer to clarify. Never invent a justification. Record an explicit empty log if nothing qualified.
+
+## Independent review before merge
+
+1. Identify the feature, original request, current approved scope, relevant design or test evidence, base and exact candidate revision. Inspect the complete change against that base. An incomplete diff, missing log or unknown revision keeps the audit pending. Collect useful preliminary findings anyway.
+2. Use a fresh read-only reviewer who did not plan, implement or author the log. When permitted, delegate with a clean context. Give the reviewer the scope, applicable constraints, revision and implementation evidence first. Withhold the log and prior opinions. Ask them to independently list consequential choices, supporting evidence and possible impact, including assumptions or departures. A supplied independent report can satisfy this step only with clear provenance, equivalent coverage and matching revision.
+3. After the independent inventory, have that reviewer compare it with the log. Check omissions, inaccurate descriptions, weak assumptions and decisions outside delegated authority. Ask for evidence and a consequence for each finding. Preserve the original inventory and first-pass result. A second pass by the author or a simulated role cannot satisfy independence. If an independent comparison is unavailable, report **Pending** with the missing step.
+4. Consolidate duplicate findings. Have the implementer account for missing choices, correct inaccuracies and resolve material defects. Have the reviewer verify the corrections. Preserve disagreements for the owner. A logging gap alone calls for correcting the record, not redesigning the feature.
+
+## Walkthrough and outcome
+
+Present a short summary, then one consequential choice at a time, highest impact first. Include the implementer's explanation or flag its absence. Invite the owner to accept, correct or challenge the choice. Allow an explicit bulk response to a visible list. Never infer acceptance from silence. If the owner disagrees, distinguish missing context, poor judgment, unclear authority and a missing check. Propose only the smallest warranted improvement.
+
+- **Pending** while evidence, independent review, corrections or explicit owner acceptance of the audited result are missing. A missing log differs from a verified empty log.
+- **Changes required** for an unresolved material defect, inaccurate or omitted decision, or owner objection. Name the next action and responsible role.
+- **Audit complete** only for the reviewed revision and log after independent reconciliation and explicit owner acceptance. This does not grant merge approval or replace code review, tests or other required checks. Always leave the final merge decision to the owner. Never merge.
+
+Before reporting completion, confirm the reviewed base, candidate and log still match. On change, require independent review of the delta against the verified baseline, or repeat the review if equivalence cannot be established. Carry forward unaffected choices and revisit changed decisions with the owner. If a gate cannot be verified, keep it pending.
+
+Report the revision, verdict, unresolved items and next action. Track original coverage as accurately logged material choices divided by all material choices found after reconciliation. Track first-pass agreement as choices the owner accepted without correction divided by choices assessed. Keep unassessed counts visible and report N/A for empty denominators. These measures inform the pilot and never substitute for approval.
