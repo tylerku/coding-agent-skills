@@ -8,6 +8,8 @@ Would a reasonable alternative materially change the result? Record choices affe
 
 Use a stable ID per choice. Capture the choice and owner, a short reason, credible alternative and trade-off, assumptions or dissent, and a pointer to evidence. Distinguish proposals from actual choices. Mark unknown rationale for the implementer to clarify. Never invent a justification. Record an explicit empty log if nothing qualified.
 
+For a material departure, include the new evidence, affected VP consultations, disposition and changes to acceptance checks. The independent reviewer checks whether the appropriate consultation happened before the change and whether the result still meets the agreed outcome. Flag missing consultation for reconciliation. A justified change of method alone is no defect.
+
 ## Independent review before merge
 
 1. Identify the feature, original request, current approved scope, relevant design or test evidence, base and exact candidate revision. Inspect the complete change against that base. An incomplete diff, missing log or unknown revision keeps the audit pending. Collect useful preliminary findings anyway.

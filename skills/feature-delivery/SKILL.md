@@ -1,15 +1,16 @@
 ---
 name: feature-delivery
-description: Plan a feature or bug fix, prepare an engineering handoff, or audit implementation decisions before merge. Use for feature delivery, independent decision log review and owner walkthroughs. No implementation or merge execution.
+description: Plan a feature or bug fix, prepare an engineering handoff, resolve a proposed change to a plan, or audit implementation decisions before merge. Use for feature delivery, independent decision log review and owner walkthroughs. No implementation or merge execution.
 ---
 
 # Feature delivery
 
-Return a concise plan or a decision audit in the conversation. Start only from the user’s handoff. Do not poll a backlog, change a task or its status, launch a development runner, edit code, publish, or merge. A “Ready” status can trigger work. A plan grants no approval.
+Return a concise plan, a focused change assessment or a decision audit in the conversation. Start only from the user’s handoff. Do not poll a backlog, change a task or its status, launch a development runner, edit code, publish, or merge. A “Ready” status can trigger work. A plan grants no approval.
 
 ## Select the stage
 
 - For planning, use the steps below. Include a brief decision log handoff. Do not delay planning for implementation evidence.
+- When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
 - During the pilot, require a completed decision audit before recommending merge. Always reserve final merge approval for the owner. This is a workflow requirement, not an enforced repository rule.
 
@@ -24,7 +25,7 @@ Ask one focused question if the feature itself is missing or an ambiguity would 
 - For company work, verify the company and private hub against the request or active project before retrieving records. Use `company-memory` to check the Company Brief, applicable Approved decisions and relevant Current shared and specialist notes. Search by topic, including an affected neighboring role when useful. Cite only sources that change the plan. Keep conflicting or outdated evidence visible.
 - If the company or hub is ambiguous, keep company data out until resolved. If a skill or connection is missing, disclose the material gap and use supplied context for a provisional plan. Never guess a policy, retrieve another company’s notes, or put private context in public artifacts.
 - Do one consultation sized to the consequences. Skip unnecessary roles for an obvious fix. Use the relevant `advisor-*` skill for one perspective or `company-council` for several. Pass the verified context once. Keep consultation read-only and reserve learning for the coordinator at the end. Request independent read-only advice where permitted. Respect user exclusions and host limits. No nested reviews or advisor writes. If delegation is unavailable, label a single-model assessment honestly.
-- Choose Product for scope, Engineering for design risk, QA for failure and recovery, UX for interaction. Bring in Security for access, Legal for consequential claims or outreach, Finance for unit costs, Marketing for promises, Customer Success for adoption or support, and Strategy for competing priorities. Ask each only what could change the decision. Specialist advice carries no approval authority.
+- Choose Product for scope, Engineering for design risk, QA for failure and recovery, UX for interaction. Bring in Security for access, Legal for consequential claims or outreach, Finance for unit costs, Marketing for promises, Customer Success for adoption or support, and Strategy for competing priorities. Ask each only what could change the decision. General consultation never grants permission to act. Use the specific change review below for decisions within delegated authority.
 
 ## Hand off with bounded autonomy
 
@@ -37,6 +38,21 @@ Lead with the smallest useful outcome. Prefer a few bullets over a template. Inc
 - **Decision needed** — only a consequential unresolved choice, its impact and the appropriate owner. Reopen only the affected decision. Omit empty sections.
 
 Resolve duplicate suggestions and preserve material dissent. A blocker needs a specific defect, violated requirement or material risk and a concrete consequence. Check whether a simpler implementation could still pass every acceptance check. Remove accidental prescriptions. Aim for one screen by default. Surface at most one decision at a time unless the user asks for a full breakdown. Avoid advisor transcripts and process narration.
+
+## Changes discovered during implementation
+
+Include the routing rule in the engineering handoff. Classify by consequence, even when the plan specified a method in detail.
+
+- **Local choice** — The Staff Engineer can proceed within existing authority when the outcome, constraints, architecture and risk remain equivalent. For example, reuse a helper instead of adding one. No VP consultation is needed.
+- **Technical change** — Consult the VP of Engineering (`advisor-engineering`) for a material change in architecture, contracts, data boundaries or operational risk.
+- **Customer change** — Consult the VP of Product (`advisor-product`) for a material change to behavior, UX or acceptance criteria.
+- **Both** — Consult both VPs when both kinds of impact apply.
+
+For material changes, pause only the affected work. The implementer sends the coordinator the new evidence, the assumption it challenges, the proposed alternative, consequences and a way to verify it. The coordinator routes that brief to the affected VP or VPs before implementation. Request a fresh assessment against the outcome and constraints. Give neither the original author nor the new proposal a presumption of correctness.
+
+Resolve the specific choice with the responsible VP or VPs. They can accept it, suggest a better approach or identify the missing evidence. Reconcile disagreements directly. Escalate to the owner only for an unresolved, significant business trade-off or a separately reserved permission. Keep all existing safety and approval limits. If a required consultation is unavailable, mark it pending. Never count silence or a simulated second opinion as sign-off.
+
+Return the disposition, affected checks and rationale. Have the implementer record material changes and dissent in the feature log. Leave unrelated plan decisions intact.
 
 ## Decision log handoff
 
