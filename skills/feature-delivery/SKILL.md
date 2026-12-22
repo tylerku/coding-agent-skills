@@ -27,6 +27,18 @@ Ask one focused question if the feature itself is missing or an ambiguity would 
 - Do one consultation sized to the consequences. Skip unnecessary roles for an obvious fix. Use the relevant `advisor-*` skill for one perspective or `company-council` for several. Pass the verified context once. Keep consultation read-only and reserve learning for the coordinator at the end. Request independent read-only advice where permitted. Respect user exclusions and host limits. No nested reviews or advisor writes. If delegation is unavailable, label a single-model assessment honestly.
 - Choose Product for scope, Engineering for design risk, QA for failure and recovery, UX for interaction. Bring in Security for access, Legal for consequential claims or outreach, Finance for unit costs, Marketing for promises, Customer Success for adoption or support, and Strategy for competing priorities. Ask each only what could change the decision. General consultation never grants permission to act. Use the specific change review below for decisions within delegated authority.
 
+## Brief each role
+
+In every handoff, explain why this role exists, which customer outcome it protects, and how this assignment serves the verified company direction. Include relevant role expectations and lessons, what success looks like here, which choices the agent owns and who uses its output. Give enough context to make a judgment when the instructions run out. Include only the relevant slice of the roadmap and role charter. If those are missing, distinguish known goals from assumptions. Keep internal briefs out of the user-facing plan.
+
+## Independent engineering reviews
+
+For each plan review, code review or re-review, use one fresh read-only Principal Engineer by default. Each review starts in a clean context with someone who neither authored the work nor performed a previous review of it. Add a specialist only when the complexity leaves a distinct question requiring their expertise. Name that question. Preserve any mandatory project checks.
+
+The Principal Engineer protects customers and maintainers from consequential problems the authors may have missed. A fresh code reviewer can question a flawed assumption even if the plan passed. Supply the original need, agreed outcomes, applicable constraints, relevant company context, standards and current evidence. Withhold prior verdicts and arguments until the reviewer forms an independent view. For plans, check feasibility against the codebase. For code, inspect the actual change and tests against the intended outcome. Explain the consequence of each blocker and distinguish optional simplifications. Return findings to the coordinator. The Staff Engineer owns fixes.
+
+Apply this rule when arranging or handing off a review. Follow host delegation limits. If no independent reviewer is available, leave the review pending. A single-model consultation cannot count as independent review. Keep the decision audit separate.
+
 ## Hand off with bounded autonomy
 
 Lead with the smallest useful outcome. Prefer a few bullets over a template. Include only what matters:
