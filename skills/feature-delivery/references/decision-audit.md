@@ -10,6 +10,12 @@ Use a stable ID per choice. Capture the choice and owner, a short reason, credib
 
 For a material departure, include the new evidence, affected VP consultations, disposition and changes to acceptance checks. The independent reviewer checks whether the appropriate consultation happened before the change and whether the result still meets the agreed outcome. Flag missing consultation for reconciliation. A justified change of method alone is no defect.
 
+## Check for scope creep
+
+Give the independent auditor the original request alongside the agreed scope. Before seeing the log, compare delivered behavior with both. Identify additions and apply the [three scope questions](../SKILL.md#define-scope-and-success) individually and together. Distinguish explicit owner changes, required safeguards and routine implementation choices from discretionary additions.
+
+Then compare findings with the log. Flag unrecorded additions, unsupported assumptions and deferred ideas that slipped into the build. Have Product and Engineering resolve unauthorized scope and verify the resulting change. Correct a missing explanation for an otherwise justified addition without reopening unrelated work.
+
 ## Independent review before merge
 
 1. Identify the feature, original request, current approved scope, relevant design or test evidence, base and exact candidate revision. Inspect the complete change against that base. An incomplete diff, missing log or unknown revision keeps the audit pending. Collect useful preliminary findings anyway.

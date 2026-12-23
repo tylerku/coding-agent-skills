@@ -18,6 +18,8 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 Use `$feature-delivery` with a feature request or one task link. “Plan a way to undo archiving” returns a short plan without creating a task. “Start delivery of undo archive” initiates a [manual handoff](skills/feature-delivery/SKILL.md#capture-a-manual-kickoff). The coordinator reuses a matching Notion card or, when authorized, creates one with a short title and puts details in the body. It leaves existing cards and statuses alone and does not start a build.
 
+Product and Engineering can [refine the feature](skills/feature-delivery/SKILL.md#define-scope-and-success) when an addition directly improves the requested outcome, customers would reasonably expect it and the combined changes add no significant complexity, cost or risk. Log meaningful additions for independent review. Keep other worthwhile ideas for sprint planning.
+
 When implementation uncovers new evidence, bring the proposed change to `$feature-delivery`. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
 
 The coordinator [consults Legal as needed](skills/feature-delivery/SKILL.md#legal-risk-check) when a feature changes outreach, permissions, data use or customer promises in a legally significant way. A substantiated legal risk holds affected delivery while Product and Engineering resolve it. A required review that is still pending also prevents a merge recommendation.

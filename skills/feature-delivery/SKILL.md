@@ -9,7 +9,7 @@ Return a concise plan, a focused change assessment or a decision audit in the co
 
 ## Select the stage
 
-- For planning, use the steps below. Include a brief decision log handoff. Do not delay planning for implementation evidence.
+- For planning, use the steps below. Apply the [scope check](#define-scope-and-success) before handing off the plan. Include a brief decision log handoff. Do not delay planning for implementation evidence.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
 - Apply the legal risk check below at each stage. Withhold a merge recommendation while a legal hold or required review remains open, even after a completed decision audit. During the pilot, also require the completed audit. Final merge approval stays with the owner. These checks guide the coordinator and do not enforce GitHub rules.
@@ -35,6 +35,20 @@ Only on an explicit request to start delivery, use the supplied Notion card or t
 - For a chat kickoff, verify the company, project task database and live schema. Search for the outcome and synonyms across statuses. Compare scope and behavior before reusing a match. If the destination or match is ambiguous, ask one focused question. A failed search is not evidence of absence.
 - If no card matches and the user has authorized automatic creation for this project, the coordinator creates one card without asking again. Use the shortest clear, distinctive title (e.g. “Undo archive”). Put the requested outcome and constraints in the body. Keep non-triggering defaults. Never set a dispatch status. Advisor memory permissions do not authorize task writes.
 - Read back the card and return its link. If creation is uncertain, check for an existing result before retrying. If blocked, explain the gap and continue with a provisional plan where possible.
+
+## Define scope and success
+
+The VP of Product leads with the original customer outcome, explicit exclusions and observable signs of success. The VP of Engineering assesses feasibility, constraints and trade-offs. Keep the original request visible as the baseline throughout delivery.
+
+For an optional addition, Product and Engineering may include it without owner approval only when the answers are **yes, yes, no**:
+
+1. Does it directly improve the original customer outcome?
+2. Would a reasonable customer expect it as part of this feature?
+3. Would it add significant complexity, cost or risk, alone or together with other additions?
+
+Keep explicit exclusions and permission limits intact. Record meaningful additions, the rationale for all three answers and any changed acceptance checks in the private decision log. If an optional idea fails the check or remains uncertain, leave it out and capture worthwhile ideas briefly under **Later** in the feature handoff for Product to prioritize at sprint planning. Do not make them acceptance criteria, open extra cards or delay delivery to decide them.
+
+For example, canceling a scheduled message can fit the original workflow. Recurring campaigns serve a separate goal. Apply this check only to extra scope. Required safeguards and fixes needed to meet the original outcome remain part of the work. Equivalent implementation choices stay with the engineer.
 
 ## Legal risk check
 
@@ -72,7 +86,7 @@ Resolve duplicate suggestions and preserve material dissent. A blocker needs a s
 
 ## Changes discovered during implementation
 
-Include the routing rule in the engineering handoff. Classify by consequence, even when the plan specified a method in detail.
+Include the routing rule in the engineering handoff. Classify by consequence, even when the plan specified a method in detail. Route optional additions discovered during design, build, review or QA through the same [scope check](#define-scope-and-success) before expanding the work. A review suggestion alone cannot expand scope.
 
 - **Local choice** — The Staff Engineer can proceed within existing authority when the outcome, constraints, architecture and risk remain equivalent. For example, reuse a helper instead of adding one. No VP consultation is needed.
 - **Technical change** — Consult the VP of Engineering (`advisor-engineering`) for a material change in architecture, contracts, data boundaries or operational risk.
