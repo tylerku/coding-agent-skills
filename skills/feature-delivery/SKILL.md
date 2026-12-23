@@ -1,11 +1,11 @@
 ---
 name: feature-delivery
-description: Plan a feature or bug fix, prepare an engineering handoff, resolve a proposed change to a plan, or audit implementation decisions before merge. Use for feature delivery, independent decision log review and owner walkthroughs. No implementation or merge execution.
+description: Start feature delivery from a chat request or Notion card, plan a feature or bug fix, prepare an engineering handoff, resolve a change to a plan, or audit implementation decisions before merge. No implementation or merge execution.
 ---
 
 # Feature delivery
 
-Return a concise plan, a focused change assessment or a decision audit in the conversation. Start only from the user’s handoff. Do not poll a backlog, change a task or its status, launch a development runner, edit code, publish, or merge. A “Ready” status can trigger work. A plan grants no approval.
+Return a concise plan, a focused change assessment or a decision audit in the conversation. Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. The only task write is the authorized creation below. Do not edit existing cards, change statuses, launch a development runner, edit code, publish or merge. A plan grants no approval.
 
 ## Select the stage
 
@@ -26,6 +26,15 @@ Ask one focused question if the feature itself is missing or an ambiguity would 
 - If the company or hub is ambiguous, keep company data out until resolved. If a skill or connection is missing, disclose the material gap and use supplied context for a provisional plan. Never guess a policy, retrieve another company’s notes, or put private context in public artifacts.
 - Do one consultation sized to the consequences. Skip unnecessary roles for an obvious fix. Use the relevant `advisor-*` skill for one perspective or `company-council` for several. Pass the verified context once. Keep consultation read-only and reserve learning for the coordinator at the end. Request independent read-only advice where permitted. Respect user exclusions and host limits. No nested reviews or advisor writes. If delegation is unavailable, label a single-model assessment honestly.
 - Choose Product for scope, Engineering for design risk, QA for failure and recovery, UX for interaction. Bring in Security for access, Legal for consequential claims or outreach, Finance for unit costs, Marketing for promises, Customer Success for adoption or support, and Strategy for competing priorities. Ask each only what could change the decision. General consultation never grants permission to act. Use the specific change review below for decisions within delegated authority.
+
+## Capture a manual kickoff
+
+Only on an explicit request to start delivery, use the supplied Notion card or the chat description. Skip card creation for brainstorming, planning alone, read-only requests, reviews and audits.
+
+- For a supplied card, verify and use that exact card. If inaccessible, report the gap without creating a replacement.
+- For a chat kickoff, verify the company, project task database and live schema. Search for the outcome and synonyms across statuses. Compare scope and behavior before reusing a match. If the destination or match is ambiguous, ask one focused question. A failed search is not evidence of absence.
+- If no card matches and the user has authorized automatic creation for this project, the coordinator creates one card without asking again. Use the shortest clear, distinctive title (e.g. “Undo archive”). Put the requested outcome and constraints in the body. Keep non-triggering defaults. Never set a dispatch status. Advisor memory permissions do not authorize task writes.
+- Read back the card and return its link. If creation is uncertain, check for an existing result before retrying. If blocked, explain the gap and continue with a provisional plan where possible.
 
 ## Legal risk check
 

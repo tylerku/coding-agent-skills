@@ -16,7 +16,7 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 ## Feature delivery
 
-Use `$feature-delivery` with a feature request or one task link. For example, “Plan a way for users to undo archiving a conversation.” The coordinator returns a short plan with observable checks and leaves local implementation choices open. It stops before changing the card or starting a build.
+Use `$feature-delivery` with a feature request or one task link. “Plan a way to undo archiving” returns a short plan without creating a task. “Start delivery of undo archive” initiates a [manual handoff](skills/feature-delivery/SKILL.md#capture-a-manual-kickoff). The coordinator reuses a matching Notion card or, when authorized, creates one with a short title and puts details in the body. It leaves existing cards and statuses alone and does not start a build.
 
 When implementation uncovers new evidence, bring the proposed change to `$feature-delivery`. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
 
