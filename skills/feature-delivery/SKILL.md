@@ -12,7 +12,7 @@ Return a concise plan, a focused change assessment or a decision audit in the co
 - For planning, use the steps below. Include a brief decision log handoff. Do not delay planning for implementation evidence.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
-- During the pilot, require a completed decision audit before recommending merge. Always reserve final merge approval for the owner. This is a workflow requirement, not an enforced repository rule.
+- Apply the legal risk check below at each stage. Withhold a merge recommendation while a legal hold or required review remains open, even after a completed decision audit. During the pilot, also require the completed audit. Final merge approval stays with the owner. These checks guide the coordinator and do not enforce GitHub rules.
 
 ## Understand the request
 
@@ -26,6 +26,16 @@ Ask one focused question if the feature itself is missing or an ambiguity would 
 - If the company or hub is ambiguous, keep company data out until resolved. If a skill or connection is missing, disclose the material gap and use supplied context for a provisional plan. Never guess a policy, retrieve another company’s notes, or put private context in public artifacts.
 - Do one consultation sized to the consequences. Skip unnecessary roles for an obvious fix. Use the relevant `advisor-*` skill for one perspective or `company-council` for several. Pass the verified context once. Keep consultation read-only and reserve learning for the coordinator at the end. Request independent read-only advice where permitted. Respect user exclusions and host limits. No nested reviews or advisor writes. If delegation is unavailable, label a single-model assessment honestly.
 - Choose Product for scope, Engineering for design risk, QA for failure and recovery, UX for interaction. Bring in Security for access, Legal for consequential claims or outreach, Finance for unit costs, Marketing for promises, Customer Success for adoption or support, and Strategy for competing priorities. Ask each only what could change the decision. General consultation never grants permission to act. Use the specific change review below for decisions within delegated authority.
+
+## Legal risk check
+
+During planning, include `advisor-legal` in the same consultation only when the change raises a concrete legal question. Examples include changing who receives automated texts or calls, how consent or opt-outs work, how personal data is used or retained, or a customer promise in copy. Review the actual flow or wording. A cosmetic change alone needs no Legal pass. Reopen only the affected question if new evidence or a change during implementation alters the risk, even for a local engineering choice.
+
+Legal protects customers and the company by identifying exposure early enough for Product and Engineering to adjust the feature. Ask for the affected behavior, evidence, potential harm and the smallest workable remedy. Verify applicable obligations against current primary sources. Separate prudent suggestions from substantiated risks.
+
+- **Hold** delivery for a substantiated legal risk. Pause only the affected path. If the risk cannot be separated, hold the whole feature. Keep unrelated work moving.
+- **Pending** if a needed assessment, fact or qualified counsel's answer is missing. State the narrow question and keep affected delivery pending. Never infer clearance from silence.
+- **Resolve** through Product and Engineering. Revise the plan or have the Staff Engineer fix the implementation and QA retest it. Have Legal reassess the evidence. Include the disposition and evidence in the private decision log handoff without privileged details. Lift the hold only when the risk is resolved or the affected behavior is verifiably excluded. Escalate only unresolved material business choices or needs for human authority. The advisor cannot issue legal clearance.
 
 ## Brief each role
 

@@ -20,6 +20,8 @@ Use `$feature-delivery` with a feature request or one task link. For example, â€
 
 When implementation uncovers new evidence, bring the proposed change to `$feature-delivery`. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
 
+The coordinator [consults Legal as needed](skills/feature-delivery/SKILL.md#legal-risk-check) when a feature changes outreach, permissions, data use or customer promises in a legally significant way. A substantiated legal risk holds affected delivery while Product and Engineering resolve it. A required review that is still pending also prevents a merge recommendation.
+
 Before merge, ask `$feature-delivery` to audit the feature decision log against the approved scope and implementation. The [pilot audit](skills/feature-delivery/references/decision-audit.md) requires an independent comparison and owner walkthrough. The coordinator withholds its merge recommendation until completion. GitHub enforcement and final merge approval remain separate.
 
 Install with `python3 scripts/install_skill.py feature-delivery --host codex`. Install the company skills below for memory and specialist consultation. Without them the coordinator can still draft a provisional plan from supplied context.

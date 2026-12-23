@@ -25,6 +25,8 @@ Present a short summary, then one consequential choice at a time, highest impact
 - **Changes required** for an unresolved material defect, inaccurate or omitted decision, or owner objection. Name the next action and responsible role.
 - **Audit complete** only for the reviewed revision and log after independent reconciliation and explicit owner acceptance. This does not grant merge approval or replace code review, tests or other required checks. Always leave the final merge decision to the owner. Never merge.
 
+Before recommending merge, apply the [legal risk check](../SKILL.md#legal-risk-check) to the actual behavior and copy. Compare relevant changes with the recorded assessment and verify fixes or exclusions against the current candidate. Reuse matching evidence. Flag missed risks even if the log is empty. Report an open hold or pending Legal review separately from the audit verdict. Owner acceptance of the audit cannot close either one.
+
 Before reporting completion, confirm the reviewed base, candidate and log still match. On change, require independent review of the delta against the verified baseline, or repeat the review if equivalence cannot be established. Carry forward unaffected choices and revisit changed decisions with the owner. If a gate cannot be verified, keep it pending.
 
 Report the revision, verdict, unresolved items and next action. Track original coverage as accurately logged material choices divided by all material choices found after reconciliation. Track first-pass agreement as choices the owner accepted without correction divided by choices assessed. Keep unassessed counts visible and report N/A for empty denominators. These measures inform the pilot and never substitute for approval.
