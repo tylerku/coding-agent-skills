@@ -57,6 +57,8 @@ The right goal is what the owner asked for. The PR description is often written 
 
 ### Reviewing
 
+Before dispatch, inspect the full change and select the review profile using [model-routing.md](references/model-routing.md). Choose automatically by complexity and potential harm unless the user specified a profile.
+
 Reviewer agents are most useful when they form their own opinions. A reviewer agent who has read the builder's reasoning is likely to accept it, and one who has read another reviewer agent's findings is likely to repeat them. So run each reviewer agent as its own new subagent that hasn't seen this conversation. Reviewer agents report problems and don't change code.
 
 Reviewer agents also need to know which of the project's automated checks pass and fail, such as its tests, type checking, linting, and build. If CI already ran them on the PR's latest commit, use those results. A passing CI run can still have skipped some checks, so look at what it ran, and run any missing ones that matter for this PR yourself. If you can't run one, say so in the PR comment.

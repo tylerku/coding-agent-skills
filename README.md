@@ -14,6 +14,32 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
 | `pr-tracker` | One progress page, with a tab per project, for features built over several pull requests | `pr-tracker-v1.0.0` |
 
+## Feature delivery
+
+Use `$feature-delivery` with a feature request or one task link. “Plan a way to undo archiving” returns a short plan without creating a task or starting a build. “Start delivery of undo archive” initiates [full delivery](skills/feature-delivery/SKILL.md#capture-a-manual-kickoff). The coordinator reuses a matching Notion card or, when authorized, creates one with a short title and puts details in the body.
+
+During full delivery the coordinator [updates the task status](skills/feature-delivery/SKILL.md#track-delivery-in-notion) automatically. Backlog moves to Planning, In Development, In Review, Awaiting Approval and finally Done after a verified merge. Needs Attention indicates a blocker that requires the owner. Archived stays manual. Changing a card's status never starts delivery.
+
+Product and Engineering can [refine the feature](skills/feature-delivery/SKILL.md#define-scope-and-success) when an addition directly improves the requested outcome, customers would reasonably expect it and the combined changes add no significant complexity, cost or risk. Log meaningful additions for independent review. Keep other worthwhile ideas for sprint planning.
+
+For new screens and meaningful UI changes, the UX/UI Designer [operates Claude Design](skills/feature-delivery/references/claude-design.md) in an authorized signed-in browser, verifies the saved prototype and handles revisions. The coordinator routes verified work to Product for approval before engineering handoff. With permission it adds the approved design link to the private task. Planning alone makes no design edits.
+
+Before implementation, one fresh Principal Engineer [reviews the plan](skills/feature-delivery/SKILL.md#plan-review-depth). A local, low-risk change gets a focused review. Complex, uncertain or consequential plans use the full `plan-super-review` skill. Install it alongside the coordinator with `python3 scripts/install_skill.py plan-super-review --host codex`. Direct requests for `plan-super-review` always use its full contract.
+
+After required approvals, the coordinator automatically [spawns one Staff Engineer](skills/feature-delivery/SKILL.md#staff-engineer-through-merge) to implement and test the feature on a branch and open the PR. The same engineer handles fixes through merge, resuming between reviews. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
+
+[QA](skills/feature-delivery/SKILL.md#qa-and-smoke-testing) defines scenarios before implementation, then runs `smoke-test` on the reviewed PR commit. The Staff Engineer owns fixes and decides when to add regression tests. QA independently retests the updated candidate and passes the evidence to Product.
+
+The [VP of Product](skills/feature-delivery/SKILL.md#final-product-review) checks the customer outcome and experience against QA evidence, decides when to try the feature firsthand and passes the accepted candidate to the independent decision audit.
+
+The coordinator [consults Legal as needed](skills/feature-delivery/SKILL.md#legal-risk-check) when a feature changes outreach, permissions, data use or customer promises in a legally significant way. A substantiated legal risk holds affected delivery while Product and Engineering resolve it. A required review that is still pending also prevents a merge recommendation.
+
+After Product acceptance, a fresh auditor inspects the implementation before reading the decision log. The [pilot walkthrough](skills/feature-delivery/references/decision-audit.md#walkthrough-and-outcome) covers every consequential choice, including those the auditor supports and concerns already resolved. The coordinator waits for explicit owner acceptance of the audit before recommending merge. Final merge approval remains separate.
+
+The coordinator presents the reviewed PR, target branch, evidence and risks. Once the owner [approves that merge](skills/feature-delivery/SKILL.md#final-merge-approval), the coordinator rechecks the candidate, merges it through the repository's normal protections and verifies the result. A new PR head or target branch needs fresh approval.
+
+Install with `python3 scripts/install_skill.py feature-delivery --host codex`. Install the company skills below for memory and specialist consultation. Without them the coordinator can still draft a provisional plan from supplied context.
+
 ## Company advisors
 
 Use `company-council` for “Run this feature by the team” and `company-memory` for retrieval and authorized writes. Each specialist can work independently. Available roles are `advisor-ux`, `advisor-engineering`, `advisor-legal`, `advisor-marketing`, `advisor-product`, `advisor-security`, `advisor-success`, `advisor-finance`, `advisor-strategy` and `advisor-qa`.
@@ -76,7 +102,9 @@ In Claude Code, invoke the same workflow with:
 
 > `/super-review PR #123`
 
-Economy is the default. It uses up to five reviewer agents, and related angles share one. Every reviewer agent looks at the whole PR, and one of them only judges whether the overall approach is right. A verifier then checks whether each reported problem is real, and a judge decides which ones are worth fixing, how to fix them, and which have to be fixed before the PR merges. Ask for `using the Balanced profile` to give each angle its own agent, or `using the Maximum profile` for stronger models or more effort on most of them.
+On this branch, [feature delivery](skills/feature-delivery/SKILL.md#code-review-depth) hands ready PRs to `super-review`. Install both skills from the same revision for automatic selection. The pinned v2.0.1 release defaults to Economy.
+
+By default, [review depth](skills/super-review/references/model-routing.md) follows the actual PR. Economy groups related angles for simple changes. Balanced gives each applicable angle a reviewer for complex or uncertain changes. Maximum adds stronger models or more effort for high-consequence changes. You can request a profile by name. Every profile retains an independent Principal Engineer, a verifier to check findings and a judge to decide which fixes matter.
 
 The skill reviews one open pull request. If the branch doesn't have one, it can push the committed changes and open a draft. The session that built the code makes the fixes. If there isn't one, the skill makes them itself. After each round, a new agent checks the fixes. Only the first round reviews the whole PR, and another round runs only for problems that have to be fixed before the PR merges, up to three rounds in all. One comment on the PR says what was fixed, what was left alone and why, and what the owner has to decide. The skill never merges, deploys, approves, force-pushes, or commits unfinished work. Ask for a report only if you don't want any code changed, and say so if you don't want a PR created.
 

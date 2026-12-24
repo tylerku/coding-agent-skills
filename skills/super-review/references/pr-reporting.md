@@ -57,6 +57,8 @@ Use these sections in this order. Write "None" in a section that has nothing in 
 <details>
 <summary>Which agents did the review</summary>
 
+**Review profile** — {{Economy, Balanced or Maximum. Give one reason, including any explicit override or increase during review.}}
+
 | Job | Angles | Model and effort |
 | --- | --- | --- |
 

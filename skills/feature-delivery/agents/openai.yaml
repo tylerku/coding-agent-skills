@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Delivery"
+  short_description: "Coordinate delivery and merge after owner approval"
+  default_prompt: "Use $feature-delivery to turn my feature request into a concise plan with observable acceptance checks."

@@ -2,13 +2,15 @@
 
 ## How many reviewer agents
 
-Use Economy unless the user asks for another profile by name.
+Honor an explicit profile request. Otherwise choose the highest applicable profile from the full PR diff at the recorded commit, its callers and the consequences of failure. A plan label, file count or line count alone cannot establish risk. Respect project requirements and the user's cost and model limits. If they conflict, report the gap before dispatch.
 
-| Profile | Reviewer agents |
-| --- | --- |
-| Economy | Related angles share an agent, up to five agents in all |
-| Balanced | One agent for each angle |
-| Maximum | One agent for each angle, with stronger models or more effort for most of them |
+| Profile | When to use it automatically | Reviewer agents |
+| --- | --- | --- |
+| Economy | Local, well-understood, reversible change with limited impact, such as adjusting an existing selected state | Related angles share an agent, up to five agents in all |
+| Balanced | Interacting components, shared contracts, multiple failure paths or unresolved uncertainty about impact, such as a change to how several clients handle retries | One agent per applicable angle |
+| Maximum | A credible failure could cause severe harm, such as cross-tenant access, irreversible data loss, incorrect charges or uncontrolled outbound messages | One agent per applicable angle, with stronger models or more effort for most of them |
+
+Keep all applicable checks at every depth. If new evidence or a fix raises the risk, increase automatic depth for the affected checks before clearing them. Retain completed unrelated work and the existing round limit. Record the profile and the concrete reason for the choice or change. The high-risk verifier rule below applies even with a manual profile.
 
 In Economy, the agents are:
 
