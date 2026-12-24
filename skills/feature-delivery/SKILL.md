@@ -1,15 +1,16 @@
 ---
 name: feature-delivery
-description: Start feature delivery from a chat request or Notion card, plan a feature or bug fix, prepare an engineering handoff, resolve a change to a plan, or audit implementation decisions before merge. No implementation or merge execution.
+description: Start feature delivery from chat or Notion, plan a feature or bug fix, coordinate UX and Claude Design prototype review, prepare an engineering handoff, assess a change, or audit decisions before merge. No implementation or merge execution.
 ---
 
 # Feature delivery
 
-Return a concise plan, a focused change assessment or a decision audit in the conversation. Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. The only task write is the authorized creation below. Do not edit existing cards, change statuses, launch a development runner, edit code, publish or merge. A plan grants no approval.
+Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. Return the requested stage's result in chat. Limit authorized writes to kickoff card creation and the design stage's scoped prototype edits and approved design link. Do not change statuses, launch a development runner, edit application code, deploy, change sharing or merge. A plan grants no approval.
 
 ## Select the stage
 
 - For planning, use the steps below. Apply the [scope check](#define-scope-and-success) before handing off the plan. Include a brief decision log handoff. Do not delay planning for implementation evidence.
+- For a delivery kickoff, route through [UX and design](#ux-and-design) after scope is clear and before independent plan review. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
 - Apply the legal risk check below at each stage. Withhold a merge recommendation while a legal hold or required review remains open, even after a completed decision audit. During the pilot, also require the completed audit. Final merge approval stays with the owner. These checks guide the coordinator and do not enforce GitHub rules.
@@ -49,6 +50,14 @@ For an optional addition, Product and Engineering may include it without owner a
 Keep explicit exclusions and permission limits intact. Record meaningful additions, the rationale for all three answers and any changed acceptance checks in the private decision log. If an optional idea fails the check or remains uncertain, leave it out and capture worthwhile ideas briefly under **Later** in the feature handoff for Product to prioritize at sprint planning. Do not make them acceptance criteria, open extra cards or delay delivery to decide them.
 
 For example, canceling a scheduled message can fit the original workflow. Recurring campaigns serve a separate goal. Apply this check only to extra scope. Required safeguards and fixes needed to meet the original outcome remain part of the work. Equivalent implementation choices stay with the engineer.
+
+## UX and design
+
+For a UI change, the UX Designer (`advisor-ux`) maps the shortest clear path through the task, including relevant failure and recovery states. The VP of Product (`advisor-product`) confirms the flow. QA defines observable scenarios alongside design. Skip visual work for backend-only changes.
+
+Use the [Claude Design workflow](references/claude-design.md) for new screens, meaningful interaction changes or an explicitly requested mockup. For a small change that follows an existing pattern, identify the reference and expected difference for Product without commissioning a new mockup. Reuse a matching approved design. Apply the scope and legal checks to any new behavior or consequential copy.
+
+Give the plan reviewer and engineer the approved experience, relevant design evidence and QA scenarios. Keep implementation choices open. If a required design or Product review is pending, continue independent work and withhold the affected implementation handoff. Reopen only affected approvals when the experience changes.
 
 ## Legal risk check
 

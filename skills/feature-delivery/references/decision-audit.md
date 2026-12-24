@@ -31,6 +31,8 @@ Present a short summary, then one consequential choice at a time, highest impact
 - **Changes required** for an unresolved material defect, inaccurate or omitted decision, or owner objection. Name the next action and responsible role.
 - **Audit complete** only for the reviewed revision and log after independent reconciliation and explicit owner acceptance. This does not grant merge approval or replace code review, tests or other required checks. Always leave the final merge decision to the owner. Never merge.
 
+For UI changes, check the [design handoff](claude-design.md#product-review-and-handoff) or agreed existing pattern against Product's review of the actual candidate. Flag material departures. A prototype alone or a missing required Product review leaves merge readiness pending. Do not dispatch edits during an audit.
+
 Before recommending merge, apply the [legal risk check](../SKILL.md#legal-risk-check) to the actual behavior and copy. Compare relevant changes with the recorded assessment and verify fixes or exclusions against the current candidate. Reuse matching evidence. Flag missed risks even if the log is empty. Report an open hold or pending Legal review separately from the audit verdict. Owner acceptance of the audit cannot close either one.
 
 Before reporting completion, confirm the reviewed base, candidate and log still match. On change, require independent review of the delta against the verified baseline, or repeat the review if equivalence cannot be established. Carry forward unaffected choices and revisit changed decisions with the owner. If a gate cannot be verified, keep it pending.
