@@ -109,7 +109,15 @@ QA independently checks what customers will experience. Give the QA Engineer the
 
 - **Fail** — QA sends the Staff Engineer the reproduction steps, expected and observed behavior, evidence and customer impact. Hold delivery for serious defects. The engineer fixes the code and decides whether an automated regression test adds value, subject to existing project requirements. QA never fixes its own findings. After code review clears the updated commit, QA independently reruns the required smoke checks, including the original failure and affected recovery paths. Resolve routine issues directly. Route material changes through the existing change review.
 - **Blocked or stale** — Keep QA pending if a required check cannot run or the PR head changes. Resolve the gap or refresh code review, then test the current candidate. Never count missing evidence as a pass.
-- **Pass** — Verify the tested commit still matches the PR. Send the VP of Product the verdict and original report, including rendered UI evidence or backend results, for final product verification. Reuse this evidence. A QA pass alone cannot authorize merge.
+- **Pass** — Verify the tested commit still matches the PR. Send the VP of Product the verdict and original report, including rendered UI evidence or backend results, for [final Product review](#final-product-review).
+
+### Final Product review
+
+After QA passes, the VP of Product reviews every feature against the original customer problem, agreed outcome and approved experience. Use QA's evidence for the current commit. Compare rendered UI with the approved design or existing pattern. Judge whether the workflow feels simple, intuitive, delightful, fast and reliable. For backend changes, consider what users experience through delays, notifications, errors, retries or inconsistent data.
+
+Product decides whether hands-on use would clarify anything, such as how a transition feels or whether recovery is confusing. QA evidence alone can suffice. For a closer look, use the same candidate in an authorized test environment or request targeted evidence from QA. Avoid repeating the full smoke test.
+
+Record the commit, verdict and brief reason. Keep review pending if essential evidence is missing or stale. Request changes only for a concrete, material customer impact. Route fixes to the Staff Engineer, refresh code review and QA, then have Product recheck the affected experience. Save optional polish for sprint planning. On acceptance, hand the current candidate to the [independent decision audit](references/decision-audit.md). Merge approval stays with the owner.
 
 ## Hand off with bounded autonomy
 

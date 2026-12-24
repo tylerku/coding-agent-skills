@@ -28,6 +28,8 @@ When implementation uncovers new evidence, bring the proposed change to `$featur
 
 [QA](skills/feature-delivery/SKILL.md#qa-and-smoke-testing) defines scenarios before implementation, then runs `smoke-test` on the reviewed PR commit. The Staff Engineer owns fixes and decides when to add regression tests. QA independently retests the updated candidate and passes the evidence to Product.
 
+The [VP of Product](skills/feature-delivery/SKILL.md#final-product-review) checks the customer outcome and experience against QA evidence, decides when to try the feature firsthand and passes the accepted candidate to the independent decision audit.
+
 The coordinator [consults Legal as needed](skills/feature-delivery/SKILL.md#legal-risk-check) when a feature changes outreach, permissions, data use or customer promises in a legally significant way. A substantiated legal risk holds affected delivery while Product and Engineering resolve it. A required review that is still pending also prevents a merge recommendation.
 
 Before merge, ask `$feature-delivery` to audit the feature decision log against the approved scope and implementation. The [pilot audit](skills/feature-delivery/references/decision-audit.md) requires an independent comparison and owner walkthrough. The coordinator withholds its merge recommendation until completion. GitHub enforcement and final merge approval remain separate.
