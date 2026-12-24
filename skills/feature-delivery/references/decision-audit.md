@@ -1,6 +1,6 @@
 # Pilot decision audit
 
-Use one lightweight log per feature. This is evidence for a human review, separate from company policy and advisor memory. Keep it with the private feature handoff. Return it in chat unless an authorized workflow stores it. Never put private context in a public PR.
+Use one lightweight log per feature. This is evidence for a human review, separate from company policy and advisor memory. Keep the full audit, dissent and proposed process improvements on the private feature card when authorized. Otherwise retain them in the private handoff. For an authorized PR description update, include only a short shareable summary and unresolved concerns safe for that audience. Never publish private context.
 
 ## Capture during delivery
 
@@ -21,11 +21,15 @@ Then compare findings with the log. Flag unrecorded additions, unsupported assum
 1. Identify the feature, original request, current approved scope, relevant design or test evidence, base and exact candidate revision. Inspect the complete change against that base. An incomplete diff, missing log or unknown revision keeps the audit pending. Collect useful preliminary findings anyway.
 2. Use a fresh read-only reviewer who did not plan, implement or author the log. When permitted, delegate with a clean context. Give the reviewer the scope, applicable constraints, revision and implementation evidence first. Withhold the log and prior opinions. Ask them to independently list consequential choices, supporting evidence and possible impact, including assumptions or departures. A supplied independent report can satisfy this step only with clear provenance, equivalent coverage and matching revision.
 3. After the independent inventory, have that reviewer compare it with the log. Check omissions, inaccurate descriptions, weak assumptions and decisions outside delegated authority. Ask for evidence and a consequence for each finding. Preserve the original inventory and first-pass result. A second pass by the author or a simulated role cannot satisfy independence. If an independent comparison is unavailable, report **Pending** with the missing step.
-4. Consolidate duplicate findings. Have the implementer account for missing choices, correct inaccuracies and resolve material defects. Have the reviewer verify the corrections. Preserve disagreements for the owner. A logging gap alone calls for correcting the record, not redesigning the feature.
+4. The coordinator routes discrepancies to the implementer and affected decision owners before the walkthrough. Correct the record for logging gaps. For implementation fixes, refresh code review, QA and Product acceptance on the new candidate. Have the auditor verify corrections and report remaining concerns directly to the owner, including disagreements with leadership.
 
 ## Walkthrough and outcome
 
-Present a short summary, then one consequential choice at a time, highest impact first. Include the implementer's explanation or flag its absence. Invite the owner to accept, correct or challenge the choice. Allow an explicit bulk response to a visible list. Never infer acceptance from silence. If the owner disagrees, distinguish missing context, poor judgment, unclear authority and a missing check. Propose only the smallest warranted improvement.
+During the pilot, show the owner **every consequential decision** from the reconciled inventory, including choices the auditor supports, omissions found during review and issues the team resolved. This lets the owner judge the auditor's conclusions as well as the team's decisions. Keep this coverage until the owner explicitly chooses a narrower review.
+
+Start in chat with the count, open concerns and links to the PR and private audit when available. Walk through one choice at a time, highest impact first. Briefly explain the decision, the implementer's reasoning or any gap, the trade-off and the auditor's assessment. Keep the original concern and resolution visible when a choice changed. If no choices qualified, report the verified empty result.
+
+Invite the owner to accept, correct or challenge each choice. Allow explicit bulk acceptance of a visible list. Check every decision ID is accounted for before closing the audit. Never infer acceptance from silence. If the owner disagrees, distinguish missing context, poor judgment, unclear authority and a missing check. Propose only the smallest warranted improvement.
 
 - **Pending** while evidence, independent review, corrections or explicit owner acceptance of the audited result are missing. A missing log differs from a verified empty log.
 - **Changes required** for an unresolved material defect, inaccurate or omitted decision, or owner objection. Name the next action and responsible role.

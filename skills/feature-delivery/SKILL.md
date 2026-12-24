@@ -13,7 +13,7 @@ Start delivery only on the user's explicit handoff. Never poll a backlog or trea
 - For a delivery kickoff, route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth) before implementation handoff. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - When the Staff Engineer reports a PR ready for review, route it to [code review](#code-review-depth). Once it passes, hand the same commit to [QA](#qa-and-smoke-testing).
-- For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
+- For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Assign a fresh Independent Decision Auditor to examine the implementation before seeing the log. Resolve findings with the team and walk the owner through every consequential choice, including those the auditor supports.
 - Apply the legal risk check below at each stage. Withhold a merge recommendation while a legal hold or required review remains open, even after a completed decision audit. During the pilot, also require the completed audit. Final merge approval stays with the owner. These checks guide the coordinator and do not enforce GitHub rules.
 
 ## Understand the request
