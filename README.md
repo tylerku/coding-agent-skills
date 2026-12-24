@@ -20,7 +20,7 @@ Use `$feature-delivery` with a feature request or one task link. “Plan a way t
 
 Product and Engineering can [refine the feature](skills/feature-delivery/SKILL.md#define-scope-and-success) when an addition directly improves the requested outcome, customers would reasonably expect it and the combined changes add no significant complexity, cost or risk. Log meaningful additions for independent review. Keep other worthwhile ideas for sprint planning.
 
-For new screens and meaningful UI changes, [Claude Design review](skills/feature-delivery/references/claude-design.md) uses an authorized signed-in browser session. The coordinator verifies the saved prototype independently and obtains Product review before engineering handoff. With permission it adds the approved design link to the private task. Planning alone makes no design edits.
+For new screens and meaningful UI changes, the UX/UI Designer [operates Claude Design](skills/feature-delivery/references/claude-design.md) in an authorized signed-in browser, verifies the saved prototype and handles revisions. The coordinator routes verified work to Product for approval before engineering handoff. With permission it adds the approved design link to the private task. Planning alone makes no design edits.
 
 When implementation uncovers new evidence, bring the proposed change to `$feature-delivery`. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
 

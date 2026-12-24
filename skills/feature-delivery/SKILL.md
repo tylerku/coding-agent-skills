@@ -5,7 +5,7 @@ description: Start feature delivery from chat or Notion, plan a feature or bug f
 
 # Feature delivery
 
-Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. Return the requested stage's result in chat. Limit authorized writes to kickoff card creation and the design stage's scoped prototype edits and approved design link. Do not change statuses, launch a development runner, edit application code, deploy, change sharing or merge. A plan grants no approval.
+Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. Return the requested stage's result in chat. The coordinator may create the kickoff card and record the approved design link when authorized. Only the assigned UX/UI Designer may make authorized prototype edits. Do not change statuses, launch a development runner, edit application code, deploy, change sharing or merge. A plan grants no approval.
 
 ## Select the stage
 
@@ -53,9 +53,11 @@ For example, canceling a scheduled message can fit the original workflow. Recurr
 
 ## UX and design
 
-For a UI change, the UX Designer (`advisor-ux`) maps the shortest clear path through the task, including relevant failure and recovery states. The VP of Product (`advisor-product`) confirms the flow. QA defines observable scenarios alongside design. Skip visual work for backend-only changes.
+For a UI change, the UX/UI Designer uses `advisor-ux` to map the shortest clear path through the task, including relevant failure and recovery states. The VP of Product (`advisor-product`) confirms the flow. QA defines observable scenarios alongside design. Skip visual work for backend-only changes.
 
-Use the [Claude Design workflow](references/claude-design.md) for new screens, meaningful interaction changes or an explicitly requested mockup. For a small change that follows an existing pattern, identify the reference and expected difference for Product without commissioning a new mockup. Reuse a matching approved design. Apply the scope and legal checks to any new behavior or consequential copy.
+Reuse a matching approved design. For a small change following an existing pattern, have the designer identify the reference and expected difference for Product. For new screens, meaningful interaction changes or an explicitly requested mockup, assign the [Claude Design workflow](references/claude-design.md) to the UX/UI Designer with the confirmed flow, QA scenarios, references and limits. This is a separate execution assignment. Ordinary advisor consultations stay read-only.
+
+During design the coordinator manages handoffs only. The designer operates Claude, inspects each saved result and owns revisions. Route only a designer-verified version to Product for final design approval. Send Product feedback back to the designer. If a designer with authorized browser access is unavailable, mark the design pending rather than taking over. Apply scope and legal checks to new behavior or consequential copy.
 
 Give the plan reviewer and engineer the approved experience, relevant design evidence and QA scenarios. Keep implementation choices open. If a required design or Product review is pending, continue independent work and withhold the affected implementation handoff. Reopen only affected approvals when the experience changes.
 
