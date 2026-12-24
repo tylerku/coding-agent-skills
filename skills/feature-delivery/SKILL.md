@@ -12,7 +12,7 @@ Start delivery only on the user's explicit handoff. Never poll a backlog or trea
 - For planning, use the steps below. Apply the [scope check](#define-scope-and-success) before handing off the plan. Include a brief decision log handoff. Do not delay planning for implementation evidence.
 - For a delivery kickoff, route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth) before implementation handoff. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
-- When the Staff Engineer reports a PR ready for review, route it to [code review](#code-review-depth).
+- When the Staff Engineer reports a PR ready for review, route it to [code review](#code-review-depth). Once it passes, hand the same commit to [QA](#qa-and-smoke-testing).
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
 - Apply the legal risk check below at each stage. Withhold a merge recommendation while a legal hold or required review remains open, even after a completed decision audit. During the pilot, also require the completed audit. Final merge approval stays with the owner. These checks guide the coordinator and do not enforce GitHub rules.
 
@@ -54,7 +54,7 @@ For example, canceling a scheduled message can fit the original workflow. Recurr
 
 ## UX and design
 
-For a UI change, the UX/UI Designer uses `advisor-ux` to map the shortest clear path through the task, including relevant failure and recovery states. The VP of Product (`advisor-product`) confirms the flow. QA defines observable scenarios alongside design. Skip visual work for backend-only changes.
+Before implementation, QA defines observable acceptance scenarios for every feature, including backend changes. Cover the intended outcome, likely failures and recovery where relevant. For a UI change, the UX/UI Designer uses `advisor-ux` to map the shortest clear path through the task, including relevant failure and recovery states. The VP of Product (`advisor-product`) confirms the flow. QA develops the scenarios alongside design. Skip visual work for backend-only changes.
 
 Reuse a matching approved design. For a small change following an existing pattern, have the designer identify the reference and expected difference for Product. For new screens, meaningful interaction changes or an explicitly requested mockup, assign the [Claude Design workflow](references/claude-design.md) to the UX/UI Designer with the confirmed flow, QA scenarios, references and limits. This is a separate execution assignment. Ordinary advisor consultations stay read-only.
 
@@ -102,6 +102,14 @@ In either path, separate required outcomes from suggested methods. Require a con
 Have the authorized review session run `super-review` once for the current PR. Pass the original request, agreed outcomes and any explicit profile or cost limit. Let the skill select depth from the actual change, independently of the plan review. Its fresh Principal Engineer and security checks fill those roles. Avoid duplicate reviews.
 
 Return fixes to the Staff Engineer. Use the skill's independent fix checks and round limit. Record the reviewed commit, profile, reason and verdict. Keep review pending for a stale commit, unresolved blockers or missing access, skill or authorization. This handoff grants no permission to post, push or merge. QA, Product verification, decision audit and owner approval remain separate.
+
+### QA and smoke testing
+
+QA independently checks what customers will experience. Give the QA Engineer the agreed scenarios, approved design when applicable and reviewed PR commit. Assign one authorized `smoke-test` run in a safe test environment, separate from read-only planning advice. QA owns that run. Use the skill's risk-based depth and evidence rules, adding challenges suggested by the actual change. Preserve its limits on side effects, retries and publication.
+
+- **Fail** — QA sends the Staff Engineer the reproduction steps, expected and observed behavior, evidence and customer impact. Hold delivery for serious defects. The engineer fixes the code and decides whether an automated regression test adds value, subject to existing project requirements. QA never fixes its own findings. After code review clears the updated commit, QA independently reruns the required smoke checks, including the original failure and affected recovery paths. Resolve routine issues directly. Route material changes through the existing change review.
+- **Blocked or stale** — Keep QA pending if a required check cannot run or the PR head changes. Resolve the gap or refresh code review, then test the current candidate. Never count missing evidence as a pass.
+- **Pass** — Verify the tested commit still matches the PR. Send the VP of Product the verdict and original report, including rendered UI evidence or backend results, for final product verification. Reuse this evidence. A QA pass alone cannot authorize merge.
 
 ## Hand off with bounded autonomy
 
