@@ -34,6 +34,8 @@ The coordinator [consults Legal as needed](skills/feature-delivery/SKILL.md#lega
 
 After Product acceptance, a fresh auditor inspects the implementation before reading the decision log. The [pilot walkthrough](skills/feature-delivery/references/decision-audit.md#walkthrough-and-outcome) covers every consequential choice, including those the auditor supports and concerns already resolved. The coordinator waits for explicit owner acceptance of the audit before recommending merge. Final merge approval remains separate.
 
+The coordinator presents the reviewed PR, target branch, evidence and risks. Once the owner [approves that merge](skills/feature-delivery/SKILL.md#final-merge-approval), the coordinator rechecks the candidate, merges it through the repository's normal protections and verifies the result. A new PR head or target branch needs fresh approval.
+
 Install with `python3 scripts/install_skill.py feature-delivery --host codex`. Install the company skills below for memory and specialist consultation. Without them the coordinator can still draft a provisional plan from supplied context.
 
 ## Company advisors

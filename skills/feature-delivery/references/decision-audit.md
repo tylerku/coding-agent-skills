@@ -33,7 +33,7 @@ Invite the owner to accept, correct or challenge each choice. Allow explicit bul
 
 - **Pending** while evidence, independent review, corrections or explicit owner acceptance of the audited result are missing. A missing log differs from a verified empty log.
 - **Changes required** for an unresolved material defect, inaccurate or omitted decision, or owner objection. Name the next action and responsible role.
-- **Audit complete** only for the reviewed revision and log after independent reconciliation and explicit owner acceptance. This does not grant merge approval or replace code review, tests or other required checks. Always leave the final merge decision to the owner. Never merge.
+- **Audit complete** only for the reviewed revision and log after independent reconciliation and explicit owner acceptance. This does not grant merge approval or replace code review, tests or other required checks. The auditor never merges. In a full delivery, return the result to the coordinator for [final merge approval](../SKILL.md#final-merge-approval).
 
 Before recommending merge, confirm QA passed and [Product accepted](../SKILL.md#final-product-review) the current candidate, including backend-only changes. Product may rely on QA evidence without a separate hands-on session. For UI changes, check the [design handoff](claude-design.md#product-review-and-handoff) or agreed existing pattern against Product's review of the actual candidate. For a new or revised prototype, confirm the UX/UI Designer verified the saved version Product approved. Missing or mismatched evidence leaves merge readiness pending. Flag material departures. Do not dispatch edits during an audit.
 
