@@ -1,16 +1,16 @@
 ---
 name: feature-delivery
-description: Start feature delivery from chat or Notion, plan a feature or bug fix, coordinate UX and Claude Design review, prepare an engineering handoff, assess changes, audit decisions, or merge a reviewed PR after explicit owner approval.
+description: Start feature delivery from chat or Notion, plan a feature or bug fix, coordinate UX and Claude Design review, assign one Staff Engineer through merge, assess changes, audit decisions, or merge a reviewed PR after explicit owner approval.
 ---
 
 # Feature delivery
 
-Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. Return the requested stage's result in chat. The coordinator may create the kickoff card and record the approved design link when authorized. Only the assigned UX/UI Designer may make authorized prototype edits. Do not change statuses, launch a development runner, edit application code, deploy or change sharing. Only the coordinator may execute an [owner-approved merge](#final-merge-approval). A plan grants no approval.
+Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. Return the requested stage's result in chat. The coordinator may create the kickoff card and record the approved design link when authorized. Only the assigned UX/UI Designer may make authorized prototype edits. The coordinator delegates application edits to the Staff Engineer. Do not change statuses, launch an external development runner, deploy or change sharing. Only the coordinator may execute an [owner-approved merge](#final-merge-approval). A plan grants no approval.
 
 ## Select the stage
 
 - For planning, use the steps below. Apply the [scope check](#define-scope-and-success) before handing off the plan. Include a brief decision log handoff. Do not delay planning for implementation evidence.
-- For a delivery kickoff, route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth) before implementation handoff. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
+- For a full delivery, route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth), then automatically [assign the Staff Engineer](#staff-engineer-through-merge). Continue through review, QA, Product, audit and the owner's merge decision. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - When the Staff Engineer reports a PR ready for review, route it to [code review](#code-review-depth). Once it passes, hand the same commit to [QA](#qa-and-smoke-testing).
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Assign a fresh Independent Decision Auditor to examine the implementation before seeing the log. Resolve findings with the team and walk the owner through every consequential choice, including those the auditor supports.
@@ -97,6 +97,15 @@ In either path, separate required outcomes from suggested methods. Require a con
 - `APPROVE` clears only this check. Keep all other required approvals.
 - `CHANGES_REQUIRED` routes blockers to the relevant plan owners. After material revisions, reassess depth and have a fresh reviewer check the changed sections and their effects.
 - `BLOCKED` or `STALE` leaves the affected handoff pending until missing evidence is supplied or the updated target is reviewed.
+
+### Staff Engineer through merge
+
+For an explicit full delivery, once the plan passes and applicable design, Product and Legal requirements are satisfied, spawn one native **Staff Engineer** worker subagent without another kickoff. Standalone planning, design, handoff preparation, review and audit requests never start implementation. On resume, check for an existing assignment before spawning. If delegation is unavailable, report the blocked handoff.
+
+- **Assign one owner.** Keep the agent ID with the feature's private working context. Give the engineer the [role brief](#brief-each-role), [bounded handoff](#hand-off-with-bounded-autonomy), approved design, QA scenarios, verified repo and base revision, project rules and permitted actions. They own code, automated tests, the [decision log](#decision-log-handoff) and fixes. Preserve other contributors' work. Leave local choices open and route [material changes](#changes-discovered-during-implementation) through the coordinator.
+- **Deliver the PR.** Have the engineer create a feature branch from the verified project target, implement and test the change, commit the scoped work, push the branch and open a PR against that target within the user's authorization. Reuse the verified branch and PR on resume. Keep the PR description current. Return the PR link, head SHA, verified behavior, test results, risks and private decision log to the coordinator. If a permission is missing, preserve progress and identify the specific blocked action.
+- **Keep the same engineer.** Verify the PR and head, then start [code review](#code-review-depth). Treat this engineer as the building session. Route review, QA, Product, audit and pre-merge fixes back to that agent on the same branch and PR. Send only new findings and relevant evidence. Recheck the updated head and refresh affected reviews. Keep independent checks and merge authority with their assigned owners.
+- **Resume safely.** Let the worker idle between assignments. In Codex, use `spawn_agent` with a worker role once, then `followup_task` with the saved ID for later work. A completed turn or a timeout does not end ownership. If the worker is genuinely unavailable, confirm it can no longer write, reconcile the checkout, branch, PR, decision log and remaining work, then brief one replacement and disclose the transfer. If ownership is uncertain, pause writes. Retain the assignment until verified merge or explicit cancellation.
 
 ### Code review depth
 

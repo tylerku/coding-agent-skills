@@ -16,7 +16,7 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 ## Feature delivery
 
-Use `$feature-delivery` with a feature request or one task link. “Plan a way to undo archiving” returns a short plan without creating a task. “Start delivery of undo archive” initiates a [manual handoff](skills/feature-delivery/SKILL.md#capture-a-manual-kickoff). The coordinator reuses a matching Notion card or, when authorized, creates one with a short title and puts details in the body. It leaves statuses alone and does not start a build.
+Use `$feature-delivery` with a feature request or one task link. “Plan a way to undo archiving” returns a short plan without creating a task or starting a build. “Start delivery of undo archive” initiates [full delivery](skills/feature-delivery/SKILL.md#capture-a-manual-kickoff). The coordinator reuses a matching Notion card or, when authorized, creates one with a short title and puts details in the body. It leaves statuses alone.
 
 Product and Engineering can [refine the feature](skills/feature-delivery/SKILL.md#define-scope-and-success) when an addition directly improves the requested outcome, customers would reasonably expect it and the combined changes add no significant complexity, cost or risk. Log meaningful additions for independent review. Keep other worthwhile ideas for sprint planning.
 
@@ -24,7 +24,7 @@ For new screens and meaningful UI changes, the UX/UI Designer [operates Claude D
 
 Before implementation, one fresh Principal Engineer [reviews the plan](skills/feature-delivery/SKILL.md#plan-review-depth). A local, low-risk change gets a focused review. Complex, uncertain or consequential plans use the full `plan-super-review` skill. Install it alongside the coordinator with `python3 scripts/install_skill.py plan-super-review --host codex`. Direct requests for `plan-super-review` always use its full contract.
 
-When implementation uncovers new evidence, bring the proposed change to `$feature-delivery`. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
+After required approvals, the coordinator automatically [spawns one Staff Engineer](skills/feature-delivery/SKILL.md#staff-engineer-through-merge) to implement and test the feature on a branch and open the PR. The same engineer handles fixes through merge, resuming between reviews. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
 
 [QA](skills/feature-delivery/SKILL.md#qa-and-smoke-testing) defines scenarios before implementation, then runs `smoke-test` on the reviewed PR commit. The Staff Engineer owns fixes and decides when to add regression tests. QA independently retests the updated candidate and passes the evidence to Product.
 
