@@ -16,7 +16,9 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 
 ## Feature delivery
 
-Use `$feature-delivery` with a feature request or one task link. “Plan a way to undo archiving” returns a short plan without creating a task or starting a build. “Start delivery of undo archive” initiates [full delivery](skills/feature-delivery/SKILL.md#capture-a-manual-kickoff). The coordinator reuses a matching Notion card or, when authorized, creates one with a short title and puts details in the body. It leaves statuses alone.
+Use `$feature-delivery` with a feature request or one task link. “Plan a way to undo archiving” returns a short plan without creating a task or starting a build. “Start delivery of undo archive” initiates [full delivery](skills/feature-delivery/SKILL.md#capture-a-manual-kickoff). The coordinator reuses a matching Notion card or, when authorized, creates one with a short title and puts details in the body.
+
+During full delivery the coordinator [updates the task status](skills/feature-delivery/SKILL.md#track-delivery-in-notion) automatically. Backlog moves to Planning, In Development, In Review, Awaiting Approval and finally Done after a verified merge. Needs Attention indicates a blocker that requires the owner. Archived stays manual. Changing a card's status never starts delivery.
 
 Product and Engineering can [refine the feature](skills/feature-delivery/SKILL.md#define-scope-and-success) when an addition directly improves the requested outcome, customers would reasonably expect it and the combined changes add no significant complexity, cost or risk. Log meaningful additions for independent review. Keep other worthwhile ideas for sprint planning.
 

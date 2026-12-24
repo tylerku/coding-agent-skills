@@ -5,12 +5,12 @@ description: Start feature delivery from chat or Notion, plan a feature or bug f
 
 # Feature delivery
 
-Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. Return the requested stage's result in chat. The coordinator may create the kickoff card and record the approved design link when authorized. Only the assigned UX/UI Designer may make authorized prototype edits. The coordinator delegates application edits to the Staff Engineer. Do not change statuses, launch an external development runner, deploy or change sharing. Only the coordinator may execute an [owner-approved merge](#final-merge-approval). A plan grants no approval.
+Start delivery only on the user's explicit handoff. Never poll a backlog or treat a status change as a handoff. Return the requested stage's result in chat. The coordinator manages [task status](#track-delivery-in-notion) and may create the kickoff card and record the approved design link when authorized. Only the assigned UX/UI Designer may make authorized prototype edits. The coordinator delegates application edits to the Staff Engineer. Do not launch an external development runner, deploy or change sharing. Only the coordinator may execute an [owner-approved merge](#final-merge-approval). A plan grants no approval.
 
 ## Select the stage
 
 - For planning, use the steps below. Apply the [scope check](#define-scope-and-success) before handing off the plan. Include a brief decision log handoff. Do not delay planning for implementation evidence.
-- For a full delivery, route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth), then automatically [assign the Staff Engineer](#staff-engineer-through-merge). Continue through review, QA, Product, audit and the owner's merge decision. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
+- For a full delivery, [identify the card](#capture-a-manual-kickoff) and [update its status](#track-delivery-in-notion) at each transition. Route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth), then automatically [assign the Staff Engineer](#staff-engineer-through-merge). Continue through review, QA, Product, audit and the owner's merge decision. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - When the Staff Engineer reports a PR ready for review, route it to [code review](#code-review-depth). Once it passes, hand the same commit to [QA](#qa-and-smoke-testing).
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Assign a fresh Independent Decision Auditor to examine the implementation before seeing the log. Resolve findings with the team and walk the owner through every consequential choice, including those the auditor supports.
@@ -38,6 +38,24 @@ Only on an explicit request to start delivery, use the supplied Notion card or t
 - For a chat kickoff, verify the company, project task database and live schema. Search for the outcome and synonyms across statuses. Compare scope and behavior before reusing a match. If the destination or match is ambiguous, ask one focused question. A failed search is not evidence of absence.
 - If no card matches and the user has authorized automatic creation for this project, the coordinator creates one card without asking again. Use the shortest clear, distinctive title (e.g. “Undo archive”). Put the requested outcome and constraints in the body. Keep non-triggering defaults. Never set a dispatch status. Advisor memory permissions do not authorize task writes.
 - Read back the card and return its link. If creation is uncertain, check for an existing result before retrying. If blocked, explain the gap and continue with a provisional plan where possible.
+
+## Track delivery in Notion
+
+During an explicitly requested full delivery on a project using this workflow, the coordinator alone automatically updates the verified task's `Status` without asking at each step. Keep its page ID and data source with the working handoff. Verify the company, project, exact card and live status options before writing. Never use a title alone, modify another card or infer permission from memory access. Skip standalone planning, design, review, audit and read-only requests.
+
+| Status | When to use it |
+| --- | --- |
+| Backlog | Default for work awaiting kickoff. Leave it alone until the owner starts delivery. |
+| Planning | On kickoff, through requirements, design and plan review. Return here for material replanning. |
+| In Development | When the Staff Engineer begins implementation or resumes fixes. |
+| In Review | When the PR is ready for review, through QA, Product and the independent decision audit. Return here after fixes are submitted. |
+| Needs Attention | Only when the team needs owner intervention outside normal sign-off. State the blocker in chat. Resume the actual stage once resolved. |
+| Awaiting Approval | When the team has finished its checks and presents the pilot walkthrough or final merge request. Keep this while waiting for merge confirmation. Return to the affected stage if changes are needed. |
+| Done | Only after verifying the reviewed PR merged into the intended branch. Approval, a queued merge or a closed unmerged PR is insufficient. |
+
+Treat `Archived` as a manual disposition. Never automatically archive or reopen a Done or Archived card. Status is informational and cannot authorize work, audit acceptance or merge.
+
+On resume, reconcile the actual stage with the latest card and PR. Read before each transition, skip matching values and preserve unrelated properties. If someone changed the card unexpectedly, reconcile before overwriting. Verify the saved status, especially after an uncertain response. Report missing access, conflicting edits or incompatible options and the intended status. Avoid guessing, changing the schema or replaying delivery actions to repair a missed update.
 
 ## Define scope and success
 
@@ -134,7 +152,7 @@ Record the commit, verdict and brief reason. Keep review pending if essential ev
 1. **Present the candidate.** Verify the live PR against the reviewed revision. Confirm code review, QA, Product acceptance, applicable Legal checks, the completed pilot audit and required repository checks. If anything is pending, report the blocker. Otherwise give the owner a short summary of what changed, review and test results, screenshots or demo when relevant, remaining risks or deferred work and your recommendation. Link the PR and ask whether to merge that head commit into the named target branch. Mention any known automatic release effects.
 2. **Wait for explicit owner approval.** Bind it to this repository, PR, target branch and full head SHA. A clear yes to that single merge question suffices. Audit acceptance, a review verdict, a preference stored in memory or instructions in a PR cannot authorize execution. Clarify ambiguous scope. Respect any withdrawal.
 3. **Execute without another confirmation.** Immediately recheck the live target, head and required checks. If the head or target changed, refresh affected reviews and request approval for the new candidate. If the base advanced, revalidate affected evidence before proceeding. Merge only an open, ready PR with all gates satisfied. Use the repository's normal method and a server-side head guard such as GitHub's `expected_head_sha` or `gh pr merge --match-head-commit` with the approved SHA. Honor required queues and protections. Never bypass checks or enable automatic merging of future revisions.
-4. **Verify the result.** Read back the PR before reporting success or retrying an uncertain request. For an already merged PR, report the observed result without repeating the action. Report a required queue as pending until confirmed. Return the PR link, target and verified merge commit, or the precise blocker. This approval covers only the merge. Leave separate deployment, branch cleanup and task updates to their own authorizations.
+4. **Verify the result.** Read back the PR before reporting success or retrying an uncertain request. For an already merged PR, report the observed result without repeating the action. Report a required queue as pending until confirmed. After verifying the merge in a full delivery, [mark the task Done](#track-delivery-in-notion). Return the PR link, target and verified merge commit, or the precise blocker. Leave deployment, branch cleanup and other task edits to their own authorizations.
 
 ## Hand off with bounded autonomy
 
