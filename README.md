@@ -22,6 +22,8 @@ Product and Engineering can [refine the feature](skills/feature-delivery/SKILL.m
 
 For new screens and meaningful UI changes, the UX/UI Designer [operates Claude Design](skills/feature-delivery/references/claude-design.md) in an authorized signed-in browser, verifies the saved prototype and handles revisions. The coordinator routes verified work to Product for approval before engineering handoff. With permission it adds the approved design link to the private task. Planning alone makes no design edits.
 
+Before implementation, one fresh Principal Engineer [reviews the plan](skills/feature-delivery/SKILL.md#plan-review-depth). A local, low-risk change gets a focused review. Complex, uncertain or consequential plans use the full `plan-super-review` skill. Install it alongside the coordinator with `python3 scripts/install_skill.py plan-super-review --host codex`. Direct requests for `plan-super-review` always use its full contract.
+
 When implementation uncovers new evidence, bring the proposed change to `$feature-delivery`. Routine choices stay with the engineer. Material technical changes go to Engineering, customer experience changes to Product, and mixed changes to both before implementation.
 
 The coordinator [consults Legal as needed](skills/feature-delivery/SKILL.md#legal-risk-check) when a feature changes outreach, permissions, data use or customer promises in a legally significant way. A substantiated legal risk holds affected delivery while Product and Engineering resolve it. A required review that is still pending also prevents a merge recommendation.

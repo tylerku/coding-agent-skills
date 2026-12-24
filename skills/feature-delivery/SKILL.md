@@ -10,7 +10,7 @@ Start delivery only on the user's explicit handoff. Never poll a backlog or trea
 ## Select the stage
 
 - For planning, use the steps below. Apply the [scope check](#define-scope-and-success) before handing off the plan. Include a brief decision log handoff. Do not delay planning for implementation evidence.
-- For a delivery kickoff, route through [UX and design](#ux-and-design) after scope is clear and before independent plan review. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
+- For a delivery kickoff, route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth) before implementation handoff. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
 - Apply the legal risk check below at each stage. Withhold a merge recommendation while a legal hold or required review remains open, even after a completed decision audit. During the pilot, also require the completed audit. Final merge approval stays with the owner. These checks guide the coordinator and do not enforce GitHub rules.
@@ -82,6 +82,19 @@ For each plan review, code review or re-review, use one fresh read-only Principa
 The Principal Engineer protects customers and maintainers from consequential problems the authors may have missed. A fresh code reviewer can question a flawed assumption even if the plan passed. Supply the original need, agreed outcomes, applicable constraints, relevant company context, standards and current evidence. Withhold prior verdicts and arguments until the reviewer forms an independent view. For plans, check feasibility against the codebase. For code, inspect the actual change and tests against the intended outcome. Explain the consequence of each blocker and distinguish optional simplifications. Return findings to the coordinator. The Staff Engineer owns fixes.
 
 Apply this rule when arranging or handing off a review. Follow host delegation limits. If no independent reviewer is available, leave the review pending. A single-model consultation cannot count as independent review. Keep the decision audit separate.
+
+### Plan review depth
+
+The coordinator selects one path and gives the fresh Principal Engineer the plan revision, target repository and base commit, original request, approved UX if applicable and QA scenarios. Record the depth and one reason. Judge the combined scope, complexity and consequences of failure. A small diff can carry high risk.
+
+- **Focused** only for a local, reversible, well-understood change using an existing pattern with limited consequences. The reviewer checks the affected code and immediate callers, verifies the outcome and acceptance checks, and considers the likeliest regression. Return a short verdict with evidence and any material gap. Skip the full report. Example: adjust the selected state of an existing dashboard card.
+- **Full** for complex, uncertain or high-impact work, or whenever requested or required by project rules. Examples include changed access or tenant boundaries, migrations, shared contracts, payments, outbound messaging, autonomous actions, retries or cross-system effects. Have the Principal Engineer run `plan-super-review` as the review, including its evidence and reporting requirements. Keep the report private and summarize the verdict. If a focused review uncovers wider impact, expand to full before sign-off. Never downgrade because the skill, access or reviewer is unavailable.
+
+In either path, separate required outcomes from suggested methods. Require a concrete consequence and the smallest correction for a blocker. Warnings and preferences alone do not block. Recheck the plan revision and base commit before handoff.
+
+- `APPROVE` clears only this check. Keep all other required approvals.
+- `CHANGES_REQUIRED` routes blockers to the relevant plan owners. After material revisions, reassess depth and have a fresh reviewer check the changed sections and their effects.
+- `BLOCKED` or `STALE` leaves the affected handoff pending until missing evidence is supplied or the updated target is reviewed.
 
 ## Hand off with bounded autonomy
 
