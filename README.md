@@ -94,7 +94,9 @@ In Claude Code, invoke the same workflow with:
 
 > `/super-review PR #123`
 
-Economy is the default. It uses up to five reviewer agents, and related angles share one. Every reviewer agent looks at the whole PR, and one of them only judges whether the overall approach is right. A verifier then checks whether each reported problem is real, and a judge decides which ones are worth fixing, how to fix them, and which have to be fixed before the PR merges. Ask for `using the Balanced profile` to give each angle its own agent, or `using the Maximum profile` for stronger models or more effort on most of them.
+On this branch, [feature delivery](skills/feature-delivery/SKILL.md#code-review-depth) hands ready PRs to `super-review`. Install both skills from the same revision for automatic selection. The pinned v2.0.1 release defaults to Economy.
+
+By default, [review depth](skills/super-review/references/model-routing.md) follows the actual PR. Economy groups related angles for simple changes. Balanced gives each applicable angle a reviewer for complex or uncertain changes. Maximum adds stronger models or more effort for high-consequence changes. You can request a profile by name. Every profile retains an independent Principal Engineer, a verifier to check findings and a judge to decide which fixes matter.
 
 The skill reviews one open pull request. If the branch doesn't have one, it can push the committed changes and open a draft. The session that built the code makes the fixes. If there isn't one, the skill makes them itself. After each round, a new agent checks the fixes. Only the first round reviews the whole PR, and another round runs only for problems that have to be fixed before the PR merges, up to three rounds in all. One comment on the PR says what was fixed, what was left alone and why, and what the owner has to decide. The skill never merges, deploys, approves, force-pushes, or commits unfinished work. Ask for a report only if you don't want any code changed, and say so if you don't want a PR created.
 

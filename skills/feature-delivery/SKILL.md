@@ -12,6 +12,7 @@ Start delivery only on the user's explicit handoff. Never poll a backlog or trea
 - For planning, use the steps below. Apply the [scope check](#define-scope-and-success) before handing off the plan. Include a brief decision log handoff. Do not delay planning for implementation evidence.
 - For a delivery kickoff, route through [UX and design](#ux-and-design) after scope is clear. Once the plan, applicable design and QA scenarios are ready, use [one independent plan review](#plan-review-depth) before implementation handoff. For a design request, resume at that stage. Planning alone, read-only reviews and audits never dispatch design work.
 - When an implementer discovers new evidence, apply the change review below before the affected change. Skip unrelated planning stages.
+- When the Staff Engineer reports a PR ready for review, route it to [code review](#code-review-depth).
 - For a decision audit, log review or merge-readiness request, go directly to the [pilot decision audit](references/decision-audit.md). Use the actual implementation and a fresh independent reviewer. Walk through the results with the owner. A planning consultation cannot substitute for this check.
 - Apply the legal risk check below at each stage. Withhold a merge recommendation while a legal hold or required review remains open, even after a completed decision audit. During the pilot, also require the completed audit. Final merge approval stays with the owner. These checks guide the coordinator and do not enforce GitHub rules.
 
@@ -77,7 +78,7 @@ In every handoff, explain why this role exists, which customer outcome it protec
 
 ## Independent engineering reviews
 
-For each plan review, code review or re-review, use one fresh read-only Principal Engineer by default. Each review starts in a clean context with someone who neither authored the work nor performed a previous review of it. Add a specialist only when the complexity leaves a distinct question requiring their expertise. Name that question. Preserve any mandatory project checks.
+Use a fresh read-only Principal Engineer for each plan and initial code review. Each independent review starts in a clean context with someone who neither authored the work nor performed a previous review of it. Beyond the selected workflow, add a specialist only for a distinct question requiring their expertise. Name that question. Preserve mandatory project checks.
 
 The Principal Engineer protects customers and maintainers from consequential problems the authors may have missed. A fresh code reviewer can question a flawed assumption even if the plan passed. Supply the original need, agreed outcomes, applicable constraints, relevant company context, standards and current evidence. Withhold prior verdicts and arguments until the reviewer forms an independent view. For plans, check feasibility against the codebase. For code, inspect the actual change and tests against the intended outcome. Explain the consequence of each blocker and distinguish optional simplifications. Return findings to the coordinator. The Staff Engineer owns fixes.
 
@@ -95,6 +96,12 @@ In either path, separate required outcomes from suggested methods. Require a con
 - `APPROVE` clears only this check. Keep all other required approvals.
 - `CHANGES_REQUIRED` routes blockers to the relevant plan owners. After material revisions, reassess depth and have a fresh reviewer check the changed sections and their effects.
 - `BLOCKED` or `STALE` leaves the affected handoff pending until missing evidence is supplied or the updated target is reviewed.
+
+### Code review depth
+
+Have the authorized review session run `super-review` once for the current PR. Pass the original request, agreed outcomes and any explicit profile or cost limit. Let the skill select depth from the actual change, independently of the plan review. Its fresh Principal Engineer and security checks fill those roles. Avoid duplicate reviews.
+
+Return fixes to the Staff Engineer. Use the skill's independent fix checks and round limit. Record the reviewed commit, profile, reason and verdict. Keep review pending for a stale commit, unresolved blockers or missing access, skill or authorization. This handoff grants no permission to post, push or merge. QA, Product verification, decision audit and owner approval remain separate.
 
 ## Hand off with bounded autonomy
 
