@@ -12,6 +12,7 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 | `super-review` | Comprehensive, provider-neutral review and repair of GitHub pull requests | `super-review-v2.0.1` |
 | `plan-super-review` | Independent, read-only principal-engineer review of a design doc or implementation plan before implementation | `plan-super-review-v1.0.0` |
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
+| [`staff-engineer`](skills/staff-engineer/) | Design, implement, test, and simplify a change in one session using SOLID principles | `main` (untagged) |
 | `pr-tracker` | One progress page, with a tab per project, for features built over several pull requests | `pr-tracker-v1.0.0` |
 
 ## Install one skill in Codex
@@ -55,6 +56,12 @@ python3 scripts/install_skill.py super-review --host claude --skills-directory /
 ```
 
 Each skill lives in a self-contained `skills/<skill-name>/` directory, so teammates can install only the skill they want. Neither installer overwrites an existing destination skill directory. Before upgrading, preserve or remove the existing installation deliberately, then install the desired release tag.
+
+## Use staff-engineer
+
+From a checkout of `main`, run `python3 scripts/install_skill.py staff-engineer --host claude`. Use `--host both` to install it for Codex too.
+
+In Claude Code, try `/staff-engineer Fix duplicate notifications when a job retries and add a regression test.` In Codex, use `$staff-engineer` with the same request.
 
 ## Use super-review
 
@@ -132,6 +139,7 @@ skills/
 ├── pr-review/
 ├── pr-tracker/
 ├── smoke-test/
+├── staff-engineer/
 └── super-review/
 ```
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Staff Engineer"
+  short_description: "Design, implement, and test maintainable code"
+  default_prompt: "Use $staff-engineer to implement this change, check its failure cases, and simplify the result."
