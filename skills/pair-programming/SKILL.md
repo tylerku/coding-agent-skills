@@ -1,36 +1,41 @@
 ---
 name: pair-programming
-description: Implement a feature, fix or refactor with one writer and one read-only engineering partner. Use when the user asks for pair programming or an engineer to challenge the design alongside implementation. Keep solo coding and standalone reviews separate.
+description: Pair on a coding task with the staff-engineer skill and one read-only Principal Engineer. Use when the user explicitly requests pair programming or an engineering partner throughout design, implementation and testing.
 ---
 
 # Pair programming
 
-The session initiating the pair is the **Staff Engineer**. Own the design, all edits, tests and delivery of the requested result. Work with one **Principal Engineer** who can investigate independently and disagree. These are roles in this workflow. Do not launch other skills to fill them or add a coordinator.
+## Start the pair
 
-Respect the user's scope, repository instructions and host permissions. Pairing grants no authority to publish, merge, deploy or change external systems. If asked only for a plan, stop at the plan. In Claude Code, see [host guidance](references/claude-code.md).
+The initiating session is the **Staff Engineer** and sole writer. Before planning, load the installed `staff-engineer` skill by name and read its full `SKILL.md` in this session. Apply it throughout planning, implementation, testing and verification. This skill supplies the collaboration rules. Do not start another writer, coordinator or nested workflow.
 
-## Start with two independent readings
+If `staff-engineer` is missing or still forbids all delegation, pause pairing and identify which installation needs updating. In Claude Code, follow [the host guidance](references/claude-code.md).
 
-When permitted, start one read-only partner with fresh context. If conversation history is inherited, disclose that limit on independence. Send the user's goal, success criteria, constraints, exact starting revision or snapshot, relevant paths and any existing user changes. Preserve the user's own design requirements. Withhold your proposed solution, diagnosis and earlier review verdicts. Give the partner this brief:
+Respect the user's scope, repository rules and host permissions. Pairing grants no authority to publish, merge, deploy or change external systems. Stop at the requested stage.
 
-> Act as the read-only Principal Engineer. Inspect the actual code and its callers. Form your own view of what must stay true, the simplest sound approach and the most revealing way to test it. Look for a plausible counterexample with a concrete consequence. Cite the evidence or explain what is uncertain. Return a short recommendation, even if you find no problem. Do not edit files, delegate, publish or trigger side effects.
+## Form independent views
 
-While the partner investigates, form your own approach. Trace the affected behavior, who owns each rule and how you will prove it. Compare conclusions before committing to a consequential design. For a routine change, keep this exchange brief.
+Start one read-only **Principal Engineer** with fresh context when permitted. Give them the original goal, success criteria, constraints, starting revision or snapshot, relevant paths and existing user changes. Preserve the user's design requirements. Withhold your own diagnosis, proposed solution and earlier verdicts until they form an opinion. If context is inherited, disclose the limit on independence.
 
-## Work through the change
+> Inspect the code and its callers independently. Name the rule that must hold, the simplest viable approach and a concrete way it could fail. Cite evidence and distinguish uncertainty. Flag consequential discoveries promptly. Stay read-only throughout. Do not edit, delegate, publish or trigger external effects.
 
-After the independent assessment, share your proposed design with the same partner if a material decision remains open. Focus discussion on the decision most likely to change the implementation. If you agree, proceed. If you disagree, identify what observation would settle it. Read the relevant code or run the smallest safe experiment. The writer owns the decision. Ask the user only when a material product choice or permission remains unresolved.
+Investigate in parallel. Compare approaches before committing to a consequential design. Share your proposed approach and ask the partner to challenge the assumption most likely to change it. For planning-only requests, resolve the design questions and return the plan here.
 
-Implement the simplest design that fits the repository. Keep policy separate from coordination and give each rule one owner. For defects, reproduce the failure before fixing it when feasible. Turn the strongest counterexample into a regression test. When updates compete, vary event and completion order separately, including a delayed or failed job. Check what users can do between steps and after retry, especially when identity or ownership can change.
+## Work side by side
 
-Bring the same partner back during implementation if new evidence invalidates a shared assumption. Give them the changed fact and a focused question. Keep working on unaffected parts. Avoid per-file approvals, repeated status checks and discussions that cannot change the outcome.
+Keep the same partner involved from the first edit through verification. Scale exchanges to decisions, without fixed counts or per-file approvals.
 
-## Challenge the result
+- **While you implement**, give the partner a focused investigation that can influence the work in progress. For example, while you change a write path, have them trace competing writers, downstream readers and what happens on retry. Ask for evidence and a test that would expose a wrong assumption. Continue independent work while they investigate.
+- **At meaningful milestones**, share the actual change and what remains uncertain. Have the partner check the relevant behavior before other work relies on it. Settle consequential questions before building on that decision. Combine checkpoints on small tasks.
+- **When assumptions change**, share the new evidence promptly. Redirect the partner to the affected path while you continue unaffected work. Resolve disagreements with code, a reproduction or the smallest safe experiment. The writer owns the decision. Escalate only material choices or permissions the user must resolve.
+- **While you test**, have the partner derive expected behavior independently, then examine the tests for a broken implementation that could still pass. Turn credible gaps into focused checks. Give the partner the next useful question when one exists. Avoid busywork and status polling.
 
-Give the same partner the actual changes relative to the starting point, including relevant new files, and relevant test evidence. Ask them to trace the highest-risk behavior through the code, identify any test that could pass with broken behavior, and challenge one assumption introduced by the fix. Accept a supported conclusion that nothing needs changing.
+## Finish together
 
-Verify findings before acting. Fix confirmed issues within scope, rerun affected tests and required project checks, and revisit any material change with the partner. Report the result, meaningful decisions the collaboration changed, verification and remaining limits. Keep routine reports short. A partner who helped design the change cannot satisfy a required fresh review.
+Give the partner the complete diff relative to the starting snapshot, relevant new files and test results. Ask them to trace the highest-risk behavior and challenge one assumption introduced by the solution. Verify findings, address confirmed issues in scope and recheck material fixes together. A supported conclusion that no change is needed is valid.
 
-## When pairing is limited
+Report the outcome, any decision pairing changed, actual verification and remaining risks. The partner helped design the change and cannot satisfy a required fresh review.
 
-Reuse the same partner across exchanges. If the host allows only one exchange, spend it on the highest-risk decision and disclose what the partner saw. If no separate agent is available or allowed, say so. Never simulate a second opinion. Continue solo only when the user's request allows it. If pairing is required, stop before unpaired implementation and explain the constraint.
+## If the host limits collaboration
+
+Use focused sequential exchanges with the same partner if parallel work is unavailable. If only one exchange is possible, use it for the highest-risk decision and disclose the missing coverage. If the partner cannot be started or resumed, report that limitation. Never simulate a partner or quietly rotate in a replacement. Continue alone only when the user allows it.

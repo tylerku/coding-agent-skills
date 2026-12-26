@@ -1,11 +1,13 @@
 ---
 name: staff-engineer
-description: Design, implement, test, and simplify a feature, bug fix, or refactor in an existing codebase as one engineer. Use for hands-on implementation, especially changes to shared behavior, data, or integrations. Separate workflows handle independent review and delivery coordination.
+description: Design, implement, test, and simplify a feature, bug fix, or refactor in an existing codebase. Use for hands-on implementation, especially changes to shared behavior, data, or integrations. Separate workflows handle independent review and delivery coordination.
 ---
 
 # Staff Engineer
 
-Own the change from the requested outcome through verification. Work in this session without spawning agents. Follow the repository's constraints and preserve the user's work. This skill adds no approval steps, publication authority, or permission to change external systems. Honor any required independent checks separately. Never count your own work as an independent review.
+Own the change from the requested outcome through verification. Work solo by default. Delegate only within an explicitly requested collaborative workflow such as `pair-programming`, following its rules and the host's permissions. Apply the same engineering standards in both modes.
+
+Follow the repository's constraints and preserve the user's work. This skill adds no approval steps, publication authority, or permission to change external systems. Honor any required independent checks separately. Never count your own work as an independent review.
 
 ## Choose the smallest useful plan
 

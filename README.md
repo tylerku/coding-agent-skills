@@ -12,7 +12,7 @@ The workflow definitions follow the shared Agent Skills `SKILL.md` format and in
 | `super-review` | Comprehensive, provider-neutral review and repair of GitHub pull requests | `super-review-v2.0.1` |
 | `plan-super-review` | Independent, read-only principal-engineer review of a design doc or implementation plan before implementation | `plan-super-review-v1.0.0` |
 | `smoke-test` | Risk-scaled runtime feature challenges with edge cases and screenshot evidence | `smoke-test-v1.3.0` |
-| [`pair-programming`](skills/pair-programming/) | One engineer implements the change while one read-only partner challenges the design and tests | `main` (untagged) |
+| [`pair-programming`](skills/pair-programming/) | Use `staff-engineer` with one read-only partner throughout design, implementation and testing | `main` (untagged) |
 | [`staff-engineer`](skills/staff-engineer/) | Design, implement, test, and simplify a change in one session using SOLID principles | `main` (untagged) |
 | `pr-tracker` | One progress page, with a tab per project, for features built over several pull requests | `pr-tracker-v1.0.0` |
 
@@ -56,17 +56,26 @@ For a project-scoped Claude Code installation, copy into that repository's `.cla
 python3 scripts/install_skill.py super-review --host claude --skills-directory /path/to/project/.claude/skills
 ```
 
-Each skill lives in a self-contained `skills/<skill-name>/` directory, so teammates can install only the skill they want. Neither installer overwrites an existing destination skill directory. Before upgrading, preserve or remove the existing installation deliberately, then install the desired release tag.
+Each skill lives in `skills/<skill-name>/`. Install the skills you want, including any companion named below. Neither installer overwrites an existing destination skill directory. Before upgrading, preserve or remove the existing installation deliberately, then install the desired release tag.
 
 ## Use pair-programming
 
-From a checkout of `main`, run `python3 scripts/install_skill.py pair-programming --host both`. Use `--host claude` or `--host codex` for a single host.
+Pair Programming loads the installed Staff Engineer instructions for every task. For a fresh installation, run both commands from the same checkout of `main`. Use `--host claude` or `--host codex` for a single host.
+
+```bash
+python3 scripts/install_skill.py staff-engineer --host both
+python3 scripts/install_skill.py pair-programming --host both
+```
+
+If either skill is already installed, preserve local edits and update that copy from the same checkout. An older Staff Engineer that prohibits all delegation needs updating before pairing.
 
 In Claude Code, try `/pair-programming Fix duplicate notifications after a job retry and add a regression test.` In Codex, use `$pair-programming` with the same request.
 
-The writer and one read-only partner first assess the problem separately. The writer owns all edits. The partner challenges the design and checks the finished change. Pairing requires a host that allows delegation. Any required fresh review stays separate.
+The writer owns all edits. One read-only partner forms an independent view, investigates risks while the writer codes, checks meaningful milestones and challenges the tests and final diff. The host must allow delegation. Any required fresh review stays separate.
 
 ## Use staff-engineer
+
+Staff Engineer works solo by default. It uses the delegation rules of an explicitly requested collaborative workflow when the host permits it.
 
 From a checkout of `main`, run `python3 scripts/install_skill.py staff-engineer --host claude`. Use `--host both` to install it for Codex too.
 
@@ -153,7 +162,7 @@ skills/
 └── super-review/
 ```
 
-Every skill must remain self-contained: its local links and required resources cannot escape its own directory. Add future skills as sibling directories under `skills/`.
+Keep local links and bundled resources inside each skill directory. When composing workflows, load installed companion skills by name and document the dependency. Add future skills as sibling directories under `skills/`.
 
 ## Development
 

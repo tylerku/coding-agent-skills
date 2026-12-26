@@ -1,7 +1,7 @@
 # Claude Code
 
-Invoke `/pair-programming` with the requested outcome and any constraints. For example, try `/pair-programming Fix duplicate notifications after a job retry and add regression coverage.`
+Invoke `/pair-programming` with a concrete goal, such as fixing duplicate notifications after a job retry.
 
-Keep the main conversation as the writer. Use the Agent tool for a single read-only partner when available and permitted. Give it the brief in [the shared workflow](../SKILL.md). Prefer a fresh context and restrict the partner to inspection. Provide the same working tree or an accurate snapshot of the relevant changes, including untracked files. If the partner cannot see local edits, send the relevant diff directly.
+Keep the main conversation as the writer. Resolve the installed `staff-engineer` skill and read its `SKILL.md` in this conversation. Use Claude Code's Agent tool only for the read-only Principal Engineer described in [the pairing workflow](../SKILL.md), when allowed.
 
-Continue with the original partner when the host supports it. If you cannot resume that partner, follow the limited pairing guidance in the shared workflow. No custom agent installation is required.
+Give the partner the same starting snapshot. Use background work and resume the same partner for follow-ups where supported. If local edits are invisible to the partner, provide the relevant diff and new files directly. Follow the shared workflow's fallback if the host limits collaboration.
