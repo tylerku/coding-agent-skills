@@ -15,27 +15,34 @@ Respect the user's scope, repository rules and host permissions. Pairing grants 
 
 ## Form independent views
 
-Start one read-only **Principal Engineer** with fresh context when permitted. Give them the original goal, success criteria, constraints, starting revision or snapshot, relevant paths and existing user changes. Preserve the user's design requirements. Withhold your own diagnosis, proposed solution and earlier verdicts until they form an opinion. If context is inherited, disclose the limit on independence.
+Start one read-only **Principal Engineer** with fresh context when permitted. Give them the goal, success criteria, constraints, starting snapshot, relevant paths and existing user changes. Preserve the user's design requirements. Withhold your diagnosis, proposed solution and earlier verdicts until they form an opinion. Disclose inherited context that limits independence.
 
-> Inspect the code and its callers independently. Name the rule that must hold, the simplest viable approach and a concrete way it could fail. Cite evidence and distinguish uncertainty. Flag consequential discoveries promptly. Stay read-only throughout. Do not edit, delegate, publish or trigger external effects.
+Include the writer's agent ID or name, the available messaging tool and the following standing brief in the partner's initial task.
 
-Investigate in parallel. Compare approaches before committing to a consequential design. Share your proposed approach and ask the partner to challenge the assumption most likely to change it. For planning-only requests, resolve the design questions and return the plan here.
+> Inspect the code and callers independently. Tell me what must stay true, your simplest approach and a concrete way it might fail. Message me directly whenever you need context, see a consequential risk or have a better approach. Raise it while I can still change direction, even mid-task. Point to the code, explain the consequence and suggest a test or alternative. Push back when evidence warrants it, even if that means proposing a different design. Say when the approach holds up. Stay read-only, do not delegate, and keep communication within the pair.
 
-## Work side by side
+Investigate in parallel. Compare approaches and challenge the most consequential assumption before committing to a design. For planning-only requests, return the resulting plan here.
 
-Keep the same partner involved from the first edit through verification. Scale exchanges to decisions, without fixed counts or per-file approvals.
+## Talk throughout implementation
 
-- **While you implement**, give the partner a focused investigation that can influence the work in progress. For example, while you change a write path, have them trace competing writers, downstream readers and what happens on retry. Ask for evidence and a test that would expose a wrong assumption. Continue independent work while they investigate.
-- **At meaningful milestones**, share the actual change and what remains uncertain. Have the partner check the relevant behavior before other work relies on it. Settle consequential questions before building on that decision. Combine checkpoints on small tasks.
-- **When assumptions change**, share the new evidence promptly. Redirect the partner to the affected path while you continue unaffected work. Resolve disagreements with code, a reproduction or the smallest safe experiment. The writer owns the decision. Escalate only material choices or permissions the user must resolve.
-- **While you test**, have the partner derive expected behavior independently, then examine the tests for a broken implementation that could still pass. Turn credible gaps into focused checks. Give the partner the next useful question when one exists. Avoid busywork and status polling.
+Use the host's actual agent messaging tools in both directions. Keep the same partner's ID. When available in Codex, use `send_message` for live updates and `followup_task` for questions that require a response even if the partner’s turn has ended. Either engineer can open a discussion. Check incoming questions before dependent work and answer them directly. A sent message alone does not resolve a concern.
+
+- **First implementation.** As soon as a meaningful piece exists, send the actual diff or shared file locations and identify the current version. Get the partner's assessment of the code against its callers before repeating the pattern or building on it. Is the rule in the right place? Does the implementation discard evidence, duplicate a decision or add an unnecessary abstraction? Change direction early when warranted.
+- **While coding.** Give the partner a concrete investigation that can influence the next decision. Share changed assumptions and meaningful increments as they happen. Continue unrelated work while the partner traces risks. Recheck earlier feedback against the latest edits. Combine exchanges on small changes. Avoid quotas, per-file approvals and polling.
+- **While testing.** Have the partner derive expected behavior independently, then challenge which broken implementation could still pass. Turn credible gaps into focused checks.
+
+## Resolve disagreements
+
+Pause only work that depends on the disputed assumption. Reply with the relevant constraint or counterexample. Let the other engineer question it and propose a simpler alternative. Identify what would distinguish the options, inspect the code or run the smallest safe experiment, then share the result. Reopen the decision if evidence changes.
+
+The writer owns the decision. Tell the partner what you chose and why, including any remaining uncertainty. Stop debating once the evidence settles the question or further discussion cannot change the decision. Escalate only material choices or permissions the user must resolve.
 
 ## Finish together
 
-Give the partner the complete diff relative to the starting snapshot, relevant new files and test results. Ask them to trace the highest-risk behavior and challenge one assumption introduced by the solution. Verify findings, address confirmed issues in scope and recheck material fixes together. A supported conclusion that no change is needed is valid.
+Send the complete diff against the starting snapshot, relevant new files and test results. Have the partner trace the highest-risk behavior and challenge one assumption introduced by the fix. Address confirmed issues in scope and recheck material fixes together. A supported conclusion that no change is needed is valid.
 
-Report the outcome, any decision pairing changed, actual verification and remaining risks. The partner helped design the change and cannot satisfy a required fresh review.
+Report the outcome, decisions pairing changed, verification and remaining risks. Keep the discussion internal unless requested. A partner who helped design the change cannot satisfy a required fresh review.
 
 ## If the host limits collaboration
 
-Use focused sequential exchanges with the same partner if parallel work is unavailable. If only one exchange is possible, use it for the highest-risk decision and disclose the missing coverage. If the partner cannot be started or resumed, report that limitation. Never simulate a partner or quietly rotate in a replacement. Continue alone only when the user allows it.
+If live messaging is unavailable, use sequential questions and replies with the same partner. If only one exchange is possible, use it for the highest-risk decision. Disclose limits on participation or visibility. Never simulate a partner, claim continuous observation or quietly replace an unavailable agent. Continue alone only when the user allows it.

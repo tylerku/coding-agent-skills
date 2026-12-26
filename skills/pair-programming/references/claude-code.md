@@ -2,6 +2,8 @@
 
 Invoke `/pair-programming` with a concrete goal, such as fixing duplicate notifications after a job retry.
 
-Keep the main conversation as the writer. Resolve the installed `staff-engineer` skill and read its `SKILL.md` in this conversation. Use Claude Code's Agent tool only for the read-only Principal Engineer described in [the pairing workflow](../SKILL.md), when allowed.
+Keep the main conversation as the writer. Read the installed `staff-engineer` skill in that conversation. When permitted, use the Agent tool to start one resumable background partner with the [shared brief](../SKILL.md). Keep the partner read-only with messaging available. Save its agent ID.
 
-Give the partner the same starting snapshot. Use background work and resume the same partner for follow-ups where supported. If local edits are invisible to the partner, provide the relevant diff and new files directly. Follow the shared workflow's fallback if the host limits collaboration.
+When available, use `SendMessage` to send questions, changes and replies to that ID, including when resuming the partner. Tell the partner to use `SendMessage` addressed to `main` to initiate questions and flag concerns immediately. Check that replies refer to the current edits. Supply the actual diff and relevant new files whenever local changes are invisible to the partner.
+
+If messaging or resuming is unavailable, follow the shared workflow's fallback. Do not launch a fresh agent for each exchange.
