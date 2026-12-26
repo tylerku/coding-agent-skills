@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pair Programming"
+  short_description: "Build with one writer and one independent engineering partner"
+  default_prompt: "Use $pair-programming to implement this change with one read-only engineering partner and verify the result."
